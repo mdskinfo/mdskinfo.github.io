@@ -1,0 +1,3483 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MDSK 메디시크 | Total Medical Solution Partner</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f7f7f7;
+    --text: #1a1a1a;
+    --text-muted: #3d3d3d;
+    --text-subtle: #636363;
+    --border: #e8e8e8;
+    --navy: #0e3191;
+    --navy-2: #024ad8;
+    --teal: #024ad8;
+    --teal-soft: rgba(2, 74, 216, 0.08);
+    --blue-soft: #c9e0fc;
+    --blue-text: #024ad8;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --amber-text: #b45309;
+    --shadow: 0 8px 24px rgba(26, 26, 26, 0.06);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border: #253352;
+      --navy: #0f294a;
+      --navy-2: #173a66;
+      --teal: #2563eb;
+      --teal-soft: rgba(37, 99, 235, 0.16);
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --blue-text: #93c5fd;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-text: #fcd34d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 400;
+    word-break: keep-all;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (prefers-color-scheme: dark) {
+    header {
+      background: rgba(11, 17, 32, 0.88);
+    }
+  }
+
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    height: 28px;
+    width: auto;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    flex-shrink: 0;
+  }
+  .brand-mark img {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .brand-name {
+    font-size: 16px;
+    color: var(--text);
+  }
+  .brand-sub {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 7px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav a:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  nav a.nav-cta {
+    background: var(--teal);
+    color: #fff;
+    border-radius: 4px;
+  }
+  nav a.nav-cta:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.15s;
+  }
+  .lang-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  /* Hero */
+  .hero {
+    background: #eaf1fb;
+    color: #0f172a;
+    min-height: 540px;
+    padding: clamp(40px, 6vh, 72px) 0 180px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top right,
+      rgba(241, 246, 255, 0.92) 0%,
+      rgba(241, 246, 255, 0.66) 27%,
+      rgba(241, 246, 255, 0.0) 54%
+    );
+    pointer-events: none;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(2, 74, 216, 0.28);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #024ad8;
+    margin-bottom: 18px;
+    backdrop-filter: blur(6px);
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 4.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.028em;
+    color: #0b1e3b;
+    margin-bottom: 14px;
+    max-width: 780px;
+    word-break: keep-all;
+  }
+  .hero h1 .hero-accent {
+    color: #024ad8;
+  }
+
+  .hero p {
+    font-size: clamp(14px, 1.5vw, 16.5px);
+    color: #334155;
+    max-width: 580px;
+    margin-bottom: 26px;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.12s, background 0.15s, opacity 0.15s, box-shadow 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(2, 74, 216, 0.24);
+  }
+  .btn-primary:hover {
+    background: var(--navy);
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1a1a1a;
+    border: 1px solid #c2c2c2;
+    backdrop-filter: blur(6px);
+  }
+
+  @keyframes heroZoom {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.065); }
+    100% { transform: scale(1); }
+  }
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    animation: heroFadeUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .hero-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 44%;
+    transform-origin: center 44%;
+    will-change: transform;
+    animation: heroZoom 16s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-inner,
+    .hero-visual img {
+      animation: none;
+    }
+  }
+
+  /* Hero on phones: text on light ground, image as a band below */
+  @media (max-width: 767px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: calc(100vh - 61px);
+      height: calc(100dvh - 61px);
+      min-height: 0;
+      padding: clamp(20px, 4vh, 40px) 0 0;
+    }
+    .hero::before {
+      display: none;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 6.2vw, 32px);
+      max-width: none;
+    }
+    .hero p {
+      max-width: none;
+    }
+    .hero-visual {
+      position: relative;
+      inset: auto;
+      flex: 1;
+      min-height: 180px;
+      height: auto;
+      margin-top: clamp(14px, 3vh, 26px);
+    }
+    .hero-visual img {
+      object-position: center 42%;
+      transform-origin: center 42%;
+    }
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .stat-val {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #93c5fd;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(241, 245, 249, 0.78);
+  }
+
+  /* Sections */
+  section {
+    padding: 52px 0;
+  }
+
+  .sec-head {
+    margin-bottom: 24px;
+  }
+  .sec-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sec-eyebrow::before {
+    content: "// ";
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .sec-title {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .sec-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  #company {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    color: #1a1a1a;
+  }
+  .company-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+  #company > .container {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    padding-top: 28px;
+  }
+  #company .sec-title {
+    color: #0b1e3b;
+  }
+  #company .sec-desc {
+    color: #475569;
+  }
+  .company-banner {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 18px 40px rgba(2, 74, 216, 0.12);
+    margin-bottom: 18px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+  }
+  .company-banner:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18);
+    border-color: rgba(2, 74, 216, 0.32);
+  }
+  .company-banner:active {
+    transform: translateY(-2px) scale(0.98);
+  }
+  .company-banner.is-selected {
+    transform: translateY(-6px);
+    border-color: rgba(2, 74, 216, 0.55);
+    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.20), 0 0 0 3px rgba(2, 74, 216, 0.14);
+  }
+  .company-banner.is-popping {
+    animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .company-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .company-banner:hover img,
+  .company-banner.is-selected img {
+    transform: scale(1.03);
+  }
+  /* Vision + Portfolio Mix */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 760px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .vision-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 20px;
+    padding: 14px 14px 18px;
+    box-shadow: 0 16px 38px rgba(26, 26, 26, 0.07);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+  }
+  @keyframes visionPop {
+    0% { transform: translateY(-4px) scale(0.97); }
+    55% { transform: translateY(-10px) scale(1.025); }
+    100% { transform: translateY(-6px) scale(1); }
+  }
+  .vision-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(2, 74, 216, 0.14);
+    border-color: rgba(2, 74, 216, 0.28);
+  }
+  .vision-card:active {
+    transform: translateY(-2px) scale(0.98);
+  }
+  .vision-card.is-selected {
+    transform: translateY(-6px);
+    border-color: rgba(2, 74, 216, 0.55);
+    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18), 0 0 0 3px rgba(2, 74, 216, 0.12);
+  }
+  .vision-card.is-popping {
+    animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vision-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    background: #eef4f7;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vision-card:hover .vision-img,
+  .vision-card.is-selected .vision-img {
+    transform: scale(1.04);
+  }
+  .vision-body {
+    padding: 14px 6px 4px;
+  }
+  #company .vision-card h3 {
+    color: #0b1e3b;
+  }
+  #company .vision-card p {
+    color: #475569;
+    word-break: keep-all;
+  }
+
+  .pillar-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #024ad8;
+    margin-bottom: 8px;
+    position: relative;
+    padding-bottom: 6px;
+  }
+  .pillar-tag::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 24px;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(2, 74, 216, 0.35);
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .vision-card.is-selected .pillar-tag::after,
+  .vision-card:hover .pillar-tag::after {
+    width: 44px;
+    background: #024ad8;
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .mix-box {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .mix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mix-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 14px;
+  }
+  .mix-seg-1 { width: 47%; background: #0b2545; }
+  .mix-seg-2 { width: 39%; background: #2563eb; }
+  .mix-seg-3 { width: 9%; background: #38bdf8; }
+  .mix-seg-4 { width: 5%; background: #94a3b8; }
+
+  .mix-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .mix-legend { grid-template-columns: repeat(4, 1fr); }
+  }
+  .mix-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* Products — Sejong Medical Minimal Gallery Style */
+  #products {
+    background: #ffffff;
+    color: #0f172a;
+    padding: 0 0 56px;
+  }
+  .products-hero-banner {
+    position: relative;
+    width: 100%;
+    height: clamp(150px, 23vh, 220px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: clamp(24px, 3.6vh, 42px);
+  }
+  .products-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+    background: url("img/products-bg.jpg") center 42% / cover no-repeat;
+    animation: networkBgPan 16s ease-in-out infinite alternate;
+    will-change: transform;
+    z-index: 0;
+  }
+  .products-hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 30, 59, 0.30) 0%, rgba(11, 30, 59, 0.48) 100%);
+    z-index: 1;
+  }
+  #products .sec-head {
+    margin-bottom: 24px;
+  }
+  #products .sec-title {
+    color: #0b1e3b;
+  }
+  #products .sec-desc {
+    color: #64748b;
+  }
+  /* Products Sidebar + Card Layout (Reference Style with MDSK Blue) */
+  .products-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 832px;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .products-layout {
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+  }
+  @media (min-width: 900px) {
+    .products-layout.has-detail {
+      max-width: 1080px;
+      grid-template-columns: 200px minmax(250px, 330px) 1fr;
+      gap: clamp(18px, 2.2vw, 30px);
+    }
+    .products-layout.has-detail .prod-card {
+      max-width: 330px;
+      padding: clamp(18px, 2.4vh, 26px) 20px clamp(16px, 2vh, 22px);
+    }
+    .products-layout.has-detail .prod-img-wrap {
+      height: clamp(140px, 22vh, 220px);
+      margin-bottom: 14px;
+    }
+  }
+
+  .prod-detail-panel {
+    display: none;
+    background: transparent;
+    text-align: left;
+    animation: heroFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (min-width: 900px) {
+    .products-layout.has-detail .prod-detail-panel {
+      display: block;
+    }
+  }
+  .prod-detail-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: clamp(6px, 1vh, 10px);
+  }
+  .prod-detail-maker {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+  .prod-detail-title {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+  .prod-detail-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #e8e8e8;
+    color: #0f172a;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .prod-detail-close:hover {
+    background: #cbd5e1;
+  }
+  .prod-detail-desc {
+    font-size: clamp(12.5px, 1.35vh, 13.5px);
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+    word-break: keep-all;
+  }
+  .prod-detail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 0.85vh, 8px);
+    margin-bottom: clamp(10px, 1.6vh, 16px);
+  }
+  .prod-detail-list li {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: clamp(7px, 1.05vh, 11px) 14px;
+    font-size: clamp(12px, 1.3vh, 13px);
+    color: #0f172a;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .prod-detail-list li strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+  .prod-detail-cta {
+    width: 100%;
+    border-radius: 4px;
+    padding: clamp(9px, 1.3vh, 12px) 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .prod-sidebar {
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    background: #f7f7f7;
+    box-shadow: 0 6px 20px rgba(26, 26, 26, 0.04);
+  }
+  .prod-sidebar-head {
+    background: #024ad8;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 22px 24px;
+  }
+  .prod-sidebar-list {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 8px;
+  }
+  .prod-cat-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 15px 20px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #3d3d3d;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .prod-cat-btn:last-child {
+    border-bottom: none;
+  }
+  .prod-cat-btn:hover {
+    background: #ffffff;
+    color: #024ad8;
+  }
+  .prod-cat-btn.active {
+    background: #ffffff;
+    color: #024ad8;
+  }
+  .prod-cat-arrow {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #c2c2c2;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .prod-cat-btn:hover .prod-cat-arrow,
+  .prod-cat-btn.active .prod-cat-arrow {
+    background: #024ad8;
+    transform: translateX(2px);
+  }
+
+  .product-grid {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .prod-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 460px;
+    padding: 28px 26px 24px;
+    text-align: center;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .prod-card.is-active {
+    display: flex;
+    animation: heroFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .prod-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(26, 26, 26, 0.06);
+    border-color: #cbd5e1;
+  }
+
+  .prod-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .prod-card:hover .prod-img-wrap img {
+    transform: scale(1.03);
+  }
+
+  .prod-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .prod-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+    margin-bottom: 14px;
+  }
+  .prod-sub {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+    word-break: keep-all;
+  }
+
+  .prod-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .btn-detail-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 38px;
+    border-radius: 4px;
+    border: 1px solid #c2c2c2;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .btn-detail-pill:hover {
+    border-color: #1a1a1a;
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+  .btn-outline {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 4px;
+    border: 1px solid #c2c2c2;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-outline:hover {
+    background: #f8fafc;
+  }
+  .btn-teal-sm {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+
+  @keyframes networkBgPan {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+    }
+    100% {
+      transform: scale(1.03) translate3d(1%, -1.5%, 0);
+    }
+  }
+  @keyframes networkLightFlow {
+    0% {
+      transform: translateX(-35%) skewX(-12deg);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateX(15%) skewX(-12deg);
+      opacity: 0.65;
+    }
+    100% {
+      transform: translateX(65%) skewX(-12deg);
+      opacity: 0.35;
+    }
+  }
+  #network {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 0 0 56px;
+  }
+  .network-hero-banner {
+    position: relative;
+    width: 100%;
+    height: clamp(150px, 23vh, 220px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: clamp(24px, 3.6vh, 42px);
+  }
+  .network-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+    background: url("img/network-bg.jpg") center 42% / cover no-repeat;
+    animation: networkBgPan 16s ease-in-out infinite alternate;
+    will-change: transform;
+    z-index: 0;
+  }
+  .network-hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 30, 59, 0.32) 0%, rgba(11, 30, 59, 0.50) 100%);
+    z-index: 1;
+  }
+  .network-hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+    color: #ffffff;
+  }
+  .network-hero-inner .sec-eyebrow {
+    color: #bfdbfe;
+    margin-bottom: 6px;
+  }
+  .network-hero-inner .sec-title {
+    color: #ffffff !important;
+    font-size: clamp(24px, 3.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 12px rgba(11, 30, 59, 0.35);
+    margin-bottom: 6px;
+  }
+  .network-hero-inner .sec-desc {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 14px;
+    margin: 0 auto;
+  }
+  .timeline-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 16px rgba(26, 26, 26, 0.03);
+    margin-bottom: 18px;
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+  }
+  .timeline-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(2, 74, 216, 0.14);
+    border-color: rgba(2, 74, 216, 0.28);
+  }
+  .timeline-card:active {
+    transform: translateY(-2px) scale(0.985);
+  }
+  .timeline-card.is-selected {
+    transform: translateY(-6px);
+    border-color: rgba(2, 74, 216, 0.55);
+    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18), 0 0 0 3px rgba(2, 74, 216, 0.12);
+  }
+  .timeline-card.is-popping {
+    animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .timeline-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0b1e3b;
+    margin-bottom: 18px;
+  }
+  .timeline-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+  @media (min-width: 640px) {
+    .timeline-track {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+  }
+  .tl-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .tl-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--navy);
+    margin: 0 auto 10px;
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 2px var(--border);
+  }
+  .tl-item.is-latest .tl-dot {
+    background: var(--teal);
+    box-shadow: 0 0 0 2px #bfdbfe;
+  }
+  .tl-year {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .tl-item.is-latest .tl-year {
+    color: var(--teal);
+  }
+  .tl-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* Network & History */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 760px) {
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 720px) {
+    .timeline { grid-template-columns: repeat(4, 1fr); }
+  }
+  .tl-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .tl-year {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .photo-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(26, 26, 26, 0.03);
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+  }
+  .photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(2, 74, 216, 0.14);
+    border-color: rgba(2, 74, 216, 0.28);
+  }
+  .photo-card:active {
+    transform: translateY(-2px) scale(0.985);
+  }
+  .photo-card.is-selected {
+    transform: translateY(-6px);
+    border-color: rgba(2, 74, 216, 0.55);
+    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18), 0 0 0 3px rgba(2, 74, 216, 0.12);
+  }
+  .photo-card.is-popping {
+    animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .photo-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .photo-card:hover img,
+  .photo-card.is-selected img {
+    transform: scale(1.03);
+  }
+  #network .photo-card-body h3 {
+    color: #0b1e3b;
+  }
+  #network .photo-card-body p {
+    color: #475569;
+  }
+  #network .tl-year {
+    color: #0b1e3b;
+  }
+  #network .tl-item.is-latest .tl-year {
+    color: #024ad8;
+  }
+  #network .tl-desc {
+    color: #475569;
+  }
+  .photo-card.map-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .photo-card.map-card .map-img-wrap {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .photo-card.map-card .map-img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    display: block;
+  }
+  .network-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .network-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .network-left .grid-2 {
+    flex: 1;
+  }
+  .network-left .photo-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .network-left .photo-card img {
+    flex: 1;
+    min-height: 180px;
+    object-fit: cover;
+  }
+  .photo-card-body {
+    padding: 16px 18px;
+  }
+  .photo-card-body h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .photo-card-body p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 820px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.15fr;
+    }
+  }
+
+  .contact-info-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    overflow: hidden;
+  }
+  .contact-banner {
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-banner img {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: cover;
+    object-position: center 82%;
+    display: block;
+  }
+  .contact-meta {
+    padding: 14px 18px;
+  }
+  .contact-meta h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .contact-meta .info-row {
+    padding: 6px 0;
+    gap: 1px;
+  }
+  .contact-meta .info-label {
+    font-size: 10.5px;
+  }
+  .contact-meta .info-val {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-subtle);
+  }
+  .info-val {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .form-control:focus {
+    outline: 2px solid var(--teal);
+    border-color: transparent;
+  }
+  textarea.form-control {
+    min-height: 88px;
+    resize: vertical;
+  }
+
+  .toast {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .toast.show { display: block; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(26, 26, 26, 0.6);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-sheet {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 600px;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    padding: 22px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  @media (min-width: 640px) {
+    .modal-sheet {
+      border-radius: 20px;
+      padding: 24px;
+    }
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .modal-list li {
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .modal-list strong {
+    display: block;
+    font-size: 12px;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 14px 0 18px;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+  .site-footer-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  .sf-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .sf-brand {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .sf-slogan {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+  }
+  .sf-body {
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .sf-company {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .sf-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .sf-meta span.sf-sep {
+    margin: 0 7px;
+    color: #cbd5e1;
+  }
+  .sf-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-subtle);
+  }
+  .sf-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .sf-links span.sf-sep {
+    color: #cbd5e1;
+  }
+  @media (max-width: 767px) {
+    /* 좌은 화면에서는 상단 메뉴가 잘려 보이므로 숨김 (KOR/ENG 전환은 유지) */
+    .nav-wrap nav {
+      display: none;
+    }
+    .sf-top {
+      margin-bottom: 4px;
+    }
+    .sf-brand {
+      font-size: 11.5px;
+    }
+    .sf-slogan {
+      font-size: 9.5px;
+    }
+    .sf-body {
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .sf-company {
+      font-size: 10.5px;
+      margin-bottom: 1px;
+    }
+    .sf-meta {
+      font-size: 9.5px;
+    }
+    .sf-bottom {
+      font-size: 9px;
+    }
+  }
+
+  /* One page per screen on ALL viewports */
+  .hero, #company, #products, #network, #contact {
+    height: calc(100vh - 61px);
+    height: calc(100dvh - 61px);
+    min-height: 0;
+    scroll-margin-top: 61px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .hero::-webkit-scrollbar,
+  #company::-webkit-scrollbar,
+  #products::-webkit-scrollbar,
+  #network::-webkit-scrollbar,
+  #contact::-webkit-scrollbar {
+    display: none;
+  }
+  /* 네트워크 섹션은 한 화면(100dvh - 61px) 안에 딱 맞게 들어오도록 구성 */
+  #network {
+    height: calc(100vh - 61px);
+    height: calc(100dvh - 61px);
+    overflow-y: auto;
+  }
+
+  /* TDM-inspired Contact Banner + Sitemap (MDSK Bright Blue & White Tone) */
+  .contact-hero-banner {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(125deg, #0b2663 0%, #024ad8 55%, #1d6bf3 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: clamp(36px, 6.2vh, 64px) 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .contact-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 68% 90% at 88% 120%, rgba(147, 197, 253, 0.32) 0%, rgba(59, 130, 246, 0.12) 45%, transparent 72%),
+      radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.10) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  .contact-hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -8%;
+    bottom: -115%;
+    width: 58%;
+    aspect-ratio: 2 / 1;
+    border-radius: 50%;
+    border: 1px solid rgba(191, 219, 254, 0.28);
+    box-shadow: 0 0 40px rgba(147, 197, 253, 0.18);
+    pointer-events: none;
+  }
+  .chb-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .chb-title {
+    font-size: clamp(22px, 2.8vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  .chb-desc {
+    font-size: clamp(13.5px, 1.4vw, 16px);
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: clamp(16px, 2.4vh, 24px);
+    font-weight: 400;
+  }
+  .chb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 34px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .chb-btn:hover {
+    background: #ffffff;
+    color: #024ad8;
+    border-color: #ffffff;
+  }
+
+  .contact-sitemap {
+    flex: 1;
+    width: 100%;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    padding: clamp(24px, 4.2vh, 48px) 0;
+  }
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr 1fr 1fr;
+    gap: clamp(20px, 3vw, 44px);
+    align-items: start;
+  }
+  .sitemap-col-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sitemap-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sitemap-list a,
+  .sitemap-list button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    transition: color 0.15s;
+  }
+  .sitemap-list a:hover,
+  .sitemap-list button:hover {
+    color: var(--teal);
+  }
+  .sitemap-prod-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .sitemap-subhead {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  /* Network Redesign (Airy Wave Banner + 3-Col Stats & Real Korea Map + 2 Rounded Photo Cards) */
+  section#network {
+    background: linear-gradient(180deg, #f3f7fe 0%, #f7faff 58%, #ffffff 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .network-slim-banner {
+    position: relative;
+    width: 100%;
+    height: clamp(148px, 26vh, 260px);
+    background:
+      linear-gradient(96deg, rgba(242, 247, 255, 0.96) 0%, rgba(242, 247, 255, 0.88) 38%, rgba(235, 244, 255, 0.24) 72%, rgba(235, 244, 255, 0.04) 100%),
+      url('img/network-bg.jpg') right center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .nw-banner-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: clamp(18px, 2.6vh, 30px);
+  }
+  .nw-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(4px, 0.8vh, 8px);
+  }
+  .nw-eyebrow {
+    font-size: clamp(11px, 0.9vw, 13px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #0b2a6f;
+    text-transform: uppercase;
+  }
+  .nw-eyebrow-line {
+    width: 56px;
+    height: 1px;
+    background: rgba(11, 42, 111, 0.35);
+    display: inline-block;
+  }
+  .network-slim-banner h2 {
+    font-size: clamp(22px, 2.4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #0b2a6f;
+    margin: 0 0 clamp(4px, 0.6vh, 8px);
+    line-height: 1.18;
+  }
+  .nw-banner-sub {
+    font-size: clamp(12.5px, 1.05vw, 15.5px);
+    font-weight: 500;
+    color: #334155;
+    margin: 0;
+  }
+  .nw-banner-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(26px, 4.4vh, 48px);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .network-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: clamp(10px, 1.8vh, 22px);
+    padding-top: clamp(4px, 0.8vh, 12px);
+    padding-bottom: clamp(14px, 2.4vh, 28px);
+    min-height: 0;
+    position: relative;
+    z-index: 3;
+  }
+  .network-top-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1fr 1.52fr;
+    gap: clamp(14px, 2.2vw, 34px);
+    align-items: center;
+  }
+  .nk-item {
+    padding: 0;
+    text-align: center;
+  }
+  .nk-left-kpi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .nk-val {
+    font-size: clamp(26px, 2.9vw, 44px);
+    font-weight: 800;
+    color: #0b4fdb;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .nk-left-kpi .nk-val {
+    font-size: clamp(32px, 3.5vw, 52px);
+  }
+  .nk-label {
+    font-size: clamp(12.5px, 1.05vw, 16px);
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 5px;
+  }
+  .nk-underline {
+    width: 48px;
+    height: 2px;
+    background: rgba(11, 79, 219, 0.18);
+    margin: clamp(8px, 1.2vh, 14px) auto 0;
+    border-radius: 2px;
+  }
+  .network-map-svg-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .network-map-svg {
+    height: clamp(210px, 33vh, 336px);
+    width: auto;
+    max-width: 100%;
+    display: block;
+    filter: drop-shadow(0 10px 20px rgba(11, 79, 219, 0.08));
+  }
+  .network-right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.8vh, 22px);
+  }
+  .network-right-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 2vw, 28px);
+    align-items: end;
+  }
+  .network-right-kpis .nk-item {
+    text-align: center;
+  }
+  .network-hubs-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 2vw, 28px);
+    padding-top: clamp(12px, 1.8vh, 20px);
+    border-top: 1px solid rgba(15, 23, 42, 0.12);
+    text-align: center;
+  }
+  .nh-block {
+    padding: 0 6px;
+  }
+  .nh-block + .nh-block {
+    border-left: 1px solid rgba(15, 23, 42, 0.09);
+  }
+  .nh-block h3 {
+    font-size: clamp(15px, 1.25vw, 19px);
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .nh-block p {
+    font-size: clamp(11.5px, 0.9vw, 13.5px);
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin: 0;
+  }
+  .network-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px, 1.8vw, 24px);
+    margin-top: 0;
+  }
+  .network-photo-box {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: var(--surface-2);
+    height: clamp(132px, 23vh, 236px);
+    width: 100%;
+    box-shadow: 0 10px 24px rgba(11, 42, 111, 0.08);
+  }
+  .network-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .network-photo-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(6, 20, 52, 0.84) 0%, rgba(6, 20, 52, 0.30) 48%, transparent 100%);
+    pointer-events: none;
+  }
+  .np-overlay {
+    position: absolute;
+    left: clamp(14px, 1.6vw, 24px);
+    right: clamp(14px, 1.6vw, 24px);
+    bottom: clamp(12px, 1.6vh, 20px);
+    z-index: 2;
+    color: #ffffff;
+  }
+  .np-title {
+    font-size: clamp(15px, 1.25vw, 19px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0 0 2px;
+  }
+  .np-sub {
+    font-size: clamp(10px, 0.78vw, 11.5px);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    display: inline-block;
+    min-width: 160px;
+  }
+  @media (max-width: 767px) {
+    #network {
+      height: auto;
+      min-height: calc(100vh - 61px);
+      min-height: calc(100dvh - 61px);
+    }
+    .network-slim-banner {
+      height: 138px;
+      background:
+        linear-gradient(96deg, rgba(242, 247, 255, 0.95) 0%, rgba(242, 247, 255, 0.84) 52%, rgba(235, 244, 255, 0.25) 100%),
+        url('img/network-bg.jpg') right center/cover no-repeat;
+    }
+    .nw-banner-inner {
+      padding-bottom: 16px;
+    }
+    .nw-eyebrow-line {
+      width: 32px;
+    }
+    .network-slim-banner h2 {
+      font-size: 20px;
+    }
+    .nw-banner-sub {
+      font-size: 12px;
+    }
+    .network-body {
+      padding-top: 8px;
+      padding-bottom: 24px;
+      gap: 14px;
+    }
+    .network-top-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .nk-left-kpi .nk-val,
+    .nk-val {
+      font-size: 26px;
+    }
+    .nk-label {
+      font-size: 12px;
+    }
+    .network-map-svg {
+      height: auto;
+      width: 100%;
+      max-width: 240px;
+    }
+    .network-right-kpis {
+      gap: 10px;
+    }
+    .network-hubs-row {
+      gap: 10px;
+      padding-top: 12px;
+    }
+    .nh-block h3 {
+      font-size: 15px;
+    }
+    .nh-block p {
+      font-size: 11.5px;
+    }
+    .network-photos {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .network-photo-box {
+      height: 112px;
+      border-radius: 10px;
+    }
+    .np-title {
+      font-size: 13px;
+    }
+    .np-sub {
+      font-size: 8.5px;
+      min-width: 0;
+      padding-bottom: 3px;
+    }
+  }
+  .contact-modal-sheet {
+    max-width: 520px;
+  }
+  .contact-modal-sheet .form-group {
+    margin-bottom: 10px;
+  }
+
+  /* Tablet & Desktop (>= 768px) */
+  @media (min-width: 768px) {
+    .hero {
+      align-items: flex-end;
+      padding: 32px 0 clamp(28px, 5vh, 64px);
+      overflow: hidden;
+    }
+    #company {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: clamp(10px, 2.2vh, 28px) 0;
+    }
+    #contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+    }
+    #contact footer {
+      padding: clamp(12px, 1.8vh, 20px) 0;
+      margin-top: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    #products, #network {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 0 0 clamp(12px, 2.2vh, 28px);
+    }
+    .products-hero-banner,
+    .network-hero-banner {
+      height: clamp(108px, 18vh, 200px);
+      margin-bottom: clamp(12px, 2.4vh, 34px);
+      flex-shrink: 0;
+    }
+    #company .sec-head,
+    #products .sec-head,
+    #network .sec-head,
+    #contact .sec-head {
+      margin-bottom: clamp(6px, 1.2vh, 14px);
+    }
+    #company .company-banner {
+      max-width: clamp(240px, 36vh, 460px);
+      margin: 0 auto clamp(6px, 1.1vh, 14px);
+    }
+    #company .company-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    #company .vision-img {
+      aspect-ratio: auto;
+      height: clamp(72px, 12vh, 145px);
+    }
+    #company .vision-card {
+      padding: clamp(10px, 1.4vh, 16px);
+    }
+    .prod-card {
+      max-width: 480px;
+      padding: clamp(18px, 2.6vh, 30px) 24px clamp(16px, 2.2vh, 26px);
+    }
+    .prod-img-wrap {
+      height: clamp(160px, 24vh, 250px);
+    }
+    .card {
+      padding: clamp(10px, 1.5vh, 18px);
+    }
+    .card.contact-info-card {
+      padding: 0;
+    }
+    .timeline-card {
+      padding: clamp(10px, 1.6vh, 20px);
+      margin-bottom: clamp(8px, 1.4vh, 16px);
+    }
+    .tl-item {
+      padding: clamp(8px, 1.2vh, 14px);
+    }
+    .timeline {
+      margin-bottom: clamp(8px, 1.4vh, 16px);
+    }
+    .grid-2, .network-split, .network-left {
+      gap: clamp(8px, 1.4vh, 16px);
+    }
+    .network-split {
+      grid-template-columns: 1.45fr 1fr;
+      align-items: stretch;
+    }
+    .photo-card.map-card {
+      height: 100%;
+    }
+    .photo-card.map-card .map-img-wrap {
+      flex: 1;
+      min-height: 0;
+    }
+    .photo-card.map-card .map-img-wrap img {
+      height: clamp(180px, 34vh, 390px);
+      max-height: none;
+    }
+    .photo-card img {
+      height: clamp(90px, 14vh, 175px);
+    }
+    .photo-card-body {
+      padding: clamp(8px, 1.2vh, 14px) clamp(10px, 1.4vh, 16px);
+    }
+    .contact-grid {
+      gap: clamp(10px, 1.5vh, 18px);
+    }
+    .contact-banner img {
+      width: 100%;
+      height: auto;
+      max-height: clamp(100px, 23.5vh, 222px);
+      object-fit: cover;
+      object-position: center 82%;
+    }
+    .contact-meta {
+      padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.6vh, 18px);
+    }
+    .contact-meta .info-row {
+      padding: clamp(3px, 0.5vh, 6px) 0;
+    }
+    .info-row {
+      padding: clamp(5px, 0.9vh, 10px) 0;
+    }
+    .form-group {
+      margin-bottom: clamp(5px, 0.9vh, 10px);
+    }
+    .form-control {
+      padding: clamp(5px, 0.8vh, 9px) 12px;
+    }
+    textarea.form-control {
+      min-height: clamp(48px, 6.8vh, 80px);
+    }
+  }
+
+  /* Mobile (< 768px): compact per-section fit */
+  @media (max-width: 767px) {
+    #company {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 16px 0;
+    }
+    #company .sec-head {
+      margin-bottom: 10px;
+    }
+    #company .company-banner {
+      max-width: 240px;
+      margin: 0 auto 10px;
+    }
+    #company .grid-3 {
+      gap: 8px;
+    }
+    #company .vision-card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+    }
+    #company .vision-img {
+      width: 72px;
+      height: 58px;
+      aspect-ratio: auto;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    #company .vision-body {
+      padding: 0;
+    }
+    #company .pillar-tag {
+      margin-bottom: 2px;
+    }
+    #company .vision-body h3 {
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+    #company .vision-body p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    #products, #network {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 0 0 16px;
+    }
+    .products-hero-banner,
+    .network-hero-banner {
+      height: 104px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .products-layout {
+      gap: 10px;
+    }
+    .prod-sidebar-head {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .prod-sidebar-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0;
+    }
+    .prod-cat-btn {
+      padding: 10px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid #eef2f7;
+      border-right: 1px solid #eef2f7;
+    }
+    .prod-cat-btn:nth-child(2n) {
+      border-right: none;
+    }
+    .prod-cat-btn:nth-child(n+3) {
+      border-bottom: none;
+    }
+    .prod-cat-arrow {
+      width: 17px;
+      height: 17px;
+      font-size: 11px;
+    }
+    .prod-card {
+      padding: 16px 16px 14px;
+    }
+    .prod-img-wrap {
+      height: clamp(150px, 26vh, 210px);
+      margin-bottom: 12px;
+    }
+    .prod-title {
+      margin-bottom: 10px;
+    }
+    #network .timeline {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    #network .tl-item {
+      padding: 8px 6px;
+    }
+    #network .tl-year {
+      font-size: 16px;
+    }
+    #network .tl-desc {
+      font-size: 11px;
+    }
+    #network .timeline-card {
+      padding: 10px;
+      margin-bottom: 0;
+    }
+    #network .network-split,
+    #network .network-left {
+      gap: 10px;
+    }
+    #network .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    #network .photo-card img {
+      height: 76px;
+    }
+    #network .photo-card-body {
+      padding: 8px 10px;
+    }
+    #network .photo-card-body h3 {
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    #network .photo-card-body p {
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    #network .photo-card.map-card .map-img-wrap {
+      padding: 6px;
+    }
+    #network .photo-card.map-card .map-img-wrap img {
+      max-height: 170px;
+    }
+    #contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+    }
+    #contact footer {
+      padding: 10px 0;
+      margin-top: 0;
+      font-size: 11px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  /* ============================================================
+     한 화면 = 한 섹션: 각 섹션이 화면 높이에 꽉 차도록 채움 보정
+     (데스크톱: 내용 세로 중앙 정렬 / 모바일: 배너 문구 잘림 방지·
+      문의 폼 2열 압축 / 짧은 화면: 한 단계 더 압축)
+     ============================================================ */
+  @media (min-width: 768px) {
+    #products > .container,
+    #network > .container {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+    .product-grid {
+      justify-content: center;
+    }
+    .prod-card {
+      max-width: 520px;
+    }
+    .prod-img-wrap {
+      height: clamp(200px, 30vh, 300px);
+    }
+    .photo-card img {
+      height: clamp(110px, 17vh, 200px);
+    }
+    .photo-card.map-card .map-img-wrap img {
+      height: clamp(200px, 38vh, 430px);
+    }
+  }
+
+  /* 큰 모니터(1440×900 이상급): 카드·사진을 키워 화면을 더 채움 */
+  @media (min-width: 900px) and (min-height: 880px) {
+    .prod-img-wrap {
+      height: clamp(240px, 36vh, 380px);
+    }
+    #products .prod-card {
+      max-width: 560px;
+    }
+    .photo-card img {
+      height: clamp(140px, 20vh, 260px);
+    }
+    .photo-card.map-card .map-img-wrap img {
+      height: clamp(260px, 44vh, 560px);
+    }
+  }
+
+  @media (max-width: 767px) {
+    /* 배너 문구가 잘리지 않도록 높이 자동 */
+    .products-hero-banner,
+    .network-hero-banner {
+      height: auto;
+      min-height: 0;
+      padding: 14px 16px;
+    }
+    .products-hero-banner .sec-eyebrow,
+    .network-hero-banner .sec-eyebrow {
+      font-size: 10.5px;
+      margin-bottom: 4px;
+    }
+    .products-hero-banner .sec-title,
+    .network-hero-banner .sec-title {
+      font-size: 19px;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .products-hero-banner .sec-desc,
+    .network-hero-banner .sec-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 0;
+    }
+    #products > .container,
+    #network > .container {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+    #products > .container > .prod-dropdown {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 12px;
+    }
+    #products .prod-img-wrap {
+      height: clamp(170px, 26vh, 260px);
+    }
+    /* 문의 섹션: 한 화면에 담기게 압축 */
+    #contact {
+      padding: 0;
+    }
+    .contact-hero-banner {
+      padding: 24px 16px;
+    }
+    .chb-title {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+    .chb-desc {
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .chb-btn {
+      padding: 7px 22px;
+      font-size: 12px;
+    }
+    .contact-sitemap {
+      padding: 16px 0;
+      align-items: center;
+    }
+    .sitemap-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+    }
+    .sitemap-col-title {
+      font-size: 12.5px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .sitemap-prod-cols {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .sitemap-subhead {
+      font-size: 11.5px;
+      margin-bottom: 4px;
+    }
+    .sitemap-list {
+      gap: 5px;
+    }
+    .sitemap-list a,
+    .sitemap-list button {
+      font-size: 11.5px;
+    }
+    #contact footer {
+      padding: 8px 0;
+      margin-top: 0;
+      font-size: 9.5px;
+    }
+  }
+
+  /* 짧은 모바일 화면(높이 780px 이하)은 한 단계 더 압축 */
+  @media (max-width: 767px) and (max-height: 780px) {
+    .products-hero-banner,
+    .network-hero-banner {
+      padding: 10px 14px;
+    }
+    .products-hero-banner .sec-title,
+    .network-hero-banner .sec-title {
+      font-size: 17px;
+    }
+    .products-hero-banner .sec-desc,
+    .network-hero-banner .sec-desc {
+      font-size: 11px;
+    }
+    #products .prod-img-wrap {
+      height: clamp(140px, 22vh, 190px);
+    }
+    #network .photo-card img {
+      height: 64px;
+    }
+    #network .photo-card.map-card .map-img-wrap img {
+      max-height: 120px;
+    }
+    #network .timeline-card {
+      padding: 8px;
+    }
+    #contact {
+      padding: 6px 0 0;
+    }
+    #contact .sec-head {
+      margin-bottom: 5px;
+    }
+    #contact .sec-desc {
+      font-size: 10.5px;
+    }
+    #contact .contact-banner img {
+      max-height: none;
+      aspect-ratio: 16 / 9;
+    }
+    #contact .contact-meta {
+      padding: 6px 9px;
+    }
+    #contact .contact-meta .info-val {
+      font-size: 11.5px;
+    }
+    #contact .form-control {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    #contact textarea.form-control {
+      min-height: 34px;
+    }
+    #contact .form-group {
+      margin-bottom: 3px;
+    }
+    #contact .form-group label {
+      font-size: 10px;
+      margin-bottom: 1px;
+    }
+    #contact footer {
+      padding: 3px 0;
+      margin-top: 3px;
+      font-size: 9px;
+    }
+  }
+
+  /* 태블릿 세로(768~899px): 문의 카드가 한 화면에 들어가게 */
+  @media (min-width: 768px) and (max-width: 899px) {
+    #contact .contact-banner img {
+      max-height: none;
+      aspect-ratio: 16 / 9;
+    }
+    #contact footer {
+      padding: 8px 0;
+      font-size: 11.5px;
+    }
+  }
+
+  /* 연혁 타임라인 항목이 2개일 때: 두 점 사이 연결선이 가려지지 않도록 아이템 배경 제거 */
+  @media (min-width: 640px) {
+    .timeline-track .tl-item {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+    }
+    .timeline-track::before {
+      top: 8px;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+  }
+
+  /* 가로 모드처럼 아주 낮은 화면에서는 한 페이지 고정을 풀고 일반 스크롤 */
+  @media (max-height: 520px) {
+    html {
+      scroll-snap-type: none;
+    }
+    .hero, #company, #products, #network, #contact {
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      scroll-snap-align: none;
+      scroll-snap-stop: normal;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="#" class="brand">
+      <div class="brand-mark"><img src="img/logo.png" alt="MDSK 메디시크 로고" /></div>
+      <div class="brand-text">
+        <span class="brand-name">MDSK 메디시크</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#company">회사소개</a>
+      <a href="#products">총판제품</a>
+      <a href="#network">연혁·네트워크</a>
+      <a href="#contact" class="nav-cta">도입·협력문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="ko">KOR</button>
+      <button type="button" class="lang-btn" data-lang="en">ENG</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-badge">TOTAL MEDICAL SOLUTION PARTNER</div>
+    <h1>더 나은 의료기술과<br><span class="hero-accent">수술 솔루션</span>을 탐색하고 제공합니다</h1>
+    <p>2009년 설립 이래 수술 소모품, 정형외과 임플란트, 바이오 의료기기까지 전국 병·의원의 수술 효율과 환자 안전을 높이는 전문 파트너입니다.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">총판제품 보기</a>
+      <a href="#contact" class="btn btn-ghost">제품·협력 문의하기</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="img/hero-banner.jpg?v=3" alt="MDSK 메디시크" />
+  </div>
+</section>
+
+<section id="company">
+  <video class="company-bg-video" autoplay muted loop playsinline poster="img/company-bg.jpg">
+    <source src="img/company-bg.mp4" type="video/mp4" />
+  </video>
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">01 · COMPANY &amp; VISION</div>
+      <h2 class="sec-title">Medical + Seek = MEDISEEK</h2>
+      <p class="sec-desc">검증된 기술과 현장 중심의 운영 효율을 기준으로 병원에 최적의 솔루션을 제안합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="products-hero-banner">
+    <div class="network-hero-inner">
+      <div class="sec-eyebrow">02 · EXCLUSIVE PORTFOLIO</div>
+      <h2 class="sec-title">MDSK 총판제품</h2>
+      <p class="sec-desc">MDSK가 공급하는 주요 제품입니다.</p>
+    </div>
+  </div>
+  <div class="container">
+
+    <div class="products-layout">
+      <aside class="prod-sidebar" aria-label="제품 카테고리">
+        <div class="prod-sidebar-head">PRODUCT</div>
+        <div class="prod-sidebar-list" role="tablist">
+          <button type="button" class="prod-cat-btn active" data-prod="surgiwarm">
+            <span class="prod-cat-label">기모바디워머</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+          <button type="button" class="prod-cat-btn" data-prod="bandlock">
+            <span class="prod-cat-label">석션매트</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+          <button type="button" class="prod-cat-btn" data-prod="genicem">
+            <span class="prod-cat-label">본시멘트</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+          <button type="button" class="prod-cat-btn" data-prod="surgybone">
+            <span class="prod-cat-label">합성골</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="product-grid">
+        <!-- SurgiWarm -->
+        <article class="prod-card is-active" data-prod="surgiwarm">
+          <div class="prod-img-wrap">
+            <img src="img/surgiwarm.jpg?v=sw2" alt="SurgiWarm">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">기모바디워머 · 씰리메드</p>
+            <h3 class="prod-title">SurgiWarm</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('surgiwarm')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- LockPlate -->
+        <article class="prod-card" data-prod="bandlock">
+          <div class="prod-img-wrap">
+            <img src="img/bandlock.jpg" alt="LockPlate">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">석션매트 · 씰리메드</p>
+            <h3 class="prod-title">LockPlate</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('bandlock')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GeniCem -->
+        <article class="prod-card" data-prod="genicem">
+          <div class="prod-img-wrap">
+            <img src="img/genicem.png" alt="GeniCem">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">본시멘트 · 메타바이오메드</p>
+            <h3 class="prod-title">GeniCem</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('genicem')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SurgyBone -->
+        <article class="prod-card" data-prod="surgybone">
+          <div class="prod-img-wrap">
+            <img src="img/surgybone.png" alt="SurgyBone">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">합성골 · 메타바이오메드</p>
+            <h3 class="prod-title">SurgyBone</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="openModal('surgybone')">자세히 보기</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="prod-detail-panel" id="inlineDetailPanel" aria-label="제품 상세 정보">
+        <div class="prod-detail-top">
+          <div>
+            <div id="dMaker" class="prod-detail-maker"></div>
+            <h3 id="dTitle" class="prod-detail-title"></h3>
+          </div>
+          <button type="button" class="prod-detail-close" onclick="closeInlineDetail()" aria-label="닫기">×</button>
+        </div>
+        <p id="dDesc" class="prod-detail-desc"></p>
+        <ul id="dList" class="prod-detail-list"></ul>
+        <button type="button" id="dCta" class="btn btn-primary prod-detail-cta">이 제품 도입 문의하기</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="network">
+  <div class="network-slim-banner">
+    <div class="container nw-banner-inner">
+      <div class="nw-eyebrow-row">
+        <span class="nw-eyebrow">OUR NETWORK</span>
+        <span class="nw-eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="nw-banner-title">전국 물류·영업 네트워크</h2>
+      <p class="nw-banner-sub">전국을 연결하는 안정적인 유통·물류 인프라</p>
+    </div>
+    <svg class="nw-banner-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,26 C380,68 1060,-8 1440,34 L1440,70 L0,70 Z" fill="#f3f7fe"/>
+    </svg>
+  </div>
+  <div class="container network-body">
+    <div class="network-top-grid">
+      <div class="nk-item nk-left-kpi">
+        <div class="nk-val">2,000+</div>
+        <div class="nk-label nk-l1">취급 품목</div>
+        <div class="nk-underline"></div>
+      </div>
+
+      <div class="network-map-svg-wrap">
+        <svg class="network-map-svg" viewBox="0 0 262 278" role="img" aria-label="인천 및 부산 네트워크 지도">
+        <defs>
+          <linearGradient id="krMapGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e3ecfb"/>
+            <stop offset="100%" stop-color="#cddcf6"/>
+          </linearGradient>
+          <radialGradient id="hubGlow">
+            <stop offset="0%" stop-color="#0b4fdb" stop-opacity="0.38"/>
+            <stop offset="65%" stop-color="#0b4fdb" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#0b4fdb" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g fill="url(#krMapGrad)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M92.0 253.3 L96.8 255.3 L98.3 258.4 L94.2 265.9 L84.7 269.5 L73.7 269.4 L71.8 271.5 L68.3 268.4 L67.7 264.1 L73.2 258.2 L92.0 253.3 Z"/>
+          <path d="M141.6 187.0 L142.8 191.4 L139.1 190.7 L141.6 187.0 ZM136.2 185.7 L137.5 187.2 L136.3 189.3 L138.5 192.6 L139.9 191.2 L142.7 191.8 L141.3 196.8 L138.6 197.3 L138.3 194.0 L135.8 196.7 L133.8 195.3 L132.6 190.0 L136.2 185.7 ZM167.3 181.1 L168.9 182.2 L167.9 188.5 L169.4 188.4 L168.1 190.9 L169.7 193.2 L167.0 192.2 L165.6 194.7 L167.4 195.9 L165.0 196.2 L164.5 197.7 L161.6 193.4 L163.5 192.8 L163.2 190.2 L160.8 192.5 L159.0 189.1 L161.2 186.8 L164.6 187.9 L163.5 185.7 L165.9 184.9 L165.3 182.6 L166.2 183.7 L167.3 181.1 ZM155.0 153.1 L160.3 151.7 L161.2 149.6 L161.6 152.5 L164.4 154.6 L166.4 153.8 L171.5 155.3 L176.5 151.8 L180.1 152.7 L180.7 154.4 L178.8 155.6 L179.7 157.1 L184.2 158.8 L188.7 163.0 L179.9 171.6 L171.8 175.3 L173.7 177.8 L172.1 178.7 L168.2 177.9 L167.6 175.7 L164.6 176.0 L163.5 172.8 L162.7 174.0 L165.6 179.7 L163.2 180.5 L161.5 177.6 L155.4 180.7 L159.5 179.9 L160.2 182.4 L157.7 183.4 L157.0 188.2 L158.2 187.2 L158.9 188.6 L156.4 194.7 L153.8 191.5 L155.9 189.7 L152.1 187.8 L154.4 187.5 L153.5 185.8 L151.5 187.7 L149.9 185.8 L148.1 186.2 L148.3 188.2 L145.1 187.7 L141.5 185.2 L141.3 181.4 L139.6 184.1 L137.4 182.4 L136.5 185.1 L131.8 186.0 L131.1 180.6 L125.3 173.8 L123.6 167.9 L126.9 162.6 L124.0 155.4 L126.9 145.9 L135.9 138.2 L137.6 141.1 L145.2 142.8 L148.3 147.6 L146.8 151.0 L152.4 151.0 L155.0 153.1 Z"/>
+          <path d="M197.8 151.2 L194.0 149.8 L190.3 151.0 L190.0 148.7 L185.7 147.5 L182.7 149.7 L182.9 151.7 L179.2 153.3 L176.5 151.8 L171.5 155.3 L163.5 154.3 L161.6 152.5 L161.9 147.8 L167.4 147.7 L167.4 144.4 L170.6 139.7 L169.9 135.5 L167.7 133.3 L161.2 135.2 L159.8 139.1 L159.2 137.2 L156.9 137.9 L155.8 141.4 L159.2 142.5 L155.6 145.7 L157.5 148.6 L154.2 148.6 L156.3 151.6 L155.6 153.1 L152.4 151.0 L146.8 151.0 L148.3 147.6 L145.2 142.8 L140.8 142.4 L135.7 139.3 L136.7 136.9 L135.4 133.0 L138.8 130.7 L139.8 124.2 L142.4 124.2 L140.7 120.7 L139.0 121.8 L136.0 119.7 L134.4 120.5 L136.6 109.2 L132.3 105.1 L135.3 101.9 L137.6 103.8 L137.6 101.5 L135.8 100.2 L138.8 97.9 L143.1 99.4 L141.6 97.4 L142.6 94.1 L149.0 94.1 L149.9 91.3 L153.0 94.1 L157.0 94.3 L157.8 88.6 L166.2 81.9 L170.1 83.7 L171.4 80.8 L175.8 82.9 L176.9 80.6 L182.5 81.7 L183.7 80.1 L189.2 82.9 L190.7 79.3 L194.4 77.9 L196.9 81.9 L196.4 90.5 L198.9 96.4 L198.8 99.8 L196.3 103.6 L197.7 109.4 L194.8 119.9 L194.9 124.8 L197.4 129.1 L194.9 131.6 L197.9 134.5 L201.6 129.9 L203.1 133.1 L200.5 137.6 L197.8 151.2 ZM255.5 58.2 L255.8 61.4 L253.8 62.5 L251.3 61.4 L250.9 59.9 L255.5 58.2 Z"/>
+          <path d="M88.2 212.3 L90.1 213.6 L91.2 217.7 L88.6 217.7 L86.8 215.7 L86.4 213.3 L88.2 212.3 ZM109.5 207.9 L109.1 210.9 L105.6 210.9 L104.6 209.2 L109.5 207.9 ZM71.0 203.2 L76.2 207.3 L75.5 210.4 L71.4 213.5 L66.4 214.4 L64.6 211.5 L71.1 205.7 L71.0 203.2 ZM130.3 196.1 L132.0 197.7 L131.8 203.4 L128.8 201.5 L130.3 196.1 ZM64.3 193.9 L68.8 196.8 L65.8 198.6 L63.7 196.9 L64.3 193.9 ZM60.9 192.6 L61.0 194.8 L56.8 196.5 L56.6 194.6 L60.9 192.6 ZM63.5 186.2 L65.2 187.9 L64.4 189.7 L60.9 189.7 L63.5 186.2 ZM123.6 167.9 L125.3 173.8 L131.9 182.2 L126.0 188.6 L124.1 187.0 L126.2 191.4 L131.4 189.9 L130.4 196.0 L128.6 196.8 L126.8 195.0 L126.1 200.4 L123.3 200.5 L122.5 198.3 L124.1 194.9 L120.6 189.2 L116.6 191.6 L115.5 195.7 L119.6 199.1 L120.7 203.0 L116.3 203.6 L117.9 205.0 L113.8 208.8 L114.1 210.2 L110.9 206.6 L105.1 205.3 L107.5 201.3 L109.7 200.5 L110.6 197.2 L111.7 196.8 L111.8 199.1 L113.1 199.5 L113.5 195.2 L111.0 196.2 L110.1 194.4 L107.8 198.1 L105.7 197.6 L100.5 201.9 L99.7 208.2 L98.2 210.1 L95.8 209.7 L96.2 211.1 L92.4 209.2 L91.6 202.5 L89.9 210.2 L85.5 212.4 L85.0 216.2 L81.5 217.4 L81.6 214.4 L80.1 214.5 L81.5 211.7 L79.2 210.0 L79.3 206.0 L73.5 204.3 L71.1 199.5 L72.9 194.7 L76.0 201.8 L78.3 203.1 L74.7 198.4 L76.1 194.5 L78.8 193.7 L75.4 193.3 L77.2 190.3 L76.7 184.9 L74.6 187.2 L72.7 184.8 L75.3 183.7 L76.2 180.7 L75.0 181.2 L74.0 178.7 L73.0 180.7 L71.3 180.4 L71.2 182.4 L69.9 180.2 L67.4 179.8 L67.7 178.0 L70.3 178.2 L71.2 176.1 L74.7 175.7 L74.3 178.6 L76.8 179.3 L76.9 181.4 L78.5 180.3 L79.3 178.6 L74.5 173.6 L73.2 174.3 L72.8 171.9 L73.9 168.9 L76.0 168.1 L77.8 162.1 L80.0 162.3 L82.1 168.0 L88.8 165.9 L90.7 161.0 L93.8 159.2 L98.0 163.7 L102.1 160.2 L101.9 164.0 L103.5 165.1 L102.5 167.5 L105.3 168.4 L109.5 166.6 L115.9 168.2 L119.4 165.1 L123.6 167.9 Z"/>
+          <path d="M126.0 130.7 L131.9 133.4 L134.5 132.1 L136.7 136.9 L126.9 145.9 L124.0 155.4 L127.1 161.1 L124.2 167.8 L119.4 165.1 L115.9 168.2 L109.5 166.6 L105.3 168.4 L102.5 167.5 L103.5 165.1 L101.9 164.0 L102.1 160.2 L98.0 163.7 L93.8 159.2 L90.7 161.0 L88.8 165.9 L82.1 168.0 L80.4 162.9 L78.0 161.6 L80.2 157.6 L85.5 155.1 L87.4 155.9 L87.7 154.6 L80.5 154.3 L79.5 152.0 L84.9 147.8 L85.7 144.4 L91.6 145.0 L88.5 141.3 L92.3 140.7 L92.8 139.3 L85.4 139.6 L85.4 136.9 L82.0 137.0 L81.7 135.5 L89.8 134.3 L95.3 131.1 L96.4 127.2 L99.0 126.4 L102.6 127.1 L103.1 129.5 L106.0 130.6 L114.1 127.7 L115.5 132.4 L120.0 135.1 L121.8 134.4 L122.0 132.4 L125.2 133.7 L126.0 130.7 Z"/>
+          <path d="M75.3 104.0 L76.8 105.5 L77.6 114.2 L75.7 114.0 L74.0 111.1 L73.3 105.4 L75.3 104.0 ZM97.1 89.7 L106.4 86.5 L111.4 89.3 L116.6 95.1 L117.0 97.0 L114.0 97.2 L112.0 100.2 L107.2 98.1 L106.0 99.4 L108.3 105.6 L107.4 109.0 L108.7 112.4 L111.9 113.7 L110.6 120.2 L114.2 124.8 L115.5 120.7 L118.2 124.6 L121.7 121.9 L124.4 123.4 L124.1 127.5 L126.0 130.7 L125.2 133.7 L122.0 132.4 L121.8 134.4 L118.7 134.9 L115.5 132.4 L114.1 127.7 L106.0 130.6 L103.1 129.5 L102.6 127.1 L99.0 126.4 L96.4 127.2 L95.3 131.1 L90.2 134.0 L87.2 133.5 L86.1 129.5 L81.3 126.6 L82.7 121.1 L81.0 118.1 L82.9 117.0 L80.1 115.3 L79.3 101.5 L77.8 104.6 L74.5 101.3 L75.1 103.4 L72.6 105.5 L71.8 98.5 L66.2 101.3 L66.8 99.6 L69.8 98.7 L67.6 96.9 L66.4 98.9 L65.1 96.2 L69.3 89.9 L70.9 89.4 L70.6 91.7 L71.7 90.8 L73.3 86.3 L73.6 93.0 L72.2 94.0 L74.4 94.0 L73.9 92.1 L75.4 92.4 L77.3 89.6 L73.9 85.4 L77.9 84.3 L80.0 86.6 L79.0 83.8 L80.8 81.9 L86.4 85.2 L92.0 86.2 L94.0 91.8 L97.1 89.7 Z"/>
+          <path d="M166.2 81.9 L157.8 88.6 L157.0 94.3 L153.0 94.1 L149.9 91.3 L149.0 94.1 L142.6 94.1 L141.6 97.4 L143.1 99.4 L138.8 97.9 L135.8 100.2 L137.6 101.5 L137.6 103.8 L135.3 101.9 L132.3 105.1 L136.6 109.2 L134.4 120.5 L136.0 119.7 L139.0 121.8 L140.7 120.7 L142.4 124.2 L139.8 124.2 L138.8 130.7 L135.4 133.0 L131.9 133.4 L127.8 131.0 L126.8 132.1 L124.1 127.5 L124.4 123.4 L119.9 121.4 L122.2 113.4 L120.6 114.1 L120.6 112.0 L116.6 111.7 L116.6 107.5 L112.9 105.5 L111.7 102.9 L114.0 97.2 L117.0 97.0 L112.8 91.8 L112.9 88.5 L116.6 86.6 L116.3 85.2 L118.8 82.9 L123.1 82.8 L130.3 74.4 L132.0 78.0 L136.4 77.6 L137.2 74.0 L139.7 72.4 L141.9 75.8 L148.3 72.9 L151.0 74.9 L152.8 74.1 L151.2 77.8 L156.2 77.9 L157.1 79.6 L166.2 81.9 Z"/>
+          <path d="M194.4 77.9 L190.7 79.3 L189.2 82.9 L183.7 80.1 L182.5 81.7 L176.9 80.6 L175.8 82.9 L171.4 80.8 L170.1 83.7 L160.6 79.5 L157.1 79.6 L156.2 77.9 L151.9 78.3 L150.8 77.2 L153.5 74.5 L151.0 74.9 L148.3 72.9 L141.9 75.8 L139.7 72.4 L137.2 74.0 L136.4 77.6 L132.0 78.0 L130.2 74.8 L130.8 67.1 L132.5 64.0 L131.4 60.3 L134.3 58.0 L128.7 56.3 L124.6 53.2 L122.0 53.6 L123.0 49.7 L120.8 49.3 L122.3 47.8 L121.5 44.7 L124.5 42.2 L125.0 39.0 L122.1 36.0 L118.8 35.3 L117.8 30.4 L113.4 31.4 L111.9 30.4 L112.1 27.4 L108.2 28.2 L107.1 24.7 L105.0 24.2 L105.0 21.8 L107.0 19.7 L113.0 20.5 L116.1 19.4 L120.8 21.2 L124.0 19.4 L131.5 18.7 L132.5 20.1 L135.7 19.2 L142.8 20.7 L151.5 14.7 L152.6 7.1 L154.2 6.0 L162.2 20.7 L164.5 28.7 L175.2 44.4 L182.2 52.0 L184.8 59.5 L194.1 73.5 L194.4 77.9 Z"/>
+          <path d="M130.3 74.4 L123.1 82.8 L118.8 82.9 L112.2 90.3 L105.2 86.4 L97.1 89.7 L92.3 83.6 L90.8 83.6 L92.4 76.5 L88.3 79.4 L87.2 77.1 L88.3 72.2 L92.3 73.1 L93.8 70.9 L89.8 70.3 L88.3 68.0 L91.9 63.0 L90.5 61.2 L91.5 57.9 L93.6 58.6 L93.6 61.8 L95.4 60.9 L96.8 63.8 L100.8 62.2 L102.7 64.1 L106.5 61.7 L107.9 57.6 L104.7 57.6 L103.9 50.9 L101.3 50.7 L100.1 53.8 L97.2 53.5 L96.8 55.9 L94.8 56.9 L93.0 55.5 L89.8 56.1 L87.1 53.8 L83.7 56.3 L82.0 53.1 L81.4 47.5 L85.2 48.2 L87.3 46.3 L87.7 38.2 L90.6 38.4 L96.4 33.6 L90.7 29.8 L93.8 26.4 L95.6 25.1 L99.3 26.4 L99.7 24.6 L105.0 21.8 L105.0 24.2 L107.1 24.7 L108.2 28.2 L112.1 27.4 L111.9 30.4 L113.4 31.4 L117.8 30.4 L118.8 35.3 L124.6 38.3 L124.5 42.2 L121.5 44.7 L122.3 47.8 L120.8 49.3 L123.0 49.7 L122.0 53.6 L124.6 53.2 L128.7 56.3 L134.3 58.0 L131.4 60.3 L132.5 64.0 L130.8 67.1 L130.3 74.4 Z"/>
+          <path d="M112.0 100.2 L112.9 105.5 L116.6 107.5 L116.8 109.8 L114.9 110.3 L113.6 113.4 L110.9 114.1 L107.4 109.0 L108.3 105.6 L106.0 99.4 L107.2 98.1 L112.0 100.2 Z"/>
+          <path d="M197.8 151.2 L197.4 159.3 L193.8 161.1 L194.2 165.6 L192.0 166.9 L190.5 164.1 L188.0 164.1 L187.7 161.5 L178.8 155.6 L185.7 147.5 L190.0 148.7 L190.3 151.0 L194.0 149.8 L197.8 151.2 Z"/>
+          <path d="M120.2 122.4 L118.2 124.6 L115.5 120.7 L114.2 124.8 L110.6 120.2 L111.9 113.7 L113.6 113.4 L115.8 109.6 L116.6 111.7 L120.6 112.0 L120.6 114.1 L122.7 114.5 L120.5 117.7 L120.2 122.4 Z"/>
+          <path d="M97.0 170.4 L101.5 174.9 L98.8 179.5 L97.6 178.6 L91.9 180.4 L90.4 177.8 L86.9 177.2 L87.2 173.7 L90.2 170.7 L93.0 172.3 L97.0 170.4 Z"/>
+          <path d="M84.0 60.5 L78.6 64.4 L75.1 62.2 L80.8 59.0 L84.0 60.5 ZM92.5 56.6 L90.6 59.9 L91.5 64.1 L85.5 68.3 L85.1 57.9 L83.7 56.3 L87.1 53.8 L92.5 56.6 ZM81.9 48.9 L82.7 55.4 L81.5 56.7 L76.0 55.2 L77.1 53.2 L74.6 49.8 L74.9 46.3 L78.3 44.3 L81.9 48.9 ZM8.9 37.0 L10.7 38.3 L9.3 40.2 L7.0 39.8 L6.1 37.2 L8.9 37.0 Z"/>
+          <path d="M161.2 149.6 L160.3 151.7 L155.0 153.1 L156.3 151.6 L154.2 148.6 L157.5 148.6 L155.6 145.7 L159.2 142.5 L155.8 141.4 L156.9 137.9 L159.2 137.2 L159.8 139.1 L161.2 135.2 L169.1 133.8 L170.6 139.7 L167.4 144.4 L167.7 147.2 L165.0 148.6 L163.3 146.8 L161.2 149.6 Z"/>
+          <path d="M192.0 166.9 L190.5 167.4 L188.9 173.9 L185.4 175.5 L184.8 178.2 L181.9 177.0 L183.2 180.6 L181.3 178.9 L178.6 181.4 L178.0 179.2 L173.4 179.1 L174.0 181.4 L172.3 182.0 L173.7 177.8 L171.8 175.3 L179.9 171.6 L188.0 164.1 L190.5 164.1 L192.0 166.9 Z"/>
+          <path d="M91.5 57.9 L93.0 55.5 L95.8 56.7 L98.6 52.8 L99.7 54.1 L101.3 50.7 L104.4 51.3 L104.7 57.6 L107.9 57.6 L106.5 61.7 L102.7 64.1 L100.8 62.2 L96.8 63.8 L95.4 60.9 L93.6 61.8 L93.6 58.6 L91.5 57.9 Z"/>
+        </g>
+        <!-- Subtle glowing network links & nodes across Korea -->
+        <g fill="none" stroke="rgba(11,79,219,0.22)" stroke-width="1" stroke-dasharray="2.5 2.5">
+          <path d="M89.5 62.9 Q130 92 182.8 174.1"/>
+          <path d="M89.5 62.9 Q124 72 162 82"/>
+          <path d="M89.5 62.9 Q88 120 96 172"/>
+          <path d="M96 172 Q140 176 182.8 174.1"/>
+        </g>
+        <g>
+          <circle cx="162" cy="82" r="5" fill="url(#hubGlow)"/>
+          <circle cx="162" cy="82" r="2.2" fill="#3b82f6"/>
+          <circle cx="148" cy="128" r="5" fill="url(#hubGlow)"/>
+          <circle cx="148" cy="128" r="2.2" fill="#3b82f6"/>
+          <circle cx="96" cy="172" r="5" fill="url(#hubGlow)"/>
+          <circle cx="96" cy="172" r="2.2" fill="#3b82f6"/>
+          <circle cx="154" cy="186" r="5" fill="url(#hubGlow)"/>
+          <circle cx="154" cy="186" r="2.2" fill="#3b82f6"/>
+        </g>
+        <!-- Incheon & Busan primary hubs -->
+        <circle cx="89.5" cy="62.9" r="14" fill="url(#hubGlow)"/>
+        <circle cx="89.5" cy="62.9" r="5.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.6"/>
+        <rect class="nw-map-ic-pill" x="28" y="51" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
+        <text class="nw-map-ic" x="50" y="65.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
+
+        <circle cx="182.8" cy="174.1" r="14" fill="url(#hubGlow)"/>
+        <circle cx="182.8" cy="174.1" r="5.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.6"/>
+        <rect class="nw-map-bs-pill" x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
+        <text class="nw-map-bs" x="219" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
+        </svg>
+      </div>
+
+      <div class="network-right-panel">
+        <div class="network-right-kpis">
+          <div class="nk-item">
+            <div class="nk-val">100+</div>
+            <div class="nk-label nk-l2">협력 대리점</div>
+          </div>
+          <div class="nk-item">
+            <div class="nk-val nk-v3">2개 거점</div>
+            <div class="nk-label nk-l3">인천·부산</div>
+          </div>
+        </div>
+        <div class="network-hubs-row">
+          <div class="nh-block">
+            <h3 class="nh-t1">인천 본사</h3>
+            <p class="nh-d1">영업 · 물류재고 · 재무 · R&amp;D · RA · QA</p>
+          </div>
+          <div class="nh-block">
+            <h3 class="nh-t2">부산 지사</h3>
+            <p class="nh-d2">신속한 전국 배송 연계</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="network-photos">
+      <div class="network-photo-box">
+        <img src="img/hq.jpg" alt="MDSK 인천 본사 건물 외관">
+        <div class="np-overlay">
+          <p class="np-title np-title-1">인천 본사</p>
+          <p class="np-sub np-sub-1">INCHEON HEADQUARTERS</p>
+        </div>
+      </div>
+      <div class="network-photo-box">
+        <img src="img/warehouse.jpg" alt="MDSK 부산 물류 거점">
+        <div class="np-overlay">
+          <p class="np-title np-title-2">부산 물류 거점</p>
+          <p class="np-sub np-sub-2">BUSAN LOGISTICS CENTER</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-hero-banner">
+    <div class="chb-inner">
+      <h2 class="chb-title">TOTAL MEDICAL SOLUTION PARTNER</h2>
+      <p class="chb-desc">더 나은 의료기술과 수술 솔루션을 끊임없이 탐색하고 제공합니다.</p>
+      <button type="button" class="chb-btn" onclick="openContactModal()">Contact us</button>
+    </div>
+  </div>
+
+  <div class="contact-sitemap">
+    <div class="container">
+      <div class="sitemap-grid">
+        <div class="sitemap-col" data-col="company">
+          <div class="sitemap-col-title">회사소개</div>
+          <ul class="sitemap-list">
+            <li><a href="#company" class="sm-link-vision">Medical + Seek 비전</a></li>
+            <li><a href="tel:032-362-7261" class="sm-link-tel">대표 전화 · 032-362-7261</a></li>
+            <li><span class="sm-link-fax" style="font-size:13px; color:var(--text-muted);">팩스 · 032-363-4151</span></li>
+          </ul>
+        </div>
+
+        <div class="sitemap-col" data-col="products">
+          <div class="sitemap-col-title">총판제품</div>
+          <div class="sitemap-prod-cols">
+            <div>
+              <div class="sitemap-subhead sm-sub-consumables">수술 소모품</div>
+              <ul class="sitemap-list">
+                <li><button type="button" class="sm-prod-surgiwarm" onclick="jumpToProduct('surgiwarm')">기모바디워머 (써지웜)</button></li>
+                <li><button type="button" class="sm-prod-bandlock" onclick="jumpToProduct('bandlock')">석션매트 (락플레이트)</button></li>
+              </ul>
+            </div>
+            <div>
+              <div class="sitemap-subhead sm-sub-bio">OS · 바이오</div>
+              <ul class="sitemap-list">
+                <li><button type="button" class="sm-prod-genicem" onclick="jumpToProduct('genicem')">본시멘트 (제니셈)</button></li>
+                <li><button type="button" class="sm-prod-surgybone" onclick="jumpToProduct('surgybone')">합성골 (써지본)</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="sitemap-col" data-col="network">
+          <div class="sitemap-col-title">네트워크</div>
+          <ul class="sitemap-list">
+            <li><a href="#network" class="sm-link-hq">인천 본사 · 물류센터</a></li>
+            <li><a href="#network" class="sm-link-busan">부산 지사</a></li>
+            <li><a href="#network" class="sm-link-partners">전국 100+ 협력 대리점</a></li>
+          </ul>
+        </div>
+
+        <div class="sitemap-col" data-col="contact">
+          <div class="sitemap-col-title">협력 문의</div>
+          <ul class="sitemap-list">
+            <li><button type="button" class="sm-link-inq" onclick="openContactModal('제품 도입 문의')">제품 도입 문의</button></li>
+            <li><button type="button" class="sm-link-partner" onclick="openContactModal('협력 · 대리점 문의')">제조사 · 대리점 협력</button></li>
+            <li><a href="#network" class="sm-link-map">오시는 길</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="site-footer-card">
+        <div class="sf-top">
+          <div class="sf-brand">MDSK</div>
+          <div class="sf-slogan">MEDICAL SOLUTION PARTNER</div>
+        </div>
+        <div class="sf-body">
+          <div class="sf-company">주식회사 메디시크</div>
+          <div class="sf-meta sf-row-ceo">대표이사 : 강병국<span class="sf-sep">|</span>사업자등록번호 : 119-86-17643</div>
+          <div class="sf-meta sf-row-addr">주소 : 인천광역시 부평구 부평대로 301, 1001-2호 10층</div>
+          <div class="sf-meta sf-row-tel">T. 032-362-7261<span class="sf-sep">|</span>F. 032-363-4151</div>
+        </div>
+        <div class="sf-bottom">
+          <div>© 2026 MDSK. All Rights Reserved.</div>
+          <div class="sf-links">
+            <span class="sf-privacy">개인정보처리방침</span><span class="sf-sep">|</span><span class="sf-terms">이용약관</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<div class="modal-backdrop" id="contactModalBackdrop" onclick="if(event.target===this) closeContactModal()">
+  <div class="modal-sheet contact-modal-sheet">
+    <div class="modal-top">
+      <div>
+        <div class="cm-eyebrow" style="font-size:12px; font-weight:700; color:var(--teal);">CONTACT US</div>
+        <h3 class="cm-title" style="font-size:20px; font-weight:800;">제품 도입 및 협력 문의</h3>
+      </div>
+      <button type="button" class="modal-close" onclick="closeContactModal()">×</button>
+    </div>
+    <form id="inquiryForm">
+      <div class="form-group">
+        <label for="inqType">문의 구분</label>
+        <select id="inqType" class="form-control">
+          <option value="제품 도입 문의">제품 도입 문의 (병원 · 의료진)</option>
+          <option value="협력 · 대리점 문의">협력 · 대리점 문의 (제조사 · 유통 파트너)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="org">병원명 / 업체명</label>
+        <input id="org" class="form-control" type="text" placeholder="예: OO정형외과 / OO메디칼" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">담당자 연락처</label>
+        <input id="phone" class="form-control" type="tel" placeholder="010-0000-0000" required>
+      </div>
+      <div class="form-group">
+        <label for="prod">관심 제품 / 협력 분야</label>
+        <select id="prod" class="form-control">
+          <option value="SurgiWarm (써지웜)">기모바디워머 (써지웜)</option>
+          <option value="Band Lock (밴드락 석션매트)">석션매트 (락플레이트)</option>
+          <option value="GeniCem (제니셈)">본시멘트 (제니셈)</option>
+          <option value="SurgyBone (써지본)">합성골 (써지본)</option>
+          <option value="기타 취급 품목 / 대리점·제조사 협력">기타 취급 품목 / 대리점·제조사 협력</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="msg">문의 내용</label>
+        <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
+      <div id="formToast" class="toast">문의 초안이 저장되었습니다. 빠른 상담이 필요하시면 032-362-7261로 바로 전화 주세요.</div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-sheet">
+    <div class="modal-top">
+      <div>
+        <div id="mMaker" style="font-size:12px; font-weight:700; color:var(--teal);"></div>
+        <h3 id="mTitle" style="font-size:21px; font-weight:800;"></h3>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <p id="mDesc" style="font-size:14px; color:var(--text-muted);"></p>
+    <ul id="mList" class="modal-list"></ul>
+    <button id="mCta" class="btn btn-primary" style="width:100%;">이 제품 도입 문의하기</button>
+  </div>
+</div>
+
+<script>
+  const PRODUCTS = {
+    surgiwarm: {
+      maker: "제조사 씰리메드",
+      title: "기모바디워머 (써지웜)",
+      desc: "부직포 대비 부드러운 특허 출원 기모(Fleece) 안감을 적용한 체온 유지용 드레이프입니다. 환자의 체온을 일정하게 유지하는 데 사용합니다.",
+      items: [
+        ["한벌 구성 모델", "XS-BW15085S (드레이프 850 × 1,500 mm, 기모 면이 피부 쪽)"],
+        ["핵심 특장점", "특허 출원 기모(Fleece) 안감 적용"],
+        ["사용목적", "환자의 체온을 일정하게 유지하는 체온 유지용 드레이프"],
+        ["세트 선택 운용", "써지웜 + 상지 압박스타킹 2EA / 압박용 밴드 세트 선택 운용"]
+      ],
+      selectVal: "SurgiWarm (써지웜)"
+    },
+    bandlock: {
+      maker: "제조사 씰리메드 · 비급여",
+      title: "석션매트 (락플레이트)",
+      desc: "관절경 수술 등 체액·세척액이 많이 발생하는 수술실 바닥에 깔고 석션통에 연결해 실시간으로 체액을 배출하는 1회용 석션매트입니다.",
+      items: [
+        ["특수 3층 구조", "메쉬층(체액 포집·미끄럼 방지) + 흡수층(혈액·체액 흡수) + 방수층(바닥 오염 차단)"],
+        ["사용 방법", "1. 바닥에 펼치기 → 2. 호스를 석션통에 연결 → 3. 수술 중 실시간 배출 후 폐기"],
+        ["사이즈 라인업", "기존 대형 190 × 90 cm + 신규 소형 120 × 90 cm (NEW)"],
+        ["패키지 구성", "Band Lock 매트 + 탄력 압박용 밴드 일체 제공"]
+      ],
+      selectVal: "Band Lock (밴드락 석션매트)"
+    },
+    genicem: {
+      maker: "제조사 메타바이오메드 · 급여 (치료재료)",
+      title: "본시멘트 (제니셈)",
+      desc: "폴리메틸메타크리레이트(PMMA) 재질로 인공관절을 생체에 고정하기 위해 사용하는 Gentamicin Sulfate 4.22% 함유 골시멘트입니다.",
+      items: [
+        ["항생제 함량", "Gentamicin Sulfate 4.22% 함유"],
+        ["경화 및 작업 시간", "Setting Time 11분 41초 (ISO 5833 기준 3~15분 내 안정적 경화)"],
+        ["제품 형태", "고운 미세 분말 PMMA"],
+        ["혼합 사용 팁", "초기 저속 혼합 최소 45초 이상 믹싱 · 장갑에 생리식염수 도포 권장"]
+      ],
+      selectVal: "GeniCem (제니셈)"
+    },
+    surgybone: {
+      maker: "제조사 메타바이오메드 · 급여 (치료재료)",
+      title: "합성골 (써지본)",
+      desc: "인체·동물 유래 성분을 쓰지 않은 합성 β-TCP 소재이며, 다공성 구조(50~70%)를 갖추고 있습니다.",
+      items: [
+        ["Wedge Spacer (6종)", "HTO 근위경골절골술 · 하중 지지 및 각도 유지 (35×25 / 45×35, 두께 7·10·13mm)"],
+        ["Cylinder & Tapered (8종)", "TKR 인공슬관절전치환술 · 구조적 결손부 채움 (Cylinder 5종, Tapered 3종)"],
+        ["Chips & Granules (18종)", "척추·관절염·골절 충전 · 입자 2~4 / 4~6 / 6~8mm, 3~30cc"],
+        ["소재 및 구조", "100% 합성 β-TCP · 다공성 구조(50~70%)"]
+      ],
+      selectVal: "SurgyBone (써지본)"
+    }
+  };
+
+  // Product Sidebar Category Selector
+  let activeDetailKey = null;
+  document.querySelectorAll('.prod-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.prod-cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.prod;
+      document.querySelectorAll('.prod-card').forEach(card => {
+        card.classList.toggle('is-active', card.dataset.prod === p);
+      });
+      closeInlineDetail();
+    });
+  });
+
+  function closeInlineDetail() {
+    activeDetailKey = null;
+    const layout = document.querySelector('.products-layout');
+    if (layout) layout.classList.remove('has-detail');
+  }
+
+  function renderInlineDetail(key) {
+    const p = currentLang === 'en' ? PRODUCTS_EN[key] : PRODUCTS[key];
+    document.getElementById('dMaker').textContent = p.maker;
+    document.getElementById('dTitle').textContent = p.title;
+    document.getElementById('dDesc').textContent = p.desc;
+    document.getElementById('dList').innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
+    document.getElementById('dCta').textContent = currentLang === 'en' ? 'Inquire About This Product' : '이 제품 도입 문의하기';
+    document.getElementById('dCta').onclick = () => inquireProduct(p.selectVal);
+    document.querySelector('.products-layout').classList.add('has-detail');
+  }
+
+  // Modal (mobile) + Inline 3-column Detail Panel (desktop >= 900px)
+  function openModal(key) {
+    if (window.innerWidth >= 900) {
+      activeDetailKey = key;
+      renderInlineDetail(key);
+      return;
+    }
+    const p = currentLang === 'en' ? PRODUCTS_EN[key] : PRODUCTS[key];
+    document.getElementById('mMaker').textContent = p.maker;
+    document.getElementById('mTitle').textContent = p.title;
+    document.getElementById('mDesc').textContent = p.desc;
+    const ul = document.getElementById('mList');
+    ul.innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
+    document.getElementById('mCta').textContent = currentLang === 'en' ? 'Inquire About This Product' : '이 제품 도입 문의하기';
+    document.getElementById('mCta').onclick = () => {
+      closeModal();
+      inquireProduct(p.selectVal);
+    };
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  function openContactModal(typeVal) {
+    if (typeVal) {
+      const sel = document.getElementById('inqType');
+      if (sel) sel.value = typeVal;
+    }
+    document.getElementById('contactModalBackdrop').classList.add('open');
+    setTimeout(() => document.getElementById('org').focus(), 180);
+  }
+
+  function closeContactModal() {
+    document.getElementById('contactModalBackdrop').classList.remove('open');
+  }
+
+  function jumpToProduct(key) {
+    const productsEl = document.getElementById('products');
+    if (productsEl) productsEl.scrollIntoView({ behavior: 'smooth' });
+    const btn = document.querySelector(`.prod-cat-btn[data-prod="${key}"]`);
+    if (btn) btn.click();
+  }
+
+  function inquireProduct(val) {
+    const sel = document.getElementById('prod');
+    if (sel) sel.value = val;
+    openContactModal('제품 도입 문의');
+  }
+
+  // Form
+  document.getElementById('inquiryForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const entry = {
+      type: document.getElementById('inqType').value,
+      org: document.getElementById('org').value,
+      phone: document.getElementById('phone').value,
+      prod: document.getElementById('prod').value,
+      msg: document.getElementById('msg').value,
+      at: new Date().toISOString()
+    };
+    try { localStorage.setItem('mdsk_last_inquiry', JSON.stringify(entry)); } catch (_) {}
+    document.getElementById('formToast').classList.add('show');
+  });
+
+  // Bilingual KOR / ENG Switcher
+  let currentLang = 'ko';
+  const PRODUCTS_EN = {
+    surgiwarm: {
+      maker: "Manufacturer: Sealymed",
+      title: "SurgiWarm",
+      desc: "Patient temperature maintenance drape with a soft patent-pending fleece lining, used to keep body temperature steady.",
+      items: [
+        ["Set Model", "XS-BW15085S (Drape 850 × 1,500 mm, fleece side toward skin)"],
+        ["Key Feature", "Patent-pending soft fleece lining"],
+        ["Intended Use", "Temperature maintenance drape used to keep patient body temperature steady"],
+        ["Set Options", "SurgiWarm + Upper-limb Stockings (2EA) / Compression Band options"]
+      ],
+      selectVal: "SurgiWarm (써지웜)"
+    },
+    bandlock: {
+      maker: "Manufacturer: Sealymed · Non-reimbursed",
+      title: "Band Lock (Suction Mat)",
+      desc: "3-layer design (Polyester Mesh + High-absorbent Non-woven + Waterproof PE) rapidly absorbs and drains large volumes of irrigation fluid during arthroscopy.",
+      items: [
+        ["Standard Model", "XS-SML19090 (190 × 90 cm) · Covers full surgical bed"],
+        ["Compact Model", "XS-SML12090 (120 × 90 cm) · Newly added for tight OR spaces"],
+        ["Key Benefits", "Non-slip backing prevents OR falls, easy disposal, reduces turnover time"],
+        ["Set Package", "Disposable Suction Mat + Elastic Compression Band"]
+      ],
+      selectVal: "Band Lock (밴드락 석션매트)"
+    },
+    genicem: {
+      maker: "Manufacturer: Meta Biomed · Reimbursed",
+      title: "GeniCem (Antibiotic Bone Cement)",
+      desc: "PMMA bone cement containing Gentamicin Sulfate 4.22%, used to fix hip and knee joint prostheses to bone.",
+      items: [
+        ["Active Ingredient", "Gentamicin Sulfate 4.22%"],
+        ["Curing Profile", "11 min 41 sec (Certified to ISO 5833 standards)"],
+        ["Powder Type", "Fine PMMA powder"],
+        ["Intended Use", "Antibiotic-containing bone cement used for fixation of artificial joints to bone; may also be used as bone void filler"]
+      ],
+      selectVal: "GeniCem (제니셈)"
+    },
+    surgybone: {
+      maker: "Manufacturer: Meta Biomed · Reimbursed",
+      title: "SurgyBone (Synthetic Bone Graft)",
+      desc: "100% synthetic β-TCP made without human or animal-derived ingredients, with a 50–70% porous structure.",
+      items: [
+        ["Wedge Spacer (6)", "HTO (High Tibial Osteotomy) · Structural load & angle support"],
+        ["Cylinder & Tapered (8)", "TKR bone defect filling (5 Cylinder, 3 Tapered models)"],
+        ["Chips & Granules (18)", "Spine, arthritis & trauma void filling (2–8mm, 3–30cc)"],
+        ["Material & Structure", "100% synthetic β-TCP · 50–70% porosity"]
+      ],
+      selectVal: "SurgyBone (써지본)"
+    }
+  };
+
+  // openModal already handles currentLang; keep setLang refreshing open inline detail
+  function refreshInlineDetailIfOpen() {
+    if (activeDetailKey && window.innerWidth >= 900) {
+      renderInlineDetail(activeDetailKey);
+    }
+  }
+
+  const EN_TEXT = [
+    ['.brand-name', 'MDSK MEDISEEK'],
+    ['nav a[href="#company"]', 'Company'],
+    ['nav a[href="#products"]', 'Products'],
+    ['nav a[href="#network"]', 'History & Network'],
+    ['nav a[href="#contact"]', 'Contact Us'],
+    ['.hero h1', 'Seeking &amp; Delivering Better<br><span class="hero-accent">Medical Technologies</span>', true],
+    ['.hero p', 'Since 2009, MDSK has been a trusted partner to hospitals nationwide, providing surgical consumables, orthopedic implants, and bio-medical solutions for safer, more efficient operating rooms.'],
+    ['.hero .btn-primary', 'View Exclusive Products'],
+    ['.hero .btn-ghost', 'Product & Partnership Inquiry'],
+    ['#company .sec-title', 'Medical + Seek = MEDISEEK'],
+    ['#company .sec-desc', 'We propose optimal solutions for hospitals based on proven technologies and clinical workflow efficiency.'],
+    ['#company .vision-card:nth-child(1) h3', 'Seek Quality'],
+    ['#company .vision-card:nth-child(1) p', 'We seek proven technologies and safety.'],
+    ['#company .vision-card:nth-child(2) h3', 'Seek Efficiency'],
+    ['#company .vision-card:nth-child(2) p', 'We provide products that improve surgical workflow efficiency.'],
+    ['#company .vision-card:nth-child(3) h3', 'Seek Value'],
+    ['#company .vision-card:nth-child(3) p', 'We propose optimal solutions considering hospital budgets and operations.'],
+    ['#products .sec-title', 'MDSK Exclusive Products'],
+    ['#products .sec-desc', 'Key products supplied by MDSK.'],
+    ['.prod-cat-btn[data-prod="surgiwarm"] .prod-cat-label', 'Body Warmer'],
+    ['.prod-cat-btn[data-prod="bandlock"] .prod-cat-label', 'Suction Mat'],
+    ['.prod-cat-btn[data-prod="genicem"] .prod-cat-label', 'Bone Cement'],
+    ['.prod-cat-btn[data-prod="surgybone"] .prod-cat-label', 'Synthetic Bone'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Body Warmer · Sealymed'],
+    ['.prod-card[data-prod="surgiwarm"] .btn-detail-pill', 'Learn More'],
+    ['.prod-card[data-prod="bandlock"] .prod-sub', 'Suction Mat · Sealymed'],
+    ['.prod-card[data-prod="bandlock"] .btn-detail-pill', 'Learn More'],
+    ['.prod-card[data-prod="genicem"] .prod-sub', 'Bone Cement · Meta Biomed'],
+    ['.prod-card[data-prod="genicem"] .btn-detail-pill', 'Learn More'],
+    ['.prod-card[data-prod="surgybone"] .prod-sub', 'Synthetic Bone · Meta Biomed'],
+    ['.prod-card[data-prod="surgybone"] .btn-detail-pill', 'Learn More'],
+    ['.nw-banner-title', 'Nationwide Logistics & Sales Network'],
+    ['.nw-banner-sub', 'Stable nationwide distribution and logistics infrastructure'],
+    ['.nk-l1', 'SKUs Handled'],
+    ['.nk-l2', 'Partner Distributors'],
+    ['.nk-v3', '2 Hubs'],
+    ['.nk-l3', 'Incheon · Busan'],
+    ['.nw-map-ic', 'Incheon'],
+    ['.nw-map-bs', 'Busan'],
+    ['.nh-t1', 'Incheon HQ'],
+    ['.nh-d1', 'Sales · Logistics & Inventory · Finance · R&D · RA · QA'],
+    ['.nh-t2', 'Busan Branch'],
+    ['.nh-d2', 'Rapid Nationwide Delivery Network'],
+    ['.np-title-1', 'Incheon HQ'],
+    ['.np-sub-1', 'INCHEON HEADQUARTERS'],
+    ['.np-title-2', 'Busan Logistics Hub'],
+    ['.np-sub-2', 'BUSAN LOGISTICS CENTER'],
+    ['.chb-desc', 'We constantly seek and deliver better medical technologies and surgical solutions.'],
+    ['.sitemap-col[data-col="company"] .sitemap-col-title', 'About MDSK'],
+    ['.sm-link-vision', 'Medical + Seek Vision'],
+    ['.sm-link-tel', 'Tel · +82-32-362-7261'],
+    ['.sm-link-fax', 'Fax · +82-32-363-4151'],
+    ['.sitemap-col[data-col="products"] .sitemap-col-title', 'Products'],
+    ['.sm-sub-consumables', 'Surgical Consumables'],
+    ['.sm-sub-bio', 'OS · Biomaterial'],
+    ['.sm-prod-surgiwarm', 'Body Warmer (SurgiWarm)'],
+    ['.sm-prod-bandlock', 'Suction Mat (LockPlate)'],
+    ['.sm-prod-genicem', 'Bone Cement (GeniCem)'],
+    ['.sm-prod-surgybone', 'Synthetic Bone (SurgyBone)'],
+    ['.sitemap-col[data-col="network"] .sitemap-col-title', 'Network'],
+    ['.sm-link-hq', 'Incheon HQ · Logistics'],
+    ['.sm-link-busan', 'Busan Branch'],
+    ['.sm-link-partners', '100+ Partner Distributors'],
+    ['.sitemap-col[data-col="contact"] .sitemap-col-title', 'Contact Us'],
+    ['.sm-link-inq', 'Product Inquiry'],
+    ['.sm-link-partner', 'Partnership Inquiry'],
+    ['.sm-link-map', 'Location'],
+    ['.cm-title', 'Product & Partnership Inquiry'],
+    ['label[for="inqType"]', 'Inquiry Type'],
+    ['#inqType option[value="제품 도입 문의"]', 'Product Adoption Inquiry (Hospitals · Clinics)'],
+    ['#inqType option[value="협력 · 대리점 문의"]', 'Partnership / Distributor Inquiry (Manufacturers · Partners)'],
+    ['label[for="org"]', 'Hospital / Company Name'],
+    ['label[for="phone"]', 'Contact Number'],
+    ['label[for="prod"]', 'Product / Partnership Area'],
+    ['#prod option[value="SurgiWarm (써지웜)"]', 'SurgiWarm (Patient Warming Drape)'],
+    ['#prod option[value="Band Lock (밴드락 석션매트)"]', 'Band Lock (Disposable Suction Mat)'],
+    ['#prod option[value="GeniCem (제니셈)"]', 'GeniCem (Antibiotic Bone Cement)'],
+    ['#prod option[value="SurgyBone (써지본)"]', 'SurgyBone (Synthetic Bone Graft)'],
+    ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', 'Other Products / Distributor & Manufacturer Partnership'],
+    ['label[for="msg"]', 'Message'],
+    ['#inquiryForm button[type="submit"]', 'Submit Inquiry'],
+    ['#formToast', 'Inquiry draft saved. For immediate assistance, please call +82-32-362-7261.'],
+    ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
+    ['.sf-row-ceo', 'CEO : Byung-kook Kang<span class="sf-sep">|</span>Business Reg. No. : 119-86-17643', true],
+    ['.sf-row-addr', 'Address : 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
+    ['.sf-row-tel', 'T. +82-32-362-7261<span class="sf-sep">|</span>F. +82-32-363-4151', true],
+    ['.sf-privacy', 'Privacy Policy'],
+    ['.sf-terms', 'Terms of Use']
+  ];
+
+  const EN_PLACEHOLDERS = [
+    ['#org', 'e.g., Seoul Orthopedic Hospital / ABC Medical'],
+    ['#msg', 'Please share your inquiry regarding samples, pricing, reimbursement, or partnership.']
+  ];
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    EN_TEXT.forEach(([sel, enVal, isHtml]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      if (el.dataset.koVal === undefined) {
+        el.dataset.koVal = isHtml ? el.innerHTML : el.textContent;
+      }
+      if (isHtml) {
+        el.innerHTML = lang === 'en' ? enVal : el.dataset.koVal;
+      } else {
+        el.textContent = lang === 'en' ? enVal : el.dataset.koVal;
+      }
+    });
+    EN_PLACEHOLDERS.forEach(([sel, enPh]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
+      el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
+    });
+    refreshInlineDetailIfOpen();
+    // 지도 라벨: 영어 라벨은 글자가 길어 흰 알약(pill)을 조금 넓히고, 글자는 두 언어 모두 가운데 정렬 유지
+    const mapIc = document.querySelector('.nw-map-ic');
+    const mapBs = document.querySelector('.nw-map-bs');
+    const mapIcPill = document.querySelector('.nw-map-ic-pill');
+    const mapBsPill = document.querySelector('.nw-map-bs-pill');
+    if (mapIc && mapBs) {
+      mapIc.setAttribute('x', '50');
+      mapIc.setAttribute('text-anchor', 'middle');
+      mapBs.setAttribute('x', '219');
+      mapBs.setAttribute('y', '176.8');
+      mapBs.setAttribute('text-anchor', 'middle');
+    }
+    if (mapIcPill && mapBsPill) {
+      if (lang === 'en') {
+        mapIcPill.setAttribute('x', '24');
+        mapIcPill.setAttribute('width', '52');
+        mapBsPill.setAttribute('x', '193');
+        mapBsPill.setAttribute('width', '52');
+      } else {
+        mapIcPill.setAttribute('x', '28');
+        mapIcPill.setAttribute('width', '44');
+        mapBsPill.setAttribute('x', '197');
+        mapBsPill.setAttribute('width', '44');
+      }
+    }
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  document.querySelectorAll('.company-banner, .vision-card, .timeline-card, .photo-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const wasSelected = el.classList.contains('is-selected');
+      document.querySelectorAll('.company-banner, .vision-card, .timeline-card, .photo-card').forEach(c => {
+        c.classList.remove('is-selected', 'is-popping');
+      });
+      if (!wasSelected) {
+        el.classList.add('is-selected');
+      }
+      void el.offsetWidth;
+      el.classList.add('is-popping');
+    });
+  });
+</script>
+<script>
+  /* 회사소개 배경 영상 자동재생 보장:
+     브라우저 자동재생 정책이나 iOS 저전력 모드에서 autoplay 속성만으로 재생되지 않을 때를 대비해
+     바로 play()를 시도하고, 막히면 첫 터치·스크롤에서 다시 재생한다. */
+  (function () {
+    var bg = document.querySelector('.company-bg-video');
+    if (!bg) return;
+
+    function kick() {
+      try {
+        var p = bg.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (e) {}
+    }
+
+    kick();
+
+    function onFirstGesture() {
+      if (bg.paused) kick();
+      document.removeEventListener('pointerdown', onFirstGesture);
+      document.removeEventListener('touchstart', onFirstGesture);
+      document.removeEventListener('wheel', onFirstGesture);
+      document.removeEventListener('keydown', onFirstGesture);
+      document.removeEventListener('scroll', onFirstGesture);
+    }
+
+    document.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    document.addEventListener('touchstart', onFirstGesture, { passive: true });
+    document.addEventListener('wheel', onFirstGesture, { passive: true });
+    document.addEventListener('keydown', onFirstGesture);
+    document.addEventListener('scroll', onFirstGesture, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && bg.paused) kick();
+    });
+  })();
+</script>
+</body>
+</html>
