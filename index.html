@@ -2817,7 +2817,7 @@
       </div>
 
       <div class="network-map-svg-wrap">
-        <svg class="network-map-svg" viewBox="0 0 262 278" role="img" aria-label="인천 및 부산 네트워크 지도">
+        <svg class="network-map-svg" viewBox="0 0 262 278" role="img" aria-label="인천·부산·제주 네트워크 지도">
         <defs>
           <linearGradient id="krMapGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#e3ecfb"/>
@@ -2854,6 +2854,8 @@
           <path d="M89.5 62.9 Q124 72 162 82"/>
           <path d="M89.5 62.9 Q88 120 96 172"/>
           <path d="M96 172 Q140 176 182.8 174.1"/>
+          <path d="M96 172 Q86 218 82 263"/>
+          <path d="M182.8 174.1 Q136 226 82 263"/>
         </g>
         <g>
           <circle cx="162" cy="82" r="5" fill="url(#hubGlow)"/>
@@ -2875,6 +2877,11 @@
         <circle cx="182.8" cy="174.1" r="5.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.6"/>
         <rect class="nw-map-bs-pill" x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
         <text class="nw-map-bs" x="219" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
+
+        <circle cx="82" cy="263" r="11" fill="url(#hubGlow)"/>
+        <circle cx="82" cy="263" r="4.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.5"/>
+        <rect class="nw-map-jj-pill" x="104" y="252" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
+        <text class="nw-map-jj" x="126" y="266.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
         </svg>
       </div>
 
@@ -3047,7 +3054,7 @@
         <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
-      <div id="formToast" class="toast">문의 초안이 저장되었습니다. 빠른 상담이 필요하시면 032-362-7261로 바로 전화 주세요.</div>
+      <div id="formToast" class="toast">문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.</div>
     </form>
   </div>
 </div>
@@ -3202,18 +3209,68 @@
   }
 
   // Form
-  document.getElementById('inquiryForm').addEventListener('submit', e => {
+  document.getElementById('inquiryForm').addEventListener('submit', async e => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const toast = document.getElementById('formToast');
+    const inqType = document.getElementById('inqType').value;
+    const org = document.getElementById('org').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const prod = document.getElementById('prod').value;
+    const msg = document.getElementById('msg').value.trim();
+
     const entry = {
-      type: document.getElementById('inqType').value,
-      org: document.getElementById('org').value,
-      phone: document.getElementById('phone').value,
-      prod: document.getElementById('prod').value,
-      msg: document.getElementById('msg').value,
+      type: inqType,
+      org,
+      phone,
+      prod,
+      msg,
       at: new Date().toISOString()
     };
     try { localStorage.setItem('mdsk_last_inquiry', JSON.stringify(entry)); } catch (_) {}
-    document.getElementById('formToast').classList.add('show');
+
+    const prevText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = currentLang === 'en' ? 'Sending...' : '전송 중...';
+    toast.classList.remove('show');
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info.mdsk@mdskkr.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `[MDSK 홈페이지 문의] ${inqType} - ${org}`,
+          _template: 'table',
+          _captcha: 'false',
+          문의구분: inqType,
+          병원_업체명: org,
+          연락처: phone,
+          관심제품_분야: prod,
+          문의내용: msg || '(내용 없음)'
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || (data && data.success === false)) {
+        throw new Error('FormSubmit error');
+      }
+      toast.textContent = currentLang === 'en'
+        ? 'Your inquiry has been submitted. Our team will contact you shortly.'
+        : '문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.';
+      toast.classList.add('show');
+      form.reset();
+    } catch (_) {
+      toast.textContent = currentLang === 'en'
+        ? 'Submission failed. Please call +82-32-362-7261 or email info.mdsk@mdskkr.com directly.'
+        : '전송 중 오류가 발생했습니다. 032-362-7261 또는 info.mdsk@mdskkr.com으로 직접 문의해 주세요.';
+      toast.classList.add('show');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevText;
+    }
   });
 
   // Bilingual KOR / ENG Switcher
@@ -3316,6 +3373,7 @@
     ['.nk-l3', 'Incheon · Busan'],
     ['.nw-map-ic', 'Incheon'],
     ['.nw-map-bs', 'Busan'],
+    ['.nw-map-jj', 'Jeju'],
     ['.nh-t1', 'Incheon HQ'],
     ['.nh-d1', 'Sales · Logistics & Inventory · Finance · R&D · RA · QA'],
     ['.nh-t2', 'Busan Branch'],
@@ -3358,7 +3416,7 @@
     ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', 'Other Products / Distributor & Manufacturer Partnership'],
     ['label[for="msg"]', 'Message'],
     ['#inquiryForm button[type="submit"]', 'Submit Inquiry'],
-    ['#formToast', 'Inquiry draft saved. For immediate assistance, please call +82-32-362-7261.'],
+    ['#formToast', 'Your inquiry has been submitted. Our team will contact you shortly.'],
     ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
     ['.sf-row-ceo', 'CEO : Byung-kook Kang<span class="sf-sep">|</span>Business Reg. No. : 119-86-17643', true],
     ['.sf-row-addr', 'Address : 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
@@ -3400,6 +3458,7 @@
     // 지도 라벨: 영어 라벨은 글자가 길어 흰 알약(pill)을 조금 넓히고, 글자는 두 언어 모두 가운데 정렬 유지
     const mapIc = document.querySelector('.nw-map-ic');
     const mapBs = document.querySelector('.nw-map-bs');
+    const mapJj = document.querySelector('.nw-map-jj');
     const mapIcPill = document.querySelector('.nw-map-ic-pill');
     const mapBsPill = document.querySelector('.nw-map-bs-pill');
     if (mapIc && mapBs) {
@@ -3408,6 +3467,11 @@
       mapBs.setAttribute('x', '219');
       mapBs.setAttribute('y', '176.8');
       mapBs.setAttribute('text-anchor', 'middle');
+    }
+    if (mapJj) {
+      mapJj.setAttribute('x', '126');
+      mapJj.setAttribute('y', '266.8');
+      mapJj.setAttribute('text-anchor', 'middle');
     }
     if (mapIcPill && mapBsPill) {
       if (lang === 'en') {
