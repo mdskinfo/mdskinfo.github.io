@@ -952,6 +952,12 @@
   .prod-card:hover .prod-img-wrap img {
     transform: scale(1.03);
   }
+  .prod-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #e5e7eb;
+    border-radius: 8px;
+  }
 
   .prod-body {
     width: 100%;
@@ -2663,7 +2669,7 @@
   <div class="container hero-inner">
     <div class="hero-badge">TOTAL MEDICAL SOLUTION PARTNER</div>
     <h1>더 나은 의료기술과<br><span class="hero-accent">수술 솔루션</span>을 탐색하고 제공합니다</h1>
-    <p>2009년 설립 이래 수술 소모품, 정형외과 임플란트, 바이오 의료기기까지 전국 병·의원의 수술 효율과 환자 안전을 높이는 전문 파트너입니다.</p>
+    <p>2009년 설립 이래 수술 소모품, 정형외과 임플란트, 바이오 의료기기를 전국 병·의원에 공급하고 있습니다.</p>
     <div class="hero-actions">
       <a href="#products" class="btn btn-primary">총판제품 보기</a>
       <a href="#contact" class="btn btn-ghost">제품·협력 문의하기</a>
@@ -2682,7 +2688,7 @@
     <div class="sec-head">
       <div class="sec-eyebrow">01 · COMPANY &amp; VISION</div>
       <h2 class="sec-title">Medical + Seek = MEDISEEK</h2>
-      <p class="sec-desc">검증된 기술과 현장 중심의 운영 효율을 기준으로 병원에 최적의 솔루션을 제안합니다.</p>
+      <p class="sec-desc">병원에 필요한 의료기기를 공급합니다.</p>
     </div>
   </div>
 </section>
@@ -2702,19 +2708,19 @@
         <div class="prod-sidebar-head">PRODUCT</div>
         <div class="prod-sidebar-list" role="tablist">
           <button type="button" class="prod-cat-btn active" data-prod="surgiwarm">
-            <span class="prod-cat-label">기모바디워머</span>
+            <span class="prod-cat-label">체온 유지용 드레이프</span>
             <span class="prod-cat-arrow">›</span>
           </button>
           <button type="button" class="prod-cat-btn" data-prod="bandlock">
-            <span class="prod-cat-label">석션매트</span>
+            <span class="prod-cat-label">흡인용 튜브·카테터</span>
             <span class="prod-cat-arrow">›</span>
           </button>
           <button type="button" class="prod-cat-btn" data-prod="genicem">
-            <span class="prod-cat-label">본시멘트</span>
+            <span class="prod-cat-label">항균 골시멘트</span>
             <span class="prod-cat-arrow">›</span>
           </button>
           <button type="button" class="prod-cat-btn" data-prod="surgybone">
-            <span class="prod-cat-label">합성골</span>
+            <span class="prod-cat-label">합성재료이식용뼈</span>
             <span class="prod-cat-arrow">›</span>
           </button>
         </div>
@@ -2724,27 +2730,28 @@
         <!-- SurgiWarm -->
         <article class="prod-card is-active" data-prod="surgiwarm">
           <div class="prod-img-wrap">
-            <img src="img/surgiwarm.jpg?v=sw2" alt="SurgiWarm">
+            <!-- TODO: 실제 제품 단독 사진으로 교체 -->
+            <div class="prod-img-placeholder" aria-hidden="true"></div>
           </div>
           <div class="prod-body">
-            <p class="prod-sub">기모바디워머 · 씰리메드</p>
+            <p class="prod-sub">체온 유지용 드레이프 · 씰리메드</p>
             <h3 class="prod-title">SurgiWarm</h3>
             <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="openModal('surgiwarm')">자세히 보기</button>
+              <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgiWarm (써지웜)')">제품 문의하기</button>
             </div>
           </div>
         </article>
 
-        <!-- LockPlate -->
+        <!-- LOCK PLATE -->
         <article class="prod-card" data-prod="bandlock">
           <div class="prod-img-wrap">
-            <img src="img/bandlock.jpg" alt="LockPlate">
+            <img src="img/lockplate_mat.png" alt="LOCK PLATE">
           </div>
           <div class="prod-body">
-            <p class="prod-sub">석션매트 · 씰리메드</p>
-            <h3 class="prod-title">LockPlate</h3>
+            <p class="prod-sub">흡인용 튜브·카테터 · 씰리메드</p>
+            <h3 class="prod-title">LOCK PLATE</h3>
             <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="openModal('bandlock')">자세히 보기</button>
+              <button type="button" class="btn-detail-pill" onclick="inquireProduct('LOCK PLATE (락플레이트 흡인용 튜브·카테터)')">제품 문의하기</button>
             </div>
           </div>
         </article>
@@ -2755,10 +2762,10 @@
             <img src="img/genicem.png" alt="GeniCem">
           </div>
           <div class="prod-body">
-            <p class="prod-sub">본시멘트 · 메타바이오메드</p>
+            <p class="prod-sub">항균 골시멘트 · 메타바이오메드</p>
             <h3 class="prod-title">GeniCem</h3>
             <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="openModal('genicem')">자세히 보기</button>
+              <button type="button" class="btn-detail-pill" onclick="inquireProduct('GeniCem (제니셈)')">제품 문의하기</button>
             </div>
           </div>
         </article>
@@ -2769,27 +2776,14 @@
             <img src="img/surgybone.png" alt="SurgyBone">
           </div>
           <div class="prod-body">
-            <p class="prod-sub">합성골 · 메타바이오메드</p>
+            <p class="prod-sub">합성재료이식용뼈 · 메타바이오메드</p>
             <h3 class="prod-title">SurgyBone</h3>
             <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="openModal('surgybone')">자세히 보기</button>
+              <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgyBone (써지본)')">제품 문의하기</button>
             </div>
           </div>
         </article>
       </div>
-
-      <aside class="prod-detail-panel" id="inlineDetailPanel" aria-label="제품 상세 정보">
-        <div class="prod-detail-top">
-          <div>
-            <div id="dMaker" class="prod-detail-maker"></div>
-            <h3 id="dTitle" class="prod-detail-title"></h3>
-          </div>
-          <button type="button" class="prod-detail-close" onclick="closeInlineDetail()" aria-label="닫기">×</button>
-        </div>
-        <p id="dDesc" class="prod-detail-desc"></p>
-        <ul id="dList" class="prod-detail-list"></ul>
-        <button type="button" id="dCta" class="btn btn-primary prod-detail-cta">이 제품 도입 문의하기</button>
-      </aside>
     </div>
   </div>
 </section>
@@ -2802,7 +2796,7 @@
         <span class="nw-eyebrow-line" aria-hidden="true"></span>
       </div>
       <h2 class="nw-banner-title">전국 물류·영업 네트워크</h2>
-      <p class="nw-banner-sub">전국을 연결하는 안정적인 유통·물류 인프라</p>
+      <p class="nw-banner-sub">전국 유통·물류 네트워크</p>
     </div>
     <svg class="nw-banner-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,26 C380,68 1060,-8 1440,34 L1440,70 L0,70 Z" fill="#f3f7fe"/>
@@ -2878,10 +2872,10 @@
         <rect class="nw-map-bs-pill" x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
         <text class="nw-map-bs" x="219" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
 
-        <circle cx="82" cy="263" r="11" fill="url(#hubGlow)"/>
-        <circle cx="82" cy="263" r="4.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.5"/>
-        <rect class="nw-map-jj-pill" x="104" y="252" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
-        <text class="nw-map-jj" x="126" y="266.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
+        <circle cx="82" cy="263" r="6" fill="url(#hubGlow)"/>
+        <circle cx="82" cy="263" r="2.8" fill="#0b4fdb" stroke="#ffffff" stroke-width="1"/>
+        <rect class="nw-map-jj-pill" x="96" y="254.5" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-jj" x="112" y="266" text-anchor="middle" font-size="9" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
         </svg>
       </div>
 
@@ -2903,7 +2897,7 @@
           </div>
           <div class="nh-block">
             <h3 class="nh-t2">부산 지사</h3>
-            <p class="nh-d2">신속한 전국 배송 연계</p>
+            <p class="nh-d2">전국 배송 연계</p>
           </div>
         </div>
       </div>
@@ -2955,15 +2949,15 @@
             <div>
               <div class="sitemap-subhead sm-sub-consumables">수술 소모품</div>
               <ul class="sitemap-list">
-                <li><button type="button" class="sm-prod-surgiwarm" onclick="jumpToProduct('surgiwarm')">기모바디워머 (써지웜)</button></li>
-                <li><button type="button" class="sm-prod-bandlock" onclick="jumpToProduct('bandlock')">석션매트 (락플레이트)</button></li>
+                <li><button type="button" class="sm-prod-surgiwarm" onclick="jumpToProduct('surgiwarm')">체온 유지용 드레이프 (써지웜)</button></li>
+                <li><button type="button" class="sm-prod-bandlock" onclick="jumpToProduct('bandlock')">흡인용 튜브·카테터 (LOCK PLATE)</button></li>
               </ul>
             </div>
             <div>
               <div class="sitemap-subhead sm-sub-bio">OS · 바이오</div>
               <ul class="sitemap-list">
-                <li><button type="button" class="sm-prod-genicem" onclick="jumpToProduct('genicem')">본시멘트 (제니셈)</button></li>
-                <li><button type="button" class="sm-prod-surgybone" onclick="jumpToProduct('surgybone')">합성골 (써지본)</button></li>
+                <li><button type="button" class="sm-prod-genicem" onclick="jumpToProduct('genicem')">항균 골시멘트 (제니셈)</button></li>
+                <li><button type="button" class="sm-prod-surgybone" onclick="jumpToProduct('surgybone')">합성재료이식용뼈 (써지본)</button></li>
               </ul>
             </div>
           </div>
@@ -3042,16 +3036,16 @@
       <div class="form-group">
         <label for="prod">관심 제품 / 협력 분야</label>
         <select id="prod" class="form-control">
-          <option value="SurgiWarm (써지웜)">기모바디워머 (써지웜)</option>
-          <option value="Band Lock (밴드락 석션매트)">석션매트 (락플레이트)</option>
-          <option value="GeniCem (제니셈)">본시멘트 (제니셈)</option>
-          <option value="SurgyBone (써지본)">합성골 (써지본)</option>
+          <option value="SurgiWarm (써지웜)">체온 유지용 드레이프 (써지웜)</option>
+          <option value="LOCK PLATE (락플레이트 흡인용 튜브·카테터)">흡인용 튜브·카테터 (LOCK PLATE)</option>
+          <option value="GeniCem (제니셈)">항균 골시멘트 (제니셈)</option>
+          <option value="SurgyBone (써지본)">합성재료이식용뼈 (써지본)</option>
           <option value="기타 취급 품목 / 대리점·제조사 협력">기타 취급 품목 / 대리점·제조사 협력</option>
         </select>
       </div>
       <div class="form-group">
         <label for="msg">문의 내용</label>
-        <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 급여 청구 자료, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
+        <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
       <div id="formToast" class="toast">문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.</div>
@@ -3059,75 +3053,8 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
-  <div class="modal-sheet">
-    <div class="modal-top">
-      <div>
-        <div id="mMaker" style="font-size:12px; font-weight:700; color:var(--teal);"></div>
-        <h3 id="mTitle" style="font-size:21px; font-weight:800;"></h3>
-      </div>
-      <button class="modal-close" onclick="closeModal()">×</button>
-    </div>
-    <p id="mDesc" style="font-size:14px; color:var(--text-muted);"></p>
-    <ul id="mList" class="modal-list"></ul>
-    <button id="mCta" class="btn btn-primary" style="width:100%;">이 제품 도입 문의하기</button>
-  </div>
-</div>
-
 <script>
-  const PRODUCTS = {
-    surgiwarm: {
-      maker: "제조사 씰리메드",
-      title: "기모바디워머 (써지웜)",
-      desc: "부직포 대비 부드러운 특허 출원 기모(Fleece) 안감을 적용한 체온 유지용 드레이프입니다. 환자의 체온을 일정하게 유지하는 데 사용합니다.",
-      items: [
-        ["한벌 구성 모델", "XS-BW15085S (드레이프 850 × 1,500 mm, 기모 면이 피부 쪽)"],
-        ["핵심 특장점", "특허 출원 기모(Fleece) 안감 적용"],
-        ["사용목적", "환자의 체온을 일정하게 유지하는 체온 유지용 드레이프"],
-        ["세트 선택 운용", "써지웜 + 상지 압박스타킹 2EA / 압박용 밴드 세트 선택 운용"]
-      ],
-      selectVal: "SurgiWarm (써지웜)"
-    },
-    bandlock: {
-      maker: "제조사 씰리메드 · 비급여",
-      title: "석션매트 (락플레이트)",
-      desc: "관절경 수술 등 체액·세척액이 많이 발생하는 수술실 바닥에 깔고 석션통에 연결해 실시간으로 체액을 배출하는 1회용 석션매트입니다.",
-      items: [
-        ["특수 3층 구조", "메쉬층(체액 포집·미끄럼 방지) + 흡수층(혈액·체액 흡수) + 방수층(바닥 오염 차단)"],
-        ["사용 방법", "1. 바닥에 펼치기 → 2. 호스를 석션통에 연결 → 3. 수술 중 실시간 배출 후 폐기"],
-        ["사이즈 라인업", "기존 대형 190 × 90 cm + 신규 소형 120 × 90 cm (NEW)"],
-        ["패키지 구성", "Band Lock 매트 + 탄력 압박용 밴드 일체 제공"]
-      ],
-      selectVal: "Band Lock (밴드락 석션매트)"
-    },
-    genicem: {
-      maker: "제조사 메타바이오메드 · 급여 (치료재료)",
-      title: "본시멘트 (제니셈)",
-      desc: "폴리메틸메타크리레이트(PMMA) 재질로 인공관절을 생체에 고정하기 위해 사용하는 Gentamicin Sulfate 4.22% 함유 골시멘트입니다.",
-      items: [
-        ["항생제 함량", "Gentamicin Sulfate 4.22% 함유"],
-        ["경화 및 작업 시간", "Setting Time 11분 41초 (ISO 5833 기준 3~15분 내 안정적 경화)"],
-        ["제품 형태", "고운 미세 분말 PMMA"],
-        ["혼합 사용 팁", "초기 저속 혼합 최소 45초 이상 믹싱 · 장갑에 생리식염수 도포 권장"]
-      ],
-      selectVal: "GeniCem (제니셈)"
-    },
-    surgybone: {
-      maker: "제조사 메타바이오메드 · 급여 (치료재료)",
-      title: "합성골 (써지본)",
-      desc: "인체·동물 유래 성분을 쓰지 않은 합성 β-TCP 소재이며, 다공성 구조(50~70%)를 갖추고 있습니다.",
-      items: [
-        ["Wedge Spacer (6종)", "HTO 근위경골절골술 · 하중 지지 및 각도 유지 (35×25 / 45×35, 두께 7·10·13mm)"],
-        ["Cylinder & Tapered (8종)", "TKR 인공슬관절전치환술 · 구조적 결손부 채움 (Cylinder 5종, Tapered 3종)"],
-        ["Chips & Granules (18종)", "척추·관절염·골절 충전 · 입자 2~4 / 4~6 / 6~8mm, 3~30cc"],
-        ["소재 및 구조", "100% 합성 β-TCP · 다공성 구조(50~70%)"]
-      ],
-      selectVal: "SurgyBone (써지본)"
-    }
-  };
-
   // Product Sidebar Category Selector
-  let activeDetailKey = null;
   document.querySelectorAll('.prod-cat-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.prod-cat-btn').forEach(b => b.classList.remove('active'));
@@ -3136,51 +3063,8 @@
       document.querySelectorAll('.prod-card').forEach(card => {
         card.classList.toggle('is-active', card.dataset.prod === p);
       });
-      closeInlineDetail();
     });
   });
-
-  function closeInlineDetail() {
-    activeDetailKey = null;
-    const layout = document.querySelector('.products-layout');
-    if (layout) layout.classList.remove('has-detail');
-  }
-
-  function renderInlineDetail(key) {
-    const p = currentLang === 'en' ? PRODUCTS_EN[key] : PRODUCTS[key];
-    document.getElementById('dMaker').textContent = p.maker;
-    document.getElementById('dTitle').textContent = p.title;
-    document.getElementById('dDesc').textContent = p.desc;
-    document.getElementById('dList').innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
-    document.getElementById('dCta').textContent = currentLang === 'en' ? 'Inquire About This Product' : '이 제품 도입 문의하기';
-    document.getElementById('dCta').onclick = () => inquireProduct(p.selectVal);
-    document.querySelector('.products-layout').classList.add('has-detail');
-  }
-
-  // Modal (mobile) + Inline 3-column Detail Panel (desktop >= 900px)
-  function openModal(key) {
-    if (window.innerWidth >= 900) {
-      activeDetailKey = key;
-      renderInlineDetail(key);
-      return;
-    }
-    const p = currentLang === 'en' ? PRODUCTS_EN[key] : PRODUCTS[key];
-    document.getElementById('mMaker').textContent = p.maker;
-    document.getElementById('mTitle').textContent = p.title;
-    document.getElementById('mDesc').textContent = p.desc;
-    const ul = document.getElementById('mList');
-    ul.innerHTML = p.items.map(([k, v]) => `<li><strong>${k}</strong>${v}</li>`).join('');
-    document.getElementById('mCta').textContent = currentLang === 'en' ? 'Inquire About This Product' : '이 제품 도입 문의하기';
-    document.getElementById('mCta').onclick = () => {
-      closeModal();
-      inquireProduct(p.selectVal);
-    };
-    document.getElementById('modalBackdrop').classList.add('open');
-  }
-
-  function closeModal() {
-    document.getElementById('modalBackdrop').classList.remove('open');
-  }
 
   function openContactModal(typeVal) {
     if (typeVal) {
@@ -3275,63 +3159,6 @@
 
   // Bilingual KOR / ENG Switcher
   let currentLang = 'ko';
-  const PRODUCTS_EN = {
-    surgiwarm: {
-      maker: "Manufacturer: Sealymed",
-      title: "SurgiWarm",
-      desc: "Patient temperature maintenance drape with a soft patent-pending fleece lining, used to keep body temperature steady.",
-      items: [
-        ["Set Model", "XS-BW15085S (Drape 850 × 1,500 mm, fleece side toward skin)"],
-        ["Key Feature", "Patent-pending soft fleece lining"],
-        ["Intended Use", "Temperature maintenance drape used to keep patient body temperature steady"],
-        ["Set Options", "SurgiWarm + Upper-limb Stockings (2EA) / Compression Band options"]
-      ],
-      selectVal: "SurgiWarm (써지웜)"
-    },
-    bandlock: {
-      maker: "Manufacturer: Sealymed · Non-reimbursed",
-      title: "Band Lock (Suction Mat)",
-      desc: "3-layer design (Polyester Mesh + High-absorbent Non-woven + Waterproof PE) rapidly absorbs and drains large volumes of irrigation fluid during arthroscopy.",
-      items: [
-        ["Standard Model", "XS-SML19090 (190 × 90 cm) · Covers full surgical bed"],
-        ["Compact Model", "XS-SML12090 (120 × 90 cm) · Newly added for tight OR spaces"],
-        ["Key Benefits", "Non-slip backing prevents OR falls, easy disposal, reduces turnover time"],
-        ["Set Package", "Disposable Suction Mat + Elastic Compression Band"]
-      ],
-      selectVal: "Band Lock (밴드락 석션매트)"
-    },
-    genicem: {
-      maker: "Manufacturer: Meta Biomed · Reimbursed",
-      title: "GeniCem (Antibiotic Bone Cement)",
-      desc: "PMMA bone cement containing Gentamicin Sulfate 4.22%, used to fix hip and knee joint prostheses to bone.",
-      items: [
-        ["Active Ingredient", "Gentamicin Sulfate 4.22%"],
-        ["Curing Profile", "11 min 41 sec (Certified to ISO 5833 standards)"],
-        ["Powder Type", "Fine PMMA powder"],
-        ["Intended Use", "Antibiotic-containing bone cement used for fixation of artificial joints to bone; may also be used as bone void filler"]
-      ],
-      selectVal: "GeniCem (제니셈)"
-    },
-    surgybone: {
-      maker: "Manufacturer: Meta Biomed · Reimbursed",
-      title: "SurgyBone (Synthetic Bone Graft)",
-      desc: "100% synthetic β-TCP made without human or animal-derived ingredients, with a 50–70% porous structure.",
-      items: [
-        ["Wedge Spacer (6)", "HTO (High Tibial Osteotomy) · Structural load & angle support"],
-        ["Cylinder & Tapered (8)", "TKR bone defect filling (5 Cylinder, 3 Tapered models)"],
-        ["Chips & Granules (18)", "Spine, arthritis & trauma void filling (2–8mm, 3–30cc)"],
-        ["Material & Structure", "100% synthetic β-TCP · 50–70% porosity"]
-      ],
-      selectVal: "SurgyBone (써지본)"
-    }
-  };
-
-  // openModal already handles currentLang; keep setLang refreshing open inline detail
-  function refreshInlineDetailIfOpen() {
-    if (activeDetailKey && window.innerWidth >= 900) {
-      renderInlineDetail(activeDetailKey);
-    }
-  }
 
   const EN_TEXT = [
     ['.brand-name', 'MDSK MEDISEEK'],
@@ -3340,33 +3167,33 @@
     ['nav a[href="#network"]', 'History & Network'],
     ['nav a[href="#contact"]', 'Contact Us'],
     ['.hero h1', 'Seeking &amp; Delivering Better<br><span class="hero-accent">Medical Technologies</span>', true],
-    ['.hero p', 'Since 2009, MDSK has been a trusted partner to hospitals nationwide, providing surgical consumables, orthopedic implants, and bio-medical solutions for safer, more efficient operating rooms.'],
+    ['.hero p', 'Since 2009, we have supplied surgical consumables, orthopedic implants and bio medical devices to hospitals and clinics nationwide.'],
     ['.hero .btn-primary', 'View Exclusive Products'],
     ['.hero .btn-ghost', 'Product & Partnership Inquiry'],
     ['#company .sec-title', 'Medical + Seek = MEDISEEK'],
-    ['#company .sec-desc', 'We propose optimal solutions for hospitals based on proven technologies and clinical workflow efficiency.'],
+    ['#company .sec-desc', 'We supply medical devices needed by hospitals.'],
     ['#company .vision-card:nth-child(1) h3', 'Seek Quality'],
-    ['#company .vision-card:nth-child(1) p', 'We seek proven technologies and safety.'],
+    ['#company .vision-card:nth-child(1) p', ''],
     ['#company .vision-card:nth-child(2) h3', 'Seek Efficiency'],
-    ['#company .vision-card:nth-child(2) p', 'We provide products that improve surgical workflow efficiency.'],
+    ['#company .vision-card:nth-child(2) p', ''],
     ['#company .vision-card:nth-child(3) h3', 'Seek Value'],
-    ['#company .vision-card:nth-child(3) p', 'We propose optimal solutions considering hospital budgets and operations.'],
+    ['#company .vision-card:nth-child(3) p', ''],
     ['#products .sec-title', 'MDSK Exclusive Products'],
     ['#products .sec-desc', 'Key products supplied by MDSK.'],
-    ['.prod-cat-btn[data-prod="surgiwarm"] .prod-cat-label', 'Body Warmer'],
-    ['.prod-cat-btn[data-prod="bandlock"] .prod-cat-label', 'Suction Mat'],
-    ['.prod-cat-btn[data-prod="genicem"] .prod-cat-label', 'Bone Cement'],
-    ['.prod-cat-btn[data-prod="surgybone"] .prod-cat-label', 'Synthetic Bone'],
-    ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Body Warmer · Sealymed'],
-    ['.prod-card[data-prod="surgiwarm"] .btn-detail-pill', 'Learn More'],
-    ['.prod-card[data-prod="bandlock"] .prod-sub', 'Suction Mat · Sealymed'],
-    ['.prod-card[data-prod="bandlock"] .btn-detail-pill', 'Learn More'],
-    ['.prod-card[data-prod="genicem"] .prod-sub', 'Bone Cement · Meta Biomed'],
-    ['.prod-card[data-prod="genicem"] .btn-detail-pill', 'Learn More'],
-    ['.prod-card[data-prod="surgybone"] .prod-sub', 'Synthetic Bone · Meta Biomed'],
-    ['.prod-card[data-prod="surgybone"] .btn-detail-pill', 'Learn More'],
+    ['.prod-cat-btn[data-prod="surgiwarm"] .prod-cat-label', 'Body Temperature Maintenance Drape'],
+    ['.prod-cat-btn[data-prod="bandlock"] .prod-cat-label', 'Suction Tube·Catheter'],
+    ['.prod-cat-btn[data-prod="genicem"] .prod-cat-label', 'Antibacterial Bone Cement'],
+    ['.prod-cat-btn[data-prod="surgybone"] .prod-cat-label', 'Synthetic Bone Graft Material'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Body Temperature Maintenance Drape · Sealymed'],
+    ['.prod-card[data-prod="surgiwarm"] .btn-detail-pill', 'Inquire About Product'],
+    ['.prod-card[data-prod="bandlock"] .prod-sub', 'Suction Tube·Catheter · Sealymed'],
+    ['.prod-card[data-prod="bandlock"] .btn-detail-pill', 'Inquire About Product'],
+    ['.prod-card[data-prod="genicem"] .prod-sub', 'Antibacterial Bone Cement · Meta Biomed'],
+    ['.prod-card[data-prod="genicem"] .btn-detail-pill', 'Inquire About Product'],
+    ['.prod-card[data-prod="surgybone"] .prod-sub', 'Synthetic Bone Graft Material · Meta Biomed'],
+    ['.prod-card[data-prod="surgybone"] .btn-detail-pill', 'Inquire About Product'],
     ['.nw-banner-title', 'Nationwide Logistics & Sales Network'],
-    ['.nw-banner-sub', 'Stable nationwide distribution and logistics infrastructure'],
+    ['.nw-banner-sub', 'Nationwide distribution and logistics network'],
     ['.nk-l1', 'SKUs Handled'],
     ['.nk-l2', 'Partner Distributors'],
     ['.nk-v3', '2 Hubs'],
@@ -3377,7 +3204,7 @@
     ['.nh-t1', 'Incheon HQ'],
     ['.nh-d1', 'Sales · Logistics & Inventory · Finance · R&D · RA · QA'],
     ['.nh-t2', 'Busan Branch'],
-    ['.nh-d2', 'Rapid Nationwide Delivery Network'],
+    ['.nh-d2', 'Nationwide delivery network'],
     ['.np-title-1', 'Incheon HQ'],
     ['.np-sub-1', 'INCHEON HEADQUARTERS'],
     ['.np-title-2', 'Busan Logistics Hub'],
@@ -3390,10 +3217,10 @@
     ['.sitemap-col[data-col="products"] .sitemap-col-title', 'Products'],
     ['.sm-sub-consumables', 'Surgical Consumables'],
     ['.sm-sub-bio', 'OS · Biomaterial'],
-    ['.sm-prod-surgiwarm', 'Body Warmer (SurgiWarm)'],
-    ['.sm-prod-bandlock', 'Suction Mat (LockPlate)'],
-    ['.sm-prod-genicem', 'Bone Cement (GeniCem)'],
-    ['.sm-prod-surgybone', 'Synthetic Bone (SurgyBone)'],
+    ['.sm-prod-surgiwarm', 'Body Temperature Maintenance Drape (SurgiWarm)'],
+    ['.sm-prod-bandlock', 'Suction Tube·Catheter (LOCK PLATE)'],
+    ['.sm-prod-genicem', 'Antibacterial Bone Cement (GeniCem)'],
+    ['.sm-prod-surgybone', 'Synthetic Bone Graft Material (SurgyBone)'],
     ['.sitemap-col[data-col="network"] .sitemap-col-title', 'Network'],
     ['.sm-link-hq', 'Incheon HQ · Logistics'],
     ['.sm-link-busan', 'Busan Branch'],
@@ -3409,10 +3236,10 @@
     ['label[for="org"]', 'Hospital / Company Name'],
     ['label[for="phone"]', 'Contact Number'],
     ['label[for="prod"]', 'Product / Partnership Area'],
-    ['#prod option[value="SurgiWarm (써지웜)"]', 'SurgiWarm (Patient Warming Drape)'],
-    ['#prod option[value="Band Lock (밴드락 석션매트)"]', 'Band Lock (Disposable Suction Mat)'],
-    ['#prod option[value="GeniCem (제니셈)"]', 'GeniCem (Antibiotic Bone Cement)'],
-    ['#prod option[value="SurgyBone (써지본)"]', 'SurgyBone (Synthetic Bone Graft)'],
+    ['#prod option[value="SurgiWarm (써지웜)"]', 'SurgiWarm (Body Temperature Maintenance Drape)'],
+    ['#prod option[value="LOCK PLATE (락플레이트 흡인용 튜브·카테터)"]', 'LOCK PLATE (Suction Tube·Catheter)'],
+    ['#prod option[value="GeniCem (제니셈)"]', 'GeniCem (Antibacterial Bone Cement)'],
+    ['#prod option[value="SurgyBone (써지본)"]', 'SurgyBone (Synthetic Bone Graft Material)'],
     ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', 'Other Products / Distributor & Manufacturer Partnership'],
     ['label[for="msg"]', 'Message'],
     ['#inquiryForm button[type="submit"]', 'Submit Inquiry'],
@@ -3427,7 +3254,7 @@
 
   const EN_PLACEHOLDERS = [
     ['#org', 'e.g., Seoul Orthopedic Hospital / ABC Medical'],
-    ['#msg', 'Please share your inquiry regarding samples, pricing, reimbursement, or partnership.']
+    ['#msg', 'Please share your inquiry regarding samples, pricing, or partnership.']
   ];
 
   function setLang(lang) {
@@ -3454,7 +3281,6 @@
       if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
       el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
     });
-    refreshInlineDetailIfOpen();
     // 지도 라벨: 영어 라벨은 글자가 길어 흰 알약(pill)을 조금 넓히고, 글자는 두 언어 모두 가운데 정렬 유지
     const mapIc = document.querySelector('.nw-map-ic');
     const mapBs = document.querySelector('.nw-map-bs');
@@ -3469,8 +3295,8 @@
       mapBs.setAttribute('text-anchor', 'middle');
     }
     if (mapJj) {
-      mapJj.setAttribute('x', '126');
-      mapJj.setAttribute('y', '266.8');
+      mapJj.setAttribute('x', '112');
+      mapJj.setAttribute('y', '266');
       mapJj.setAttribute('text-anchor', 'middle');
     }
     if (mapIcPill && mapBsPill) {
