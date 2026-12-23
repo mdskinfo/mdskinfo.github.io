@@ -22,9 +22,10 @@ jobs:
         run: |
           set -e
           cp /tmp/index.html index.html
-          git rm img/surgiwarm_product.jpg img/surgiwarm.jpg img/lockplate_mat.png img/lockplate.jpg img/bandlock.jpg img/genicem.png img/surgybone.png img/products-bg.jpg
+          git rm --ignore-unmatch img/surgiwarm_product.jpg img/surgiwarm.jpg img/lockplate_mat.png img/lockplate.jpg img/bandlock.jpg img/genicem.png img/surgybone.png img/products-bg.jpg
           git config user.name "mdskinfo"
           git config user.email "info.mdsk@mdskkr.com"
           git add index.html
           git commit -m "의료기기 허가정보 전면 개편 — 제품 3종(체온 유지용 드레이프·압박용 밴드·항균 골시멘트) 허가정보 반영, 미사용 이미지 8개 삭제"
           git push
+
