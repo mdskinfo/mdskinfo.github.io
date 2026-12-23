@@ -1,0 +1,27 @@
+name: revert-1223e
+on:
+  push:
+    paths:
+      - .github/workflows/revert-1223e.yml
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore 1223d tree and push
+        run: |
+          set -e
+          git checkout 9ed4008914726c808ad6a6504d8d11ae008adfcb -- .
+          echo "248a5e2dffb2a692b92048c804098910a1c1b901486a2ee2dbd8e7fbeaaacac4  index.html" | sha256sum -c -
+          test "$(stat -c %s index.html)" = "106198"
+          ls img | wc -l
+          git status --short
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add -A
+          git commit -m "1223e 배포 원복 — 1223d 상태(9ed4008)로 복원 (index.html 106198 bytes, 이미지 7개 복원)"
+          git push
