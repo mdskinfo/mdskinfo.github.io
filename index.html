@@ -238,7 +238,21 @@
   }
 
   .hero::after {
-    display: none;
+    content: "";
+    position: absolute;
+    right: max(-2vw, -24px);
+    bottom: -36px;
+    width: clamp(180px, 24vw, 320px);
+    height: clamp(180px, 24vw, 320px);
+    border: 22px solid rgba(15, 41, 74, 0.14);
+    background: rgba(15, 41, 74, 0.06);
+    pointer-events: none;
+    z-index: 1;
+  }
+  @media (max-width: 767px) {
+    .hero::after {
+      display: none;
+    }
   }
 
   .hero-badge {
@@ -952,11 +966,194 @@
   .prod-card:hover .prod-img-wrap img {
     transform: scale(1.03);
   }
-  .prod-img-placeholder {
+  /* Sejong Healthcare–inspired Horizontal Accordion Product Showcase (Navy Tone) */
+  .products-accordion {
+    position: relative;
+    display: flex;
+    gap: 14px;
     width: 100%;
-    height: 100%;
-    background: #e5e7eb;
-    border-radius: 8px;
+    max-width: 1120px;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+  @media (min-width: 768px) {
+    .prod-sidebar {
+      display: none;
+    }
+    .products-layout {
+      display: block;
+      max-width: 1120px;
+    }
+    .products-accordion {
+      height: clamp(320px, 46vh, 430px);
+      gap: 14px;
+    }
+    .products-accordion::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: -22px;
+      width: 120px;
+      height: 120px;
+      background: rgba(15, 41, 74, 0.10);
+      border-radius: 6px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .products-accordion::after {
+      content: "";
+      position: absolute;
+      right: -14px;
+      bottom: -14px;
+      width: 56px;
+      height: 56px;
+      background: rgba(15, 41, 74, 0.16);
+      border-radius: 4px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .prod-card {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex: 0 0 88px;
+      max-width: none;
+      width: auto;
+      height: 100%;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 41, 74, 0.14);
+      background: linear-gradient(180deg, #16345c 0%, #0b1e3b 100%);
+      color: #ffffff;
+      cursor: pointer;
+      overflow: hidden;
+      flex-direction: row;
+      align-items: stretch;
+      text-align: left;
+      transition: flex 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .prod-card:hover {
+      transform: none;
+      border-color: rgba(15, 41, 74, 0.35);
+      box-shadow: 0 12px 28px rgba(11, 30, 59, 0.16);
+    }
+    .prod-card:not(.is-active):hover {
+      background: linear-gradient(180deg, #1e4578 0%, #0f294a 100%);
+    }
+    .prod-card.is-active {
+      flex: 1 1 0;
+      background: #ffffff;
+      color: #0b1e3b;
+      border-color: #d4deea;
+      box-shadow: 0 18px 40px rgba(11, 30, 59, 0.08);
+      cursor: default;
+      animation: none;
+    }
+    .prod-strip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      width: 100%;
+      height: 100%;
+      padding: 26px 0;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .prod-strip-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .prod-strip-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .prod-card.is-active .prod-strip {
+      display: none;
+    }
+    .prod-panel-inner {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: clamp(22px, 3vw, 38px) clamp(24px, 3.2vw, 44px);
+      gap: clamp(20px, 3vw, 40px);
+      align-items: center;
+    }
+    .prod-card.is-active .prod-panel-inner {
+      display: flex;
+      animation: heroFadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .prod-card.is-active .prod-img-wrap {
+      flex: 1 1 54%;
+      height: 100%;
+      min-height: 220px;
+      margin-bottom: 0;
+      padding: 8px;
+      background: #f7f9fc;
+      border-radius: 8px;
+    }
+    .prod-card.is-active .prod-body {
+      flex: 0 0 42%;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+    }
+    .prod-card.is-active .prod-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #3c6392;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+    .prod-card.is-active .prod-title {
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1e3b;
+      margin-bottom: 18px;
+    }
+    .prod-card.is-active .prod-footer {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .prod-card.is-active .btn-detail-pill {
+      padding: 12px 26px;
+      font-size: 14px;
+      border-radius: 4px;
+      background: #0f294a;
+      color: #ffffff;
+      border-color: #0f294a;
+    }
+    .prod-card.is-active .btn-detail-pill:hover {
+      background: #1a3d6d;
+      border-color: #1a3d6d;
+    }
+  }
+  @media (max-width: 767px) {
+    .products-accordion {
+      display: flex;
+      justify-content: center;
+    }
+    .prod-strip {
+      display: none;
+    }
+    .prod-panel-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
   }
 
   .prod-body {
@@ -2726,59 +2923,83 @@
         </div>
       </aside>
 
-      <div class="product-grid">
+      <div class="product-grid products-accordion">
         <!-- SurgiWarm -->
-        <article class="prod-card is-active" data-prod="surgiwarm">
-          <div class="prod-img-wrap">
-            <img src="img/surgiwarm_product.jpg" alt="SurgiWarm">
+        <article class="prod-card is-active" data-prod="surgiwarm" tabindex="0" role="tab" aria-selected="true">
+          <div class="prod-strip" aria-hidden="true">
+            <span class="prod-strip-num">01</span>
+            <span class="prod-strip-label">SurgiWarm</span>
           </div>
-          <div class="prod-body">
-            <p class="prod-sub">체온 유지용 드레이프 · 씰리메드</p>
-            <h3 class="prod-title">SurgiWarm</h3>
-            <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgiWarm (써지웜)')">제품 문의하기</button>
+          <div class="prod-panel-inner">
+            <div class="prod-img-wrap">
+              <img src="img/surgiwarm_product.jpg" alt="SurgiWarm">
+            </div>
+            <div class="prod-body">
+              <p class="prod-sub">체온 유지용 드레이프 · 씰리메드</p>
+              <h3 class="prod-title">SurgiWarm</h3>
+              <div class="prod-footer">
+                <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgiWarm (써지웜)')">제품 문의하기</button>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- LOCK PLATE -->
-        <article class="prod-card" data-prod="bandlock">
-          <div class="prod-img-wrap">
-            <img src="img/lockplate_mat.png" alt="LOCK PLATE">
+        <article class="prod-card" data-prod="bandlock" tabindex="0" role="tab" aria-selected="false">
+          <div class="prod-strip" aria-hidden="true">
+            <span class="prod-strip-num">02</span>
+            <span class="prod-strip-label">LOCK PLATE</span>
           </div>
-          <div class="prod-body">
-            <p class="prod-sub">흡인용 튜브·카테터 · 씰리메드</p>
-            <h3 class="prod-title">LOCK PLATE</h3>
-            <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="inquireProduct('LOCK PLATE (락플레이트 흡인용 튜브·카테터)')">제품 문의하기</button>
+          <div class="prod-panel-inner">
+            <div class="prod-img-wrap">
+              <img src="img/lockplate_mat.png" alt="LOCK PLATE">
+            </div>
+            <div class="prod-body">
+              <p class="prod-sub">흡인용 튜브·카테터 · 씰리메드</p>
+              <h3 class="prod-title">LOCK PLATE</h3>
+              <div class="prod-footer">
+                <button type="button" class="btn-detail-pill" onclick="inquireProduct('LOCK PLATE (락플레이트 흡인용 튜브·카테터)')">제품 문의하기</button>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- GeniCem -->
-        <article class="prod-card" data-prod="genicem">
-          <div class="prod-img-wrap">
-            <img src="img/genicem.png" alt="GeniCem">
+        <article class="prod-card" data-prod="genicem" tabindex="0" role="tab" aria-selected="false">
+          <div class="prod-strip" aria-hidden="true">
+            <span class="prod-strip-num">03</span>
+            <span class="prod-strip-label">GeniCem</span>
           </div>
-          <div class="prod-body">
-            <p class="prod-sub">항균 골시멘트 · 메타바이오메드</p>
-            <h3 class="prod-title">GeniCem</h3>
-            <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="inquireProduct('GeniCem (제니셈)')">제품 문의하기</button>
+          <div class="prod-panel-inner">
+            <div class="prod-img-wrap">
+              <img src="img/genicem.png" alt="GeniCem">
+            </div>
+            <div class="prod-body">
+              <p class="prod-sub">항균 골시멘트 · 메타바이오메드</p>
+              <h3 class="prod-title">GeniCem</h3>
+              <div class="prod-footer">
+                <button type="button" class="btn-detail-pill" onclick="inquireProduct('GeniCem (제니셈)')">제품 문의하기</button>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- SurgyBone -->
-        <article class="prod-card" data-prod="surgybone">
-          <div class="prod-img-wrap">
-            <img src="img/surgybone.png" alt="SurgyBone">
+        <article class="prod-card" data-prod="surgybone" tabindex="0" role="tab" aria-selected="false">
+          <div class="prod-strip" aria-hidden="true">
+            <span class="prod-strip-num">04</span>
+            <span class="prod-strip-label">SurgyBone</span>
           </div>
-          <div class="prod-body">
-            <p class="prod-sub">합성재료이식용뼈 · 메타바이오메드</p>
-            <h3 class="prod-title">SurgyBone</h3>
-            <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgyBone (써지본)')">제품 문의하기</button>
+          <div class="prod-panel-inner">
+            <div class="prod-img-wrap">
+              <img src="img/surgybone.png" alt="SurgyBone">
+            </div>
+            <div class="prod-body">
+              <p class="prod-sub">합성재료이식용뼈 · 메타바이오메드</p>
+              <h3 class="prod-title">SurgyBone</h3>
+              <div class="prod-footer">
+                <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgyBone (써지본)')">제품 문의하기</button>
+              </div>
             </div>
           </div>
         </article>
@@ -3053,15 +3274,30 @@
 </div>
 
 <script>
-  // Product Sidebar Category Selector
+  // Product Category / Accordion Selector
+  function setActiveProduct(p) {
+    document.querySelectorAll('.prod-cat-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.prod === p);
+    });
+    document.querySelectorAll('.prod-card').forEach(card => {
+      const isActive = card.dataset.prod === p;
+      card.classList.toggle('is-active', isActive);
+      card.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
   document.querySelectorAll('.prod-cat-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.prod-cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const p = btn.dataset.prod;
-      document.querySelectorAll('.prod-card').forEach(card => {
-        card.classList.toggle('is-active', card.dataset.prod === p);
-      });
+    btn.addEventListener('click', () => setActiveProduct(btn.dataset.prod));
+  });
+  document.querySelectorAll('.prod-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('button.btn-detail-pill')) return;
+      setActiveProduct(card.dataset.prod);
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setActiveProduct(card.dataset.prod);
+      }
     });
   });
 
