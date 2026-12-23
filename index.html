@@ -2337,17 +2337,20 @@
       font-size: 14px;
     }
     .prod-sidebar-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       padding: 0;
     }
     .prod-cat-btn {
-      padding: 9px 14px;
-      font-size: 12.5px;
+      padding: 9px 12px;
+      font-size: 12px;
       border-bottom: 1px solid #eef2f7;
+      border-right: 1px solid #eef2f7;
+    }
+    .prod-cat-btn:nth-child(2n) {
       border-right: none;
     }
-    .prod-cat-btn:last-child {
+    .prod-cat-btn:nth-child(n+3) {
       border-bottom: none;
     }
     .prod-cat-arrow {
@@ -2759,11 +2762,15 @@
             <span class="prod-cat-arrow">›</span>
           </button>
           <button type="button" class="prod-cat-btn" data-prod="bandlock">
-            <span class="prod-cat-label">압박용 밴드</span>
+            <span class="prod-cat-label">락 플레이트</span>
             <span class="prod-cat-arrow">›</span>
           </button>
           <button type="button" class="prod-cat-btn" data-prod="genicem">
             <span class="prod-cat-label">항균 골시멘트</span>
+            <span class="prod-cat-arrow">›</span>
+          </button>
+          <button type="button" class="prod-cat-btn" data-prod="surgybone">
+            <span class="prod-cat-label">합성재료이식용뼈</span>
             <span class="prod-cat-arrow">›</span>
           </button>
         </div>
@@ -2779,10 +2786,6 @@
             <p class="prod-sub">체온 유지용 드레이프</p>
             <h3 class="prod-title">SurgiWarm (써지웜)</h3>
             <p class="prod-desc">환자의 체온을 일정하게 유지하는 데에 사용하는 드레이프와, 혈액이 괴는 것을 방지하거나 신체의 일부분을 탄력으로 압박 또는 잡아주는 압박용 밴드로 구성된 한벌구성의료기기</p>
-            <div class="prod-meta">
-              <div class="prod-meta-row">제조업자: 씰리메드(주)</div>
-              <div class="prod-meta-row">비고: 일회용의료기기</div>
-            </div>
             <div class="prod-footer">
               <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgiWarm (써지웜)')">제품 문의하기</button>
             </div>
@@ -2795,11 +2798,11 @@
             <img src="img/lockplate_mat.png" alt="LOCK PLATE">
           </div>
           <div class="prod-body">
-            <p class="prod-sub">압박용 밴드</p>
+            <p class="prod-sub">락 플레이트</p>
             <h3 class="prod-title">LOCK PLATE</h3>
             <p class="prod-desc">혈액이 괴는 것을 방지하거나 신체의 일부분을 탄력으로 압박 또는 잡아주는 압박용 밴드와, 재주입을 목적으로 하지 않고 액상 또는 반고체의 물질을 흡인하는 흡인용 튜브·카테터로 구성된 한벌구성의료기기</p>
             <div class="prod-footer">
-              <button type="button" class="btn-detail-pill" onclick="inquireProduct('LOCK PLATE (락플레이트 압박용 밴드)')">제품 문의하기</button>
+              <button type="button" class="btn-detail-pill" onclick="inquireProduct('LOCK PLATE (락 플레이트)')">제품 문의하기</button>
             </div>
           </div>
         </article>
@@ -2814,6 +2817,20 @@
             <h3 class="prod-title">GeniCem (제니셈)</h3>
             <div class="prod-footer">
               <button type="button" class="btn-detail-pill" onclick="inquireProduct('GeniCem (제니셈)')">제품 문의하기</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SurgyBone -->
+        <article class="prod-card" data-prod="surgybone">
+          <div class="prod-img-wrap">
+            <img src="img/surgybone.png" alt="SurgyBone">
+          </div>
+          <div class="prod-body">
+            <p class="prod-sub">합성재료이식용뼈</p>
+            <h3 class="prod-title">SurgyBone (써지본)</h3>
+            <div class="prod-footer">
+              <button type="button" class="btn-detail-pill" onclick="inquireProduct('SurgyBone (써지본)')">제품 문의하기</button>
             </div>
           </div>
         </article>
@@ -2839,7 +2856,7 @@
   <div class="container network-body">
     <div class="network-top-grid">
       <div class="nk-item nk-left-kpi">
-        <div class="nk-val">2,000+</div>
+        <div class="nk-val" data-count-to="2000" data-count-suffix="+" style="font-variant-numeric: tabular-nums;">2,000+</div>
         <div class="nk-label nk-l1">취급 품목</div>
         <div class="nk-underline"></div>
       </div>
@@ -2916,7 +2933,7 @@
       <div class="network-right-panel">
         <div class="network-right-kpis">
           <div class="nk-item">
-            <div class="nk-val">100+</div>
+            <div class="nk-val" data-count-to="100" data-count-suffix="+" style="font-variant-numeric: tabular-nums;">100+</div>
             <div class="nk-label nk-l2">협력 대리점</div>
           </div>
           <div class="nk-item">
@@ -2984,13 +3001,14 @@
               <div class="sitemap-subhead sm-sub-consumables">수술 소모품</div>
               <ul class="sitemap-list">
                 <li><button type="button" class="sm-prod-surgiwarm" onclick="jumpToProduct('surgiwarm')">체온 유지용 드레이프 (써지웜)</button></li>
-                <li><button type="button" class="sm-prod-bandlock" onclick="jumpToProduct('bandlock')">압박용 밴드 (LOCK PLATE)</button></li>
+                <li><button type="button" class="sm-prod-bandlock" onclick="jumpToProduct('bandlock')">락 플레이트 (LOCK PLATE)</button></li>
               </ul>
             </div>
             <div>
               <div class="sitemap-subhead sm-sub-bio">OS · 바이오</div>
               <ul class="sitemap-list">
                 <li><button type="button" class="sm-prod-genicem" onclick="jumpToProduct('genicem')">항균 골시멘트 (제니셈)</button></li>
+                <li><button type="button" class="sm-prod-surgybone" onclick="jumpToProduct('surgybone')">합성재료이식용뼈 (써지본)</button></li>
               </ul>
             </div>
           </div>
@@ -3070,8 +3088,9 @@
         <label for="prod">관심 제품 / 협력 분야</label>
         <select id="prod" class="form-control">
           <option value="SurgiWarm (써지웜)">체온 유지용 드레이프 (써지웜)</option>
-          <option value="LOCK PLATE (락플레이트 압박용 밴드)">압박용 밴드 (LOCK PLATE)</option>
+          <option value="LOCK PLATE (락 플레이트)">락 플레이트 (LOCK PLATE)</option>
           <option value="GeniCem (제니셈)">항균 골시멘트 (제니셈)</option>
+          <option value="SurgyBone (써지본)">합성재료이식용뼈 (써지본)</option>
           <option value="기타 취급 품목 / 대리점·제조사 협력">기타 취급 품목 / 대리점·제조사 협력</option>
         </select>
       </div>
@@ -3213,14 +3232,17 @@
     ['#products .sec-title', 'MDSK Exclusive Products'],
     ['#products .sec-desc', 'Key products supplied by MDSK.'],
     ['.prod-cat-btn[data-prod="surgiwarm"] .prod-cat-label', 'Body Temperature Maintenance Drape'],
-    ['.prod-cat-btn[data-prod="bandlock"] .prod-cat-label', 'Compression Band'],
+    ['.prod-cat-btn[data-prod="bandlock"] .prod-cat-label', 'LOCK PLATE'],
     ['.prod-cat-btn[data-prod="genicem"] .prod-cat-label', 'Antibacterial Bone Cement'],
+    ['.prod-cat-btn[data-prod="surgybone"] .prod-cat-label', 'Synthetic Bone Graft Material'],
     ['.prod-card[data-prod="surgiwarm"] .prod-sub', 'Body Temperature Maintenance Drape'],
     ['.prod-card[data-prod="surgiwarm"] .btn-detail-pill', 'Inquire About Product'],
-    ['.prod-card[data-prod="bandlock"] .prod-sub', 'Compression Band'],
+    ['.prod-card[data-prod="bandlock"] .prod-sub', 'LOCK PLATE'],
     ['.prod-card[data-prod="bandlock"] .btn-detail-pill', 'Inquire About Product'],
     ['.prod-card[data-prod="genicem"] .prod-sub', 'Antibacterial Bone Cement'],
     ['.prod-card[data-prod="genicem"] .btn-detail-pill', 'Inquire About Product'],
+    ['.prod-card[data-prod="surgybone"] .prod-sub', 'Synthetic Bone Graft Material'],
+    ['.prod-card[data-prod="surgybone"] .btn-detail-pill', 'Inquire About Product'],
     ['.nw-banner-title', 'Nationwide Logistics & Sales Network'],
     ['.nw-banner-sub', 'Nationwide distribution and logistics network'],
     ['.nk-l1', 'SKUs Handled'],
@@ -3247,8 +3269,9 @@
     ['.sm-sub-consumables', 'Surgical Consumables'],
     ['.sm-sub-bio', 'OS · Biomaterial'],
     ['.sm-prod-surgiwarm', 'Body Temperature Maintenance Drape (SurgiWarm)'],
-    ['.sm-prod-bandlock', 'Compression Band (LOCK PLATE)'],
+    ['.sm-prod-bandlock', 'LOCK PLATE'],
     ['.sm-prod-genicem', 'Antibacterial Bone Cement (GeniCem)'],
+    ['.sm-prod-surgybone', 'Synthetic Bone Graft Material (SurgyBone)'],
     ['.sitemap-col[data-col="network"] .sitemap-col-title', 'Network'],
     ['.sm-link-hq', 'Incheon HQ · Logistics'],
     ['.sm-link-busan', 'Busan Branch'],
@@ -3265,8 +3288,9 @@
     ['label[for="phone"]', 'Contact Number'],
     ['label[for="prod"]', 'Product / Partnership Area'],
     ['#prod option[value="SurgiWarm (써지웜)"]', 'SurgiWarm (Body Temperature Maintenance Drape)'],
-    ['#prod option[value="LOCK PLATE (락플레이트 압박용 밴드)"]', 'LOCK PLATE (Compression Band)'],
+    ['#prod option[value="LOCK PLATE (락 플레이트)"]', 'LOCK PLATE'],
     ['#prod option[value="GeniCem (제니셈)"]', 'GeniCem (Antibacterial Bone Cement)'],
+    ['#prod option[value="SurgyBone (써지본)"]', 'SurgyBone (Synthetic Bone Graft Material)'],
     ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', 'Other Products / Distributor & Manufacturer Partnership'],
     ['label[for="msg"]', 'Message'],
     ['#inquiryForm button[type="submit"]', 'Submit Inquiry'],
@@ -3394,6 +3418,51 @@
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && bg.paused) kick();
     });
+  })();
+
+  // Network KPI count-up animation (1 -> target)
+  (function () {
+    const netSec = document.getElementById('network');
+    const counters = Array.from(document.querySelectorAll('#network [data-count-to]'));
+    if (!netSec || !counters.length) return;
+
+    function runCountUp(el) {
+      const target = parseInt(el.getAttribute('data-count-to'), 10);
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      const duration = 1100;
+      if (el._countRaf) cancelAnimationFrame(el._countRaf);
+      const startTime = performance.now();
+      el.textContent = '1' + suffix;
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.max(1, Math.round(1 + (target - 1) * eased));
+        el.textContent = current.toLocaleString('en-US') + suffix;
+        if (progress < 1) {
+          el._countRaf = requestAnimationFrame(tick);
+        } else {
+          el.textContent = target.toLocaleString('en-US') + suffix;
+          el._countRaf = null;
+        }
+      }
+      el._countRaf = requestAnimationFrame(tick);
+    }
+
+    function triggerAll() {
+      counters.forEach(runCountUp);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) triggerAll();
+        });
+      }, { threshold: 0.25 });
+      io.observe(netSec);
+    } else {
+      triggerAll();
+    }
   })();
 </script>
 </body>
