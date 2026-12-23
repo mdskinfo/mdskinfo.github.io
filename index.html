@@ -14,12 +14,12 @@
     --text-muted: #3d3d3d;
     --text-subtle: #636363;
     --border: #e8e8e8;
-    --navy: #0e3191;
-    --navy-2: #024ad8;
-    --teal: #024ad8;
-    --teal-soft: rgba(2, 74, 216, 0.08);
-    --blue-soft: #c9e0fc;
-    --blue-text: #024ad8;
+    --navy: #0b1e3b;
+    --navy-2: #0f294a;
+    --teal: #0f294a;
+    --teal-soft: rgba(15, 41, 74, 0.08);
+    --blue-soft: #d4deea;
+    --blue-text: #0f294a;
     --amber-soft: rgba(217, 119, 6, 0.12);
     --amber-text: #b45309;
     --shadow: 0 8px 24px rgba(26, 26, 26, 0.06);
@@ -37,10 +37,10 @@
       --border: #253352;
       --navy: #0f294a;
       --navy-2: #173a66;
-      --teal: #2563eb;
-      --teal-soft: rgba(37, 99, 235, 0.16);
-      --blue-soft: rgba(96, 165, 250, 0.15);
-      --blue-text: #93c5fd;
+      --teal: #1e4273;
+      --teal-soft: rgba(30, 66, 115, 0.16);
+      --blue-soft: rgba(100, 133, 173, 0.15);
+      --blue-text: #9fb6d1;
       --amber-soft: rgba(251, 191, 36, 0.14);
       --amber-text: #fcd34d;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -213,7 +213,7 @@
 
   /* Hero */
   .hero {
-    background: #eaf1fb;
+    background: #eef2f7;
     color: #0f172a;
     min-height: 540px;
     padding: clamp(40px, 6vh, 72px) 0 180px;
@@ -248,11 +248,11 @@
     padding: 6px 14px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(2, 74, 216, 0.28);
+    border: 1px solid rgba(15, 41, 74, 0.28);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #024ad8;
+    color: #0f294a;
     margin-bottom: 18px;
     backdrop-filter: blur(6px);
   }
@@ -268,7 +268,7 @@
     word-break: keep-all;
   }
   .hero h1 .hero-accent {
-    color: #024ad8;
+    color: #0f294a;
   }
 
   .hero p {
@@ -306,7 +306,7 @@
   .btn-primary {
     background: var(--teal);
     color: #ffffff;
-    box-shadow: 0 8px 20px rgba(2, 74, 216, 0.24);
+    box-shadow: 0 8px 20px rgba(15, 41, 74, 0.24);
   }
   .btn-primary:hover {
     background: var(--navy);
@@ -408,7 +408,7 @@
     font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 28px;
     font-weight: 700;
-    color: #93c5fd;
+    color: #9fb6d1;
     line-height: 1.1;
     margin-bottom: 4px;
   }
@@ -481,7 +481,7 @@
     border-radius: 18px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 18px 40px rgba(2, 74, 216, 0.12);
+    box-shadow: 0 18px 40px rgba(15, 41, 74, 0.12);
     margin-bottom: 18px;
     background: #ffffff;
     cursor: pointer;
@@ -489,16 +489,16 @@
   }
   .company-banner:hover {
     transform: translateY(-6px);
-    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18);
-    border-color: rgba(2, 74, 216, 0.32);
+    box-shadow: 0 24px 48px rgba(15, 41, 74, 0.18);
+    border-color: rgba(15, 41, 74, 0.32);
   }
   .company-banner:active {
     transform: translateY(-2px) scale(0.98);
   }
   .company-banner.is-selected {
     transform: translateY(-6px);
-    border-color: rgba(2, 74, 216, 0.55);
-    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.20), 0 0 0 3px rgba(2, 74, 216, 0.14);
+    border-color: rgba(15, 41, 74, 0.55);
+    box-shadow: 0 24px 48px rgba(15, 41, 74, 0.20), 0 0 0 3px rgba(15, 41, 74, 0.14);
   }
   .company-banner.is-popping {
     animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -549,16 +549,16 @@
   }
   .vision-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 22px 44px rgba(2, 74, 216, 0.14);
-    border-color: rgba(2, 74, 216, 0.28);
+    box-shadow: 0 22px 44px rgba(15, 41, 74, 0.14);
+    border-color: rgba(15, 41, 74, 0.28);
   }
   .vision-card:active {
     transform: translateY(-2px) scale(0.98);
   }
   .vision-card.is-selected {
     transform: translateY(-6px);
-    border-color: rgba(2, 74, 216, 0.55);
-    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18), 0 0 0 3px rgba(2, 74, 216, 0.12);
+    border-color: rgba(15, 41, 74, 0.55);
+    box-shadow: 0 24px 48px rgba(15, 41, 74, 0.18), 0 0 0 3px rgba(15, 41, 74, 0.12);
   }
   .vision-card.is-popping {
     animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -590,7 +590,7 @@
   .pillar-tag {
     font-size: 11.5px;
     font-weight: 800;
-    color: #024ad8;
+    color: #0f294a;
     margin-bottom: 8px;
     position: relative;
     padding-bottom: 6px;
@@ -603,13 +603,13 @@
     width: 24px;
     height: 2px;
     border-radius: 999px;
-    background: rgba(2, 74, 216, 0.35);
+    background: rgba(15, 41, 74, 0.35);
     transition: width 0.3s ease, background 0.3s ease;
   }
   .vision-card.is-selected .pillar-tag::after,
   .vision-card:hover .pillar-tag::after {
     width: 44px;
-    background: #024ad8;
+    background: #0f294a;
   }
   .card h3 {
     font-size: 17px;
@@ -646,8 +646,8 @@
     margin-bottom: 14px;
   }
   .mix-seg-1 { width: 47%; background: #0b2545; }
-  .mix-seg-2 { width: 39%; background: #2563eb; }
-  .mix-seg-3 { width: 9%; background: #38bdf8; }
+  .mix-seg-2 { width: 39%; background: #1e4273; }
+  .mix-seg-3 { width: 9%; background: #6485ad; }
   .mix-seg-4 { width: 5%; background: #94a3b8; }
 
   .mix-legend {
@@ -842,7 +842,7 @@
     box-shadow: 0 6px 20px rgba(26, 26, 26, 0.04);
   }
   .prod-sidebar-head {
-    background: #024ad8;
+    background: #0f294a;
     color: #ffffff;
     font-size: 18px;
     font-weight: 700;
@@ -876,11 +876,11 @@
   }
   .prod-cat-btn:hover {
     background: #ffffff;
-    color: #024ad8;
+    color: #0f294a;
   }
   .prod-cat-btn.active {
     background: #ffffff;
-    color: #024ad8;
+    color: #0f294a;
   }
   .prod-cat-arrow {
     width: 20px;
@@ -898,7 +898,7 @@
   }
   .prod-cat-btn:hover .prod-cat-arrow,
   .prod-cat-btn.active .prod-cat-arrow {
-    background: #024ad8;
+    background: #0f294a;
     transform: translateX(2px);
   }
 
@@ -1096,7 +1096,7 @@
     color: #ffffff;
   }
   .network-hero-inner .sec-eyebrow {
-    color: #bfdbfe;
+    color: #cbd8e8;
     margin-bottom: 6px;
   }
   .network-hero-inner .sec-title {
@@ -1124,16 +1124,16 @@
   }
   .timeline-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 22px 44px rgba(2, 74, 216, 0.14);
-    border-color: rgba(2, 74, 216, 0.28);
+    box-shadow: 0 22px 44px rgba(15, 41, 74, 0.14);
+    border-color: rgba(15, 41, 74, 0.28);
   }
   .timeline-card:active {
     transform: translateY(-2px) scale(0.985);
   }
   .timeline-card.is-selected {
     transform: translateY(-6px);
-    border-color: rgba(2, 74, 216, 0.55);
-    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18), 0 0 0 3px rgba(2, 74, 216, 0.12);
+    border-color: rgba(15, 41, 74, 0.55);
+    box-shadow: 0 24px 48px rgba(15, 41, 74, 0.18), 0 0 0 3px rgba(15, 41, 74, 0.12);
   }
   .timeline-card.is-popping {
     animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1181,7 +1181,7 @@
   }
   .tl-item.is-latest .tl-dot {
     background: var(--teal);
-    box-shadow: 0 0 0 2px #bfdbfe;
+    box-shadow: 0 0 0 2px #cbd8e8;
   }
   .tl-year {
     font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -1251,16 +1251,16 @@
   }
   .photo-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 22px 44px rgba(2, 74, 216, 0.14);
-    border-color: rgba(2, 74, 216, 0.28);
+    box-shadow: 0 22px 44px rgba(15, 41, 74, 0.14);
+    border-color: rgba(15, 41, 74, 0.28);
   }
   .photo-card:active {
     transform: translateY(-2px) scale(0.985);
   }
   .photo-card.is-selected {
     transform: translateY(-6px);
-    border-color: rgba(2, 74, 216, 0.55);
-    box-shadow: 0 24px 48px rgba(2, 74, 216, 0.18), 0 0 0 3px rgba(2, 74, 216, 0.12);
+    border-color: rgba(15, 41, 74, 0.55);
+    box-shadow: 0 24px 48px rgba(15, 41, 74, 0.18), 0 0 0 3px rgba(15, 41, 74, 0.12);
   }
   .photo-card.is-popping {
     animation: visionPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1286,7 +1286,7 @@
     color: #0b1e3b;
   }
   #network .tl-item.is-latest .tl-year {
-    color: #024ad8;
+    color: #0f294a;
   }
   #network .tl-desc {
     color: #475569;
@@ -1655,7 +1655,7 @@
   .contact-hero-banner {
     position: relative;
     width: 100%;
-    background: linear-gradient(125deg, #0b2663 0%, #024ad8 55%, #1d6bf3 100%);
+    background: linear-gradient(125deg, #091b33 0%, #0f294a 55%, #1d4172 100%);
     color: #ffffff;
     text-align: center;
     padding: clamp(36px, 6.2vh, 64px) 18px;
@@ -1667,7 +1667,7 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 68% 90% at 88% 120%, rgba(147, 197, 253, 0.32) 0%, rgba(59, 130, 246, 0.12) 45%, transparent 72%),
+      radial-gradient(ellipse 68% 90% at 88% 120%, rgba(159, 182, 209, 0.32) 0%, rgba(60, 99, 146, 0.12) 45%, transparent 72%),
       radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.10) 0%, transparent 48%);
     pointer-events: none;
   }
@@ -1680,7 +1680,7 @@
     aspect-ratio: 2 / 1;
     border-radius: 50%;
     border: 1px solid rgba(191, 219, 254, 0.28);
-    box-shadow: 0 0 40px rgba(147, 197, 253, 0.18);
+    box-shadow: 0 0 40px rgba(159, 182, 209, 0.18);
     pointer-events: none;
   }
   .chb-inner {
@@ -1718,7 +1718,7 @@
   }
   .chb-btn:hover {
     background: #ffffff;
-    color: #024ad8;
+    color: #0f294a;
     border-color: #ffffff;
   }
 
@@ -1781,7 +1781,7 @@
   }
   /* Network Redesign (Airy Wave Banner + 3-Col Stats & Real Korea Map + 2 Rounded Photo Cards) */
   section#network {
-    background: linear-gradient(180deg, #f3f7fe 0%, #f7faff 58%, #ffffff 100%);
+    background: linear-gradient(180deg, #f2f5f9 0%, #f7f9fc 58%, #ffffff 100%);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1794,7 +1794,7 @@
     width: 100%;
     height: clamp(148px, 26vh, 260px);
     background:
-      linear-gradient(96deg, rgba(242, 247, 255, 0.96) 0%, rgba(242, 247, 255, 0.88) 38%, rgba(235, 244, 255, 0.24) 72%, rgba(235, 244, 255, 0.04) 100%),
+      linear-gradient(96deg, rgba(242, 245, 249, 0.96) 0%, rgba(242, 245, 249, 0.88) 38%, rgba(236, 240, 246, 0.24) 72%, rgba(236, 240, 246, 0.04) 100%),
       url('img/network-bg.jpg') right center/cover no-repeat;
     display: flex;
     align-items: center;
@@ -1818,7 +1818,7 @@
     font-size: clamp(11px, 0.9vw, 13px);
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: #0b2a6f;
+    color: #0b1e3b;
     text-transform: uppercase;
   }
   .nw-eyebrow-line {
@@ -1831,7 +1831,7 @@
     font-size: clamp(22px, 2.4vw, 36px);
     font-weight: 800;
     letter-spacing: -0.025em;
-    color: #0b2a6f;
+    color: #0b1e3b;
     margin: 0 0 clamp(4px, 0.6vh, 8px);
     line-height: 1.18;
   }
@@ -1882,7 +1882,7 @@
   .nk-val {
     font-size: clamp(26px, 2.9vw, 44px);
     font-weight: 800;
-    color: #0b4fdb;
+    color: #0f294a;
     line-height: 1.1;
     letter-spacing: -0.025em;
   }
@@ -1898,7 +1898,7 @@
   .nk-underline {
     width: 48px;
     height: 2px;
-    background: rgba(11, 79, 219, 0.18);
+    background: rgba(15, 41, 74, 0.18);
     margin: clamp(8px, 1.2vh, 14px) auto 0;
     border-radius: 2px;
   }
@@ -1913,7 +1913,7 @@
     width: auto;
     max-width: 100%;
     display: block;
-    filter: drop-shadow(0 10px 20px rgba(11, 79, 219, 0.08));
+    filter: drop-shadow(0 10px 20px rgba(15, 41, 74, 0.08));
   }
   .network-right-panel {
     display: flex;
@@ -2020,7 +2020,7 @@
     .network-slim-banner {
       height: 138px;
       background:
-        linear-gradient(96deg, rgba(242, 247, 255, 0.95) 0%, rgba(242, 247, 255, 0.84) 52%, rgba(235, 244, 255, 0.25) 100%),
+        linear-gradient(96deg, rgba(242, 245, 249, 0.95) 0%, rgba(242, 245, 249, 0.84) 52%, rgba(236, 240, 246, 0.25) 100%),
         url('img/network-bg.jpg') right center/cover no-repeat;
     }
     .nw-banner-inner {
@@ -2730,8 +2730,7 @@
         <!-- SurgiWarm -->
         <article class="prod-card is-active" data-prod="surgiwarm">
           <div class="prod-img-wrap">
-            <!-- TODO: 실제 제품 단독 사진으로 교체 -->
-            <div class="prod-img-placeholder" aria-hidden="true"></div>
+            <img src="img/surgiwarm_product.jpg" alt="SurgiWarm">
           </div>
           <div class="prod-body">
             <p class="prod-sub">체온 유지용 드레이프 · 씰리메드</p>
@@ -2799,7 +2798,7 @@
       <p class="nw-banner-sub">전국 유통·물류 네트워크</p>
     </div>
     <svg class="nw-banner-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,26 C380,68 1060,-8 1440,34 L1440,70 L0,70 Z" fill="#f3f7fe"/>
+      <path d="M0,26 C380,68 1060,-8 1440,34 L1440,70 L0,70 Z" fill="#f2f5f9"/>
     </svg>
   </div>
   <div class="container network-body">
@@ -2818,9 +2817,9 @@
             <stop offset="100%" stop-color="#cddcf6"/>
           </linearGradient>
           <radialGradient id="hubGlow">
-            <stop offset="0%" stop-color="#0b4fdb" stop-opacity="0.38"/>
-            <stop offset="65%" stop-color="#0b4fdb" stop-opacity="0.12"/>
-            <stop offset="100%" stop-color="#0b4fdb" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#0f294a" stop-opacity="0.38"/>
+            <stop offset="65%" stop-color="#0f294a" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#0f294a" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <g fill="url(#krMapGrad)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
@@ -2843,7 +2842,7 @@
           <path d="M91.5 57.9 L93.0 55.5 L95.8 56.7 L98.6 52.8 L99.7 54.1 L101.3 50.7 L104.4 51.3 L104.7 57.6 L107.9 57.6 L106.5 61.7 L102.7 64.1 L100.8 62.2 L96.8 63.8 L95.4 60.9 L93.6 61.8 L93.6 58.6 L91.5 57.9 Z"/>
         </g>
         <!-- Subtle glowing network links & nodes across Korea -->
-        <g fill="none" stroke="rgba(11,79,219,0.22)" stroke-width="1" stroke-dasharray="2.5 2.5">
+        <g fill="none" stroke="rgba(15, 41, 74,0.22)" stroke-width="1" stroke-dasharray="2.5 2.5">
           <path d="M89.5 62.9 Q130 92 182.8 174.1"/>
           <path d="M89.5 62.9 Q124 72 162 82"/>
           <path d="M89.5 62.9 Q88 120 96 172"/>
@@ -2853,29 +2852,29 @@
         </g>
         <g>
           <circle cx="162" cy="82" r="5" fill="url(#hubGlow)"/>
-          <circle cx="162" cy="82" r="2.2" fill="#3b82f6"/>
+          <circle cx="162" cy="82" r="2.2" fill="#3c6392"/>
           <circle cx="148" cy="128" r="5" fill="url(#hubGlow)"/>
-          <circle cx="148" cy="128" r="2.2" fill="#3b82f6"/>
+          <circle cx="148" cy="128" r="2.2" fill="#3c6392"/>
           <circle cx="96" cy="172" r="5" fill="url(#hubGlow)"/>
-          <circle cx="96" cy="172" r="2.2" fill="#3b82f6"/>
+          <circle cx="96" cy="172" r="2.2" fill="#3c6392"/>
           <circle cx="154" cy="186" r="5" fill="url(#hubGlow)"/>
-          <circle cx="154" cy="186" r="2.2" fill="#3b82f6"/>
+          <circle cx="154" cy="186" r="2.2" fill="#3c6392"/>
         </g>
         <!-- Incheon & Busan primary hubs -->
         <circle cx="89.5" cy="62.9" r="14" fill="url(#hubGlow)"/>
-        <circle cx="89.5" cy="62.9" r="5.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.6"/>
-        <rect class="nw-map-ic-pill" x="28" y="51" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
-        <text class="nw-map-ic" x="50" y="65.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
+        <circle cx="89.5" cy="62.9" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
+        <rect class="nw-map-ic-pill" x="28" y="51" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
+        <text class="nw-map-ic" x="50" y="65.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
 
         <circle cx="182.8" cy="174.1" r="14" fill="url(#hubGlow)"/>
-        <circle cx="182.8" cy="174.1" r="5.5" fill="#0b4fdb" stroke="#ffffff" stroke-width="1.6"/>
-        <rect class="nw-map-bs-pill" x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="1"/>
-        <text class="nw-map-bs" x="219" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
+        <circle cx="182.8" cy="174.1" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
+        <rect class="nw-map-bs-pill" x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
+        <text class="nw-map-bs" x="219" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
 
         <circle cx="82" cy="263" r="6" fill="url(#hubGlow)"/>
-        <circle cx="82" cy="263" r="2.8" fill="#0b4fdb" stroke="#ffffff" stroke-width="1"/>
-        <rect class="nw-map-jj-pill" x="96" y="254.5" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(11,79,219,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-jj" x="112" y="266" text-anchor="middle" font-size="9" font-weight="700" fill="#0b2a6f" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
+        <circle cx="82" cy="263" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
+        <rect class="nw-map-jj-pill" x="96" y="254.5" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-jj" x="112" y="266" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
         </svg>
       </div>
 
