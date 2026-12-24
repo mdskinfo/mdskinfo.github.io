@@ -1,0 +1,32 @@
+name: sync-1224b4
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1224b4.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/wtAdmfamUluQ/mdsk_company_bg_1224b4.mp4" -o /tmp/tf.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf.html | head -1)
+          curl -fsSL "$LINK" -o /tmp/company-bg.mp4
+          test "$(stat -c%s /tmp/company-bg.mp4)" = "7468942"
+          echo "b358c08e4f6a607dfe1685ffee12a3293659c9919bdc9006454c9668684f0357  /tmp/company-bg.mp4" | sha256sum -c -
+          sed -i 's/company-bg\.mp4?v=1224v"/company-bg.mp4?v=1224b4"/g' index.html
+          test "$(stat -c%s index.html)" = "106380"
+          echo "a7e0d307045c48a4f1801e009b37346347ee62784a4ec0616cb5d527260e5475  index.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/company-bg.mp4 img/company-bg.mp4
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add img/company-bg.mp4 index.html
+          git commit -m "회사소개 배경 영상 교체 — 금발 인물 통일 무음 버전, 캐시 무효화 ?v=1224b4"
+          git push
