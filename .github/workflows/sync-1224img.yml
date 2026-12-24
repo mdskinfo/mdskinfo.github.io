@@ -1,0 +1,28 @@
+name: sync-1224img
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1224img.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          curl -fsSL "https://tmpfiles.org/dl/1798073558.2cf1442a049c090c/wuANmunFn7VV/mdsk_img_1224.zip" -o /tmp/mdsk_img_1224.zip
+          mkdir -p /tmp/img_1224
+          unzip -q /tmp/mdsk_img_1224.zip -d /tmp/img_1224
+          echo "dc7c52326d2c8556c17fa21516ce0763fd558590db99750edb64e6a0a714528b  /tmp/img_1224/img/surgiwarm_product.jpg" | sha256sum -c -
+          echo "629bcc9f968565f4d5c69df5fd7211d79296bc40098cf4cda64a7639996a389a  /tmp/img_1224/img/lockplate_mat.png" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          cp /tmp/img_1224/img/surgiwarm_product.jpg img/surgiwarm_product.jpg
+          cp /tmp/img_1224/img/lockplate_mat.png img/lockplate_mat.png
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add img/surgiwarm_product.jpg img/lockplate_mat.png
+          git commit -m "제품 사진 2종 교체 — SurgiWarm 단독 사진, LOCK PLATE 흰 배경 누끼"
+          git push
