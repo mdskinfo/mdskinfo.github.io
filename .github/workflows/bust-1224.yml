@@ -1,0 +1,23 @@
+name: bust-1224
+on:
+  push:
+    paths:
+      - .github/workflows/bust-1224.yml
+permissions:
+  contents: write
+jobs:
+  bust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add cache-busting query and verify
+        run: |
+          sed -i 's|src="img/surgiwarm_product.jpg"|src="img/surgiwarm_product.jpg?v=1224"|; s|src="img/lockplate_mat.png"|src="img/lockplate_mat.png?v=1224"|' index.html
+          echo "425d7de9e159748005188124e0ca2164fda5f1418d44b19a55607404375e84e6  index.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add index.html
+          git commit -m "이미지 캐시 무효화 — 써지웜·락플레이트 사진 ?v=1224"
+          git push
