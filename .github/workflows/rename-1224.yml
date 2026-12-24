@@ -1,0 +1,49 @@
+name: rename-1224
+on:
+  push:
+    paths:
+      - .github/workflows/rename-1224.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename product category
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          repls = [
+              ("락 플레이트", "흡인용 튜브·카테터"),
+              ("['.prod-cat-btn[data-prod=\"bandlock\"] .prod-cat-label', 'LOCK PLATE'],",
+               "['.prod-cat-btn[data-prod=\"bandlock\"] .prod-cat-label', 'Suction Tube · Catheter'],"),
+              ("['.prod-card[data-prod=\"bandlock\"] .prod-sub', 'LOCK PLATE'],",
+               "['.prod-card[data-prod=\"bandlock\"] .prod-sub', 'Suction Tube · Catheter'],"),
+              ("['.sm-prod-bandlock', 'LOCK PLATE'],",
+               "['.sm-prod-bandlock', 'Suction Tube · Catheter (LOCK PLATE)'],"),
+              ("['#prod option[value=\"LOCK PLATE (흡인용 튜브·카테터)\"]', 'LOCK PLATE'],",
+               "['#prod option[value=\"LOCK PLATE (흡인용 튜브·카테터)\"]', 'LOCK PLATE (Suction Tube · Catheter)'],"),
+          ]
+          for old, new in repls:
+              assert old in s, f"missing: {old}"
+              s = s.replace(old, new)
+          p.write_text(s, encoding="utf-8")
+          PY
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          b = Path("index.html").read_bytes()
+          h = hashlib.sha256(b).hexdigest()
+          print(len(b), h)
+          assert h == "111c3e79b82334a388278fc5f70c653aa8c212662f780c70f44f4905ff6c5cb0", h
+          PY
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add index.html
+          git commit -m "제품 분류명 변경 — 락 플레이트 → 흡인용 튜브·카테터 (국문·영문)"
+          git push
+
