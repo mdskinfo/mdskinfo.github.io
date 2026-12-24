@@ -2690,6 +2690,79 @@
       scroll-snap-stop: normal;
     }
   }
+  .sf-link-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .sf-link-btn:hover { color: var(--teal); text-decoration: underline; }
+  .consent-box {
+    margin: 14px 0 16px;
+    padding: 12px 14px;
+    background: #f6f8fb;
+    border: 1px solid rgba(15, 41, 74, 0.12);
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #0f294a;
+  }
+  .consent-check input { margin-top: 3px; flex-shrink: 0; accent-color: var(--teal); }
+  .consent-detail { margin: 6px 0 0 22px; font-size: 12px; color: #475569; }
+  .consent-detail a, .consent-detail button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--teal);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .policy-modal-sheet {
+    max-width: 720px;
+    width: calc(100% - 32px);
+    max-height: 84vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .policy-body {
+    overflow-y: auto;
+    padding: 4px 4px 8px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: #1e293b;
+  }
+  .policy-body h4 {
+    margin: 18px 0 6px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f294a;
+  }
+  .policy-body h4:first-child { margin-top: 4px; }
+  .policy-body p { margin: 0 0 6px; }
+  .policy-body ul { margin: 4px 0 10px 18px; padding: 0; }
+  .policy-body li { margin-bottom: 3px; }
+  .policy-body a { color: var(--teal); text-decoration: underline; word-break: break-all; }
+  .policy-meta {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(15, 41, 74, 0.1);
+    font-size: 12.5px;
+    color: #475569;
+  }
 </style>
 </head>
 <body>
@@ -3051,7 +3124,7 @@
         <div class="sf-bottom">
           <div>© 2026 MDSK. All Rights Reserved.</div>
           <div class="sf-links">
-            <span class="sf-privacy">개인정보처리방침</span><span class="sf-sep">|</span><span class="sf-terms">이용약관</span>
+            <button type="button" class="sf-link-btn sf-privacy" onclick="openPolicyModal('privacy')">개인정보처리방침</button><span class="sf-sep">|</span><button type="button" class="sf-link-btn sf-terms" onclick="openPolicyModal('terms')">이용약관</button>
           </div>
         </div>
       </div>
@@ -3098,9 +3171,136 @@
         <label for="msg">문의 내용</label>
         <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
       </div>
+      <div class="consent-box">
+        <label class="consent-check">
+          <input type="checkbox" id="privacyConsent" required>
+          <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
+        </label>
+        <div class="consent-detail">
+          수집 항목: 병원명/업체명, 담당자 연락처, 문의 내용<br>
+          수집 목적: 제품 도입 및 협력 문의 응대<br>
+          보유기간: 접수일로부터 2년 (<button type="button" onclick="openPolicyModal('privacy')">개인정보처리방침 보기</button>)
+        </div>
+      </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
       <div id="formToast" class="toast">문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.</div>
     </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="privacyModalBackdrop" onclick="if(event.target===this) closePolicyModal('privacy')">
+  <div class="modal-sheet policy-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-top">
+      <div>
+        <div style="font-size:12px; font-weight:700; color:var(--teal);">PRIVACY POLICY</div>
+        <h3 id="privacyModalTitle" style="font-size:20px; font-weight:800;">개인정보처리방침</h3>
+      </div>
+      <button type="button" class="modal-close" onclick="closePolicyModal('privacy')" aria-label="닫기">×</button>
+    </div>
+    <div class="policy-body">
+      <p>주식회사 메디시크(이하 “회사”)는 「개인정보 보호법」 등 관련 법령을 준수하며, 이용자의 개인정보를 안전하게 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
+
+      <h4>제1조 (개인정보의 처리 목적, 항목 및 보유기간)</h4>
+      <p>회사는 제품 도입 및 협력 문의 접수를 위해 최소한의 개인정보를 수집·이용합니다.</p>
+      <ul>
+        <li>처리 목적: 문의 접수, 답변 및 상담 처리</li>
+        <li>수집 항목: 병원명/업체명, 담당자 연락처, 문의 구분, 관심 제품/분야, 문의 내용</li>
+        <li>보유기간: 문의 접수일로부터 2년</li>
+      </ul>
+
+      <h4>제2조 (개인정보의 제3자 제공)</h4>
+      <p>회사는 이용자의 개인정보를 제1조에서 명시한 목적 범위 내에서만 처리하며, 이용자의 동의 또는 법령의 특별한 규정이 있는 경우를 제외하고는 제3자에게 제공하지 않습니다.</p>
+
+      <h4>제3조 (개인정보의 파기)</h4>
+      <p>회사는 보유기간이 경과하거나 처리 목적이 달성된 경우 해당 개인정보를 지체 없이 파기합니다. 전자적 파일 형태의 정보는 복구할 수 없는 방법으로 삭제하며, 출력물은 분쇄 또는 소각합니다.</p>
+
+      <h4>제4조 (처리업무의 위탁 및 국외 이전)</h4>
+      <p>① 홈페이지에서 접수된 문의는 회사 이메일(info.mdsk@mdskkr.com)로 수집되며, 회사는 다음과 같이 업무를 위탁합니다.</p>
+      <ul>
+        <li>FormSubmit: 문의 내용 전송</li>
+        <li>Microsoft Corporation (Microsoft 365): 이메일 시스템 운영 및 보관</li>
+        <li>Google LLC: 홈페이지 방문 통계 분석</li>
+      </ul>
+      <p>② 방문 통계 분석을 위해 다음과 같이 개인정보가 국외로 이전됩니다.</p>
+      <ul>
+        <li>이전받는 자: Google LLC (문의: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>)</li>
+        <li>이전 국가: 미국 등 Google 데이터센터 소재 국가</li>
+        <li>이전 시기 및 방법: 홈페이지 방문 시 네트워크를 통한 전송</li>
+        <li>이전 항목: 쿠키 식별자, 방문 기록, 접속 기기 및 브라우저 정보, 대략적인 위치정보</li>
+        <li>이용 목적: 방문 통계 분석 및 홈페이지 개선</li>
+        <li>보유기간: 14개월</li>
+        <li>거부 방법 및 효과: 제7조의 방법으로 거부할 수 있으며, 거부해도 홈페이지 이용에 제한이 없습니다.</li>
+      </ul>
+
+      <h4>제5조 (정보주체의 권리·의무 및 행사방법)</h4>
+      <p>이용자는 언제든지 회사에 대해 개인정보 열람, 정정, 삭제, 처리정지를 요구할 수 있으며, 제8조의 연락처로 요청하시면 지체 없이 조치하겠습니다.</p>
+
+      <h4>제6조 (개인정보의 안전성 확보조치)</h4>
+      <p>회사는 개인정보의 안전한 처리를 위해 접근 권한 제한, 이메일 계정 보호, 보안 접속(HTTPS) 적용 등 필요한 관리적·기술적 조치를 취하고 있습니다.</p>
+
+      <h4>제7조 (자동 수집 장치의 설치·운영 및 거부)</h4>
+      <p>① 회사는 방문 통계 분석과 홈페이지 개선을 위해 쿠키를 사용하는 Google Analytics를 이용합니다.</p>
+      <p>② 이용자는 다음 방법으로 수집을 거부할 수 있습니다.</p>
+      <ul>
+        <li>웹 브라우저 설정에서 쿠키 차단 또는 삭제</li>
+        <li>Google Analytics 차단 프로그램 설치: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">https://tools.google.com/dlpage/gaoptout</a></li>
+      </ul>
+
+      <h4>제8조 (개인정보 보호책임자 및 문의처)</h4>
+      <ul>
+        <li>회사명: 주식회사 메디시크 (대표이사 강병국)</li>
+        <li>주소: 인천광역시 부평구 부평대로 301, 1001-2호 10층</li>
+        <li>전화: 032-362-7261 / 팩스: 032-363-4151</li>
+        <li>이메일: info.mdsk@mdskkr.com</li>
+      </ul>
+
+      <div class="policy-meta">시행일: 2026년 12월 24일</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="termsModalBackdrop" onclick="if(event.target===this) closePolicyModal('terms')">
+  <div class="modal-sheet policy-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="modal-top">
+      <div>
+        <div style="font-size:12px; font-weight:700; color:var(--teal);">TERMS OF USE</div>
+        <h3 id="termsModalTitle" style="font-size:20px; font-weight:800;">이용약관</h3>
+      </div>
+      <button type="button" class="modal-close" onclick="closePolicyModal('terms')" aria-label="닫기">×</button>
+    </div>
+    <div class="policy-body">
+      <h4>제1조 (목적)</h4>
+      <p>이 약관은 주식회사 메디시크(이하 “회사”)가 운영하는 홈페이지(https://mdskinfo.github.io)에서 제공하는 서비스의 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
+
+      <h4>제2조 (약관의 효력 및 변경)</h4>
+      <p>① 이 약관은 홈페이지에 게시함으로써 효력이 발생합니다.</p>
+      <p>② 회사는 관련 법령을 위배하지 않는 범위에서 이 약관을 개정할 수 있으며, 개정 시 시행일 및 개정 사유를 홈페이지에 공지합니다.</p>
+
+      <h4>제3조 (서비스의 내용)</h4>
+      <p>① 회사는 회사 및 취급 제품 정보 제공, 제품 도입·협력 문의 접수 서비스를 제공합니다.</p>
+      <p>② 회사는 향후 온라인 판매 서비스를 제공할 수 있으며, 개시 시 홈페이지에 공지합니다.</p>
+      <p>③ 문의 접수만으로는 구매계약이 성립하지 않습니다.</p>
+
+      <h4>제3조의2 (온라인 판매)</h4>
+      <p>① 이 조는 회사가 온라인 판매 서비스를 개시한 날부터 적용됩니다.</p>
+      <p>② 구매계약은 이용자의 주문에 대해 회사가 승낙을 통지한 때 성립합니다.</p>
+      <p>③ 회사는 의료기기의 특성 및 관련 법령에 따라 구매 자격이나 수량을 제한할 수 있습니다.</p>
+      <p>④ 가격, 결제, 배송 조건은 주문 화면에 표시합니다.</p>
+      <p>⑤ 청약철회, 교환 및 환불은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관련 법령에 따릅니다.</p>
+      <p>⑥ 세부 사항은 별도의 구매약관으로 정할 수 있으며, 이 약관과 다를 경우 구매약관이 우선합니다.</p>
+
+      <h4>제4조 (이용자의 의무)</h4>
+      <p>이용자는 홈페이지 이용 시 허위 정보 입력, 회사 및 제3자의 권리 침해, 서비스 운영을 방해하는 행위를 하여서는 안 됩니다.</p>
+
+      <h4>제5조 (저작권 및 지식재산권)</h4>
+      <p>홈페이지에 게시된 문구, 이미지, 로고 등 콘텐츠의 저작권은 회사 또는 정당한 권리자에게 있으며, 사전 동의 없이 무단 복제·배포할 수 없습니다.</p>
+
+      <h4>제6조 (면책 및 준거법)</h4>
+      <p>① 회사는 천재지변, 통신장애 등 불가항력으로 인해 서비스를 제공할 수 없는 경우 책임을 지지 않습니다.</p>
+      <p>② 이 약관의 해석 및 분쟁에 대해서는 대한민국 법령을 준거법으로 합니다.</p>
+
+      <div class="policy-meta">시행일: 2026년 12월 24일 · 사업자등록번호: 119-86-17643</div>
+    </div>
   </div>
 </div>
 
@@ -3129,6 +3329,26 @@
   function closeContactModal() {
     document.getElementById('contactModalBackdrop').classList.remove('open');
   }
+
+  function openPolicyModal(kind) {
+    const id = kind === 'terms' ? 'termsModalBackdrop' : 'privacyModalBackdrop';
+    const el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+
+  function closePolicyModal(kind) {
+    const id = kind === 'terms' ? 'termsModalBackdrop' : 'privacyModalBackdrop';
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeContactModal();
+      closePolicyModal('privacy');
+      closePolicyModal('terms');
+    }
+  });
 
   function jumpToProduct(key) {
     const productsEl = document.getElementById('products');
