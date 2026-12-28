@@ -1,0 +1,40 @@
+name: sync-1228bg
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1228bg.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/wDAM8B5IX8Iw/mdsk_contact_1228bg_b64.txt" -o /tmp/tf_contact.html
+          LINK1=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_contact.html | head -1)
+          test -n "$LINK1"
+          curl -fsSL "$LINK1" -o /tmp/contact_b64.txt
+          base64 -d /tmp/contact_b64.txt > /tmp/contact.html
+          test "$(stat -c%s /tmp/contact.html)" = "82848"
+          echo "1ae6f3beaf5d3831c0aff56665168efd61c18802d4ab2dd0e2d64a959fe52e74  /tmp/contact.html" | sha256sum -c -
+          curl -fsSL "https://tmpfiles.org/wVA58x52XQpU/mdsk_contact-hero-bg_1228bg_b64.txt" -o /tmp/tf_img.html
+          LINK2=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_img.html | head -1)
+          test -n "$LINK2"
+          curl -fsSL "$LINK2" -o /tmp/img_b64.txt
+          base64 -d /tmp/img_b64.txt > /tmp/contact-hero-bg.jpg
+          test "$(stat -c%s /tmp/contact-hero-bg.jpg)" = "206817"
+          echo "861df67b5044b651eeeb708689990cc1bd8e382f5fc9bd1ee79e42a965823dcd  /tmp/contact-hero-bg.jpg" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/contact.html contact.html
+          mkdir -p img
+          cp /tmp/contact-hero-bg.jpg img/contact-hero-bg.jpg
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add contact.html img/contact-hero-bg.jpg
+          git commit -m "Contact 배너 배경 이미지 교체 — contact-hero-bg.jpg 적용 및 .cp-hero 배경·오버레이 조정 (1228bg)"
+          git push
