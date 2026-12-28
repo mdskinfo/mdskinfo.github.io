@@ -1,0 +1,31 @@
+name: sync-1228ma2
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1228ma2.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/w8AY8KWfzyjZ/mdsk_index_1228ma2_b64.txt" -o /tmp/tf_index.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_index.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/index_b64.txt
+          base64 -d /tmp/index_b64.txt > /tmp/index.html
+          test "$(stat -c%s /tmp/index.html)" = "122859"
+          echo "e0a60695262f6bd6fa248c0b6b917f40e3dd3d1a891ba5029ab06b45044c50f3  /tmp/index.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/index.html index.html
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add index.html
+          git commit -m "네트워크 지도 아래 범례(본사·지사/협력 대리점) 제거 (1228ma2)"
+          git push
