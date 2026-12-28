@@ -2742,6 +2742,91 @@
     text-decoration: underline;
     cursor: pointer;
   }
+
+  /* Contact Us info modal (reference layout: no input form, no personal data collection) */
+  .contact-info-sheet {
+    max-width: 780px;
+    width: calc(100% - 32px);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 28px 32px 32px;
+  }
+  .ci-map-wrap {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 41, 74, 0.12);
+    background: #eef2f6;
+    margin: 14px 0 22px;
+  }
+  .ci-map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .ci-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: -12px;
+    margin-bottom: 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--teal);
+    text-decoration: none;
+  }
+  .ci-map-link:hover { text-decoration: underline; }
+  .ci-company {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .ci-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px 36px;
+  }
+  .ci-block {
+    margin-bottom: 18px;
+  }
+  .ci-block:last-child { margin-bottom: 0; }
+  .ci-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f294a;
+    margin: 0 0 6px;
+  }
+  .ci-bar {
+    width: 22px;
+    height: 2.5px;
+    background: var(--teal);
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .ci-value {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #334155;
+    word-break: break-word;
+  }
+  .ci-value a {
+    color: #0f294a;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .ci-value a:hover { color: var(--teal); text-decoration: underline; }
+  @media (max-width: 640px) {
+    .contact-info-sheet { padding: 20px 18px 24px; }
+    .ci-map-wrap { height: 210px; }
+    .ci-grid { grid-template-columns: 1fr; gap: 18px; }
+    .ci-company { font-size: 19px; }
+  }
+
   .policy-modal-sheet {
     max-width: 720px;
     width: calc(100% - 32px);
@@ -3156,7 +3241,7 @@
         <div class="sf-bottom">
           <div>© 2026 MDSK. All Rights Reserved.</div>
           <div class="sf-links">
-            <button type="button" class="sf-link-btn sf-privacy" onclick="openPolicyModal('privacy')">개인정보처리방침</button><span class="sf-sep">|</span><button type="button" class="sf-link-btn sf-terms" onclick="openPolicyModal('terms')">이용약관</button>
+            <button type="button" class="sf-link-btn sf-terms" onclick="openPolicyModal('terms')">이용약관</button>
           </div>
         </div>
       </div>
@@ -3165,167 +3250,48 @@
 </section>
 
 <div class="modal-backdrop" id="contactModalBackdrop" onclick="if(event.target===this) closeContactModal()">
-  <div class="modal-sheet contact-modal-sheet">
-    <div class="modal-top">
+  <div class="modal-sheet contact-info-sheet">
+    <div class="modal-top" style="margin-bottom:0;">
       <div>
-        <div class="cm-eyebrow" style="font-size:12px; font-weight:700; color:var(--teal);">CONTACT US</div>
-        <h3 class="cm-title" style="font-size:20px; font-weight:800;">제품 도입 및 협력 문의</h3>
+        <div class="cm-eyebrow" style="font-size:12px; font-weight:700; color:var(--teal); letter-spacing:0.08em;">CONTACT US</div>
+        <h3 class="cm-title" style="font-size:20px; font-weight:800;">Contact Us</h3>
       </div>
-      <button type="button" class="modal-close" onclick="closeContactModal()">×</button>
+      <button type="button" class="modal-close" onclick="closeContactModal()" aria-label="닫기">×</button>
     </div>
-    <form id="inquiryForm">
-      <div class="form-group">
-        <label for="inqType">문의 구분</label>
-        <select id="inqType" class="form-control">
-          <option value="제품 도입 문의">제품 도입 문의 (병원 · 의료진)</option>
-          <option value="협력 · 대리점 문의">협력 · 대리점 문의 (제조사 · 유통 파트너)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="org">병원명 / 업체명</label>
-        <input id="org" class="form-control" type="text" placeholder="예: OO정형외과 / OO메디칼" required>
-      </div>
-      <div class="form-group">
-        <label for="phone">담당자 연락처</label>
-        <input id="phone" class="form-control" type="tel" placeholder="010-0000-0000" required>
-      </div>
-      <div class="form-group">
-        <label for="prod">관심 제품 / 협력 분야</label>
-        <select id="prod" class="form-control">
-          <option value="SurgiWarm (써지웜)">체온 유지용 드레이프 (써지웜)</option>
-          <option value="LOCK PLATE (흡인용 튜브·카테터)">흡인용 튜브·카테터 (LOCK PLATE)</option>
-          <option value="GeniCem (제니셈)">항균 골시멘트 (제니셈)</option>
-          <option value="SurgyBone (써지본)">합성재료이식용뼈 (써지본)</option>
-          <option value="기타 취급 품목 / 대리점·제조사 협력">기타 취급 품목 / 대리점·제조사 협력</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="msg">문의 내용</label>
-        <textarea id="msg" class="form-control" placeholder="샘플 요청, 견적, 협력·대리점 제안 등 내용을 적어주세요."></textarea>
-      </div>
-      <div class="consent-box">
-        <label class="consent-check">
-          <input type="checkbox" id="privacyConsent" required>
-          <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
-        </label>
-        <div class="consent-detail">
-          수집 항목: 병원명/업체명, 담당자 연락처, 문의 내용<br>
-          수집 목적: 제품 도입 및 협력 문의 응대<br>
-          보유기간: 접수일로부터 2년 (<button type="button" onclick="openPolicyModal('privacy')">개인정보처리방침 보기</button>)
+    <div class="ci-map-wrap">
+      <iframe
+        title="MDSK 인천 본사 지도"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%8F%89%EB%8C%80%EB%A1%9C%20301&t=&z=16&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+    <a class="ci-map-link" href="https://maps.google.com/?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%8F%89%EB%8C%80%EB%A1%9C%20301" target="_blank" rel="noopener noreferrer">지도에서 크게 보기 ↗</a>
+    <h4 class="ci-company">주식회사 메디시크</h4>
+    <div class="ci-grid">
+      <div>
+        <div class="ci-block">
+          <div class="ci-label ci-lbl-web">Website</div>
+          <div class="ci-bar"></div>
+          <div class="ci-value"><a href="https://mdskinfo.github.io" target="_blank" rel="noopener noreferrer">https://mdskinfo.github.io</a></div>
+        </div>
+        <div class="ci-block">
+          <div class="ci-label ci-lbl-email">Email</div>
+          <div class="ci-bar"></div>
+          <div class="ci-value"><a href="mailto:info.mdsk@mdskkr.com">info.mdsk@mdskkr.com</a></div>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수하기</button>
-      <div id="formToast" class="toast">문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.</div>
-    </form>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="privacyModalBackdrop" onclick="if(event.target===this) closePolicyModal('privacy')">
-  <div class="modal-sheet policy-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
-    <div class="modal-top">
       <div>
-        <div style="font-size:12px; font-weight:700; color:var(--teal);">PRIVACY POLICY</div>
-        <h3 id="privacyModalTitle" style="font-size:20px; font-weight:800;">개인정보처리방침</h3>
+        <div class="ci-block">
+          <div class="ci-label ci-lbl-hq">HQ (인천 본사)</div>
+          <div class="ci-bar"></div>
+          <div class="ci-value">
+            <div class="ci-tel">Tel: <a href="tel:032-362-7261">032-362-7261</a></div>
+            <div class="ci-fax">Fax: 032-363-4151</div>
+            <div class="ci-addr">Address: 인천광역시 부평구 부평대로 301, 1001-2호 10층</div>
+          </div>
+        </div>
       </div>
-      <button type="button" class="modal-close" onclick="closePolicyModal('privacy')" aria-label="닫기">×</button>
-    </div>
-    <div class="policy-body">
-      <p>주식회사 메디시크(이하 "회사")는 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
-
-      <h4>제1조 (처리 목적, 항목 및 보유기간)</h4>
-      <p>회사는 홈페이지 문의 접수를 위해 아래와 같이 개인정보를 처리하며, 목적 외의 용도로 이용하지 않습니다.</p>
-      <ul>
-        <li>처리 목적: 제품 도입 및 협력 문의 접수, 상담, 결과 회신</li>
-        <li>처리 항목: 병원명/업체명, 담당자 연락처, 문의 구분, 관심 제품/협력 분야, 문의 내용</li>
-        <li>처리 근거: 정보주체의 동의(「개인정보 보호법」 제15조 제1항 제1호)</li>
-        <li>보유기간: 문의 접수일로부터 2년</li>
-      </ul>
-      <p>다만, 관계 법령에 따라 보존할 필요가 있는 경우 해당 법령에서 정한 기간 동안 보관합니다. 홈페이지 방문 시 자동으로 수집되는 정보는 제4조 및 제7조에 따릅니다.</p>
-
-      <h4>제2조 (개인정보의 파기)</h4>
-      <p>① 회사는 보유기간이 지나거나 처리 목적이 달성된 개인정보를 지체 없이 파기합니다.</p>
-      <p>② 전자적 파일은 복구할 수 없는 방법으로 영구 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</p>
-
-      <h4>제3조 (제3자 제공)</h4>
-      <p>회사는 정보주체의 개인정보를 제3자에게 제공하지 않습니다. 다만, 정보주체의 동의가 있거나 법률에 특별한 규정이 있는 경우는 예외로 합니다.</p>
-
-      <h4>제4조 (처리업무의 위탁 및 국외 이전)</h4>
-      <p>① 홈페이지에서 접수된 문의는 회사 이메일(info.mdsk@mdskkr.com)로 수집되며, 회사는 다음과 같이 업무를 위탁합니다.</p>
-      <ul>
-        <li>FormSubmit: 문의 내용 전송</li>
-        <li>Microsoft Corporation (Microsoft 365): 이메일 시스템 운영 및 보관</li>
-        <li>Google LLC: 홈페이지 방문 통계 분석(Google Analytics 4)</li>
-      </ul>
-      <p>② 회사는 다음과 같이 개인정보를 국외로 이전합니다.</p>
-      <p style="font-weight:700; margin:8px 0 2px; color:#0f294a;">1. FormSubmit</p>
-      <ul>
-        <li>이전받는 자: FormSubmit (문의: support@formsubmit.co)</li>
-        <li>이전 국가: [FormSubmit 답변 후 기재]</li>
-        <li>이전 시기 및 방법: 문의 접수 시 네트워크를 통한 전송</li>
-        <li>이전 항목: 병원명/업체명, 담당자 연락처, 문의 구분, 관심 제품/협력 분야, 문의 내용</li>
-        <li>이용 목적: 문의 내용을 회사 이메일로 전송</li>
-        <li>보유기간: [FormSubmit 답변 후 기재]</li>
-      </ul>
-      <p style="font-weight:700; margin:8px 0 2px; color:#0f294a;">2. Microsoft Corporation (Microsoft 365)</p>
-      <ul>
-        <li>이전받는 자: Microsoft Corporation (문의: <a href="https://privacy.microsoft.com" target="_blank" rel="noopener noreferrer">https://privacy.microsoft.com</a>)</li>
-        <li>이전 국가: [메일 관리자 확인 후 기재]</li>
-        <li>이전 시기 및 방법: 문의 이메일 수신 시 네트워크를 통한 전송</li>
-        <li>이전 항목: 병원명/업체명, 담당자 연락처, 문의 구분, 관심 제품/협력 분야, 문의 내용</li>
-        <li>이용 목적: 이메일 시스템 운영 및 보관</li>
-        <li>보유기간: 문의 접수일로부터 2년</li>
-      </ul>
-      <p style="font-weight:700; margin:8px 0 2px; color:#0f294a;">3. Google LLC (Google Analytics 4)</p>
-      <ul>
-        <li>이전받는 자: Google LLC (문의: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>)</li>
-        <li>이전 국가: 미국 등 Google 데이터센터 소재 국가</li>
-        <li>이전 시기 및 방법: 홈페이지 방문 시 네트워크를 통한 전송</li>
-        <li>이전 항목: 쿠키 식별자, 방문 기록, 접속 기기 및 브라우저 정보, 대략적인 위치정보</li>
-        <li>이용 목적: 방문 통계 분석 및 홈페이지 개선</li>
-        <li>보유기간: 14개월</li>
-      </ul>
-      <p>③ 1호와 2호의 이전을 원하지 않는 경우 홈페이지 문의 대신 전화(032-362-7261)로 문의할 수 있으며, 이 경우 온라인 문의 접수는 이용할 수 없습니다. 3호의 이전은 제7조의 방법으로 거부할 수 있으며, 거부해도 홈페이지 이용에 제한이 없습니다.</p>
-
-      <h4>제5조 (정보주체의 권리와 행사방법)</h4>
-      <p>① 정보주체는 언제든지 개인정보의 열람, 정정, 삭제, 처리정지 및 동의 철회를 요구할 수 있습니다.</p>
-      <p>② 권리 행사는 제8조의 담당부서에 전화, 팩스, 이메일로 할 수 있으며, 회사는 지체 없이 조치합니다.</p>
-      <p>③ 대리인을 통해 행사할 수 있으며, 이 경우 위임장을 제출해야 합니다.</p>
-
-      <h4>제6조 (안전성 확보 조치)</h4>
-      <p>회사는 개인정보의 안전한 처리를 위해 접근 권한 제한, 이메일 계정 보호, 보안 접속(HTTPS) 적용 등 필요한 조치를 하고 있습니다.</p>
-
-      <h4>제7조 (자동 수집 장치의 설치·운영 및 거부)</h4>
-      <p>① 회사는 방문 통계 분석과 홈페이지 개선을 위해 쿠키를 사용하는 Google Analytics 4를 이용합니다.</p>
-      <p>② 이용자는 다음 방법으로 수집을 거부할 수 있습니다.</p>
-      <ul>
-        <li>웹 브라우저 설정에서 쿠키 차단 또는 삭제</li>
-        <li>Google Analytics 차단 프로그램 설치: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">https://tools.google.com/dlpage/gaoptout</a></li>
-      </ul>
-
-      <h4>제8조 (개인정보 보호책임자 및 담당부서)</h4>
-      <p>① 개인정보 보호책임자</p>
-      <ul>
-        <li>성명 / 직책: 강병국 / 대표이사</li>
-      </ul>
-      <p>② 개인정보 보호 담당부서</p>
-      <ul>
-        <li>부서명: 총판영업팀</li>
-        <li>담당자: 황선영 / 사원</li>
-        <li>전화: 032-362-7261 / 팩스: 032-363-4151</li>
-        <li>이메일: info.mdsk@mdskkr.com</li>
-      </ul>
-
-      <h4>제9조 (권익침해 구제방법)</h4>
-      <p>개인정보 침해에 대한 신고나 상담이 필요한 경우 아래 기관에 문의할 수 있습니다.</p>
-      <ul>
-        <li>개인정보분쟁조정위원회: 1833-6972 (<a href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">www.kopico.go.kr</a>)</li>
-        <li>개인정보침해신고센터: 118 (<a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener noreferrer">privacy.kisa.or.kr</a>)</li>
-        <li>대검찰청: 1301 (<a href="https://www.spo.go.kr" target="_blank" rel="noopener noreferrer">www.spo.go.kr</a>)</li>
-        <li>경찰청: 182 (<a href="https://ecrm.police.go.kr" target="_blank" rel="noopener noreferrer">ecrm.police.go.kr</a>)</li>
-      </ul>
-
-      <h4>제10조 (처리방침의 변경)</h4>
-      <p>이 방침은 2026년 12월 24일부터 적용되며, 변경 시 홈페이지에 공지합니다.</p>
     </div>
   </div>
 </div>
@@ -3380,7 +3346,7 @@
       <p>홈페이지에 게시된 콘텐츠의 권리는 회사 또는 정당한 권리자에게 있으며, 사전 동의 없이 복제, 배포, 상업적으로 이용할 수 없습니다.</p>
 
       <h4>제9조 (개인정보 보호)</h4>
-      <p>회사는 관련 법령과 개인정보처리방침에 따라 이용자의 개인정보를 보호합니다.</p>
+      <p>회사는 본 웹사이트를 통해 별도의 개인정보를 수집하지 않으며, 관련 법령을 준수합니다.</p>
 
       <h4>제10조 (책임의 제한)</h4>
       <p>회사는 천재지변 등 불가항력이나 이용자의 귀책사유로 발생한 손해에 대해 책임을 지지 않습니다. 다만, 회사의 고의 또는 과실로 인한 손해는 그러하지 않습니다.</p>
@@ -3406,13 +3372,8 @@
     });
   });
 
-  function openContactModal(typeVal) {
-    if (typeVal) {
-      const sel = document.getElementById('inqType');
-      if (sel) sel.value = typeVal;
-    }
+  function openContactModal() {
     document.getElementById('contactModalBackdrop').classList.add('open');
-    setTimeout(() => document.getElementById('org').focus(), 180);
   }
 
   function closeContactModal() {
@@ -3420,21 +3381,22 @@
   }
 
   function openPolicyModal(kind) {
-    const id = kind === 'terms' ? 'termsModalBackdrop' : 'privacyModalBackdrop';
-    const el = document.getElementById(id);
-    if (el) el.classList.add('open');
+    if (kind === 'terms') {
+      const el = document.getElementById('termsModalBackdrop');
+      if (el) el.classList.add('open');
+    }
   }
 
   function closePolicyModal(kind) {
-    const id = kind === 'terms' ? 'termsModalBackdrop' : 'privacyModalBackdrop';
-    const el = document.getElementById(id);
-    if (el) el.classList.remove('open');
+    if (kind === 'terms') {
+      const el = document.getElementById('termsModalBackdrop');
+      if (el) el.classList.remove('open');
+    }
   }
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       closeContactModal();
-      closePolicyModal('privacy');
       closePolicyModal('terms');
     }
   });
@@ -3446,80 +3408,9 @@
     if (btn) btn.click();
   }
 
-  function inquireProduct(val) {
-    const sel = document.getElementById('prod');
-    if (sel) sel.value = val;
-    openContactModal('제품 도입 문의');
+  function inquireProduct() {
+    openContactModal();
   }
-
-  // Form
-  document.getElementById('inquiryForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const toast = document.getElementById('formToast');
-    const inqType = document.getElementById('inqType').value;
-    const org = document.getElementById('org').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const prod = document.getElementById('prod').value;
-    const msg = document.getElementById('msg').value.trim();
-
-    const entry = {
-      type: inqType,
-      org,
-      phone,
-      prod,
-      msg,
-      at: new Date().toISOString()
-    };
-    try { localStorage.setItem('mdsk_last_inquiry', JSON.stringify(entry)); } catch (_) {}
-
-    const prevText = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = currentLang === 'en' ? 'Sending...' : (currentLang === 'zh' ? '发送中...' : '전송 중...');
-    toast.classList.remove('show');
-
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/info.mdsk@mdskkr.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          _subject: `[MDSK 홈페이지 문의] ${inqType} - ${org}`,
-          _template: 'table',
-          _captcha: 'false',
-          문의구분: inqType,
-          병원_업체명: org,
-          연락처: phone,
-          관심제품_분야: prod,
-          문의내용: msg || '(내용 없음)'
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || (data && data.success === false)) {
-        throw new Error('FormSubmit error');
-      }
-      toast.textContent = currentLang === 'en'
-        ? 'Your inquiry has been submitted. Our team will contact you shortly.'
-        : (currentLang === 'zh'
-          ? '咨询已提交。负责人确认后将尽快与您联系。'
-          : '문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.');
-      toast.classList.add('show');
-      form.reset();
-    } catch (_) {
-      toast.textContent = currentLang === 'en'
-        ? 'Submission failed. Please call +82-32-362-7261 or email info.mdsk@mdskkr.com directly.'
-        : (currentLang === 'zh'
-          ? '提交时发生错误。请直接致电 +82-32-362-7261 或发送邮件至 info.mdsk@mdskkr.com。'
-          : '전송 중 오류가 발생했습니다. 032-362-7261 또는 info.mdsk@mdskkr.com으로 직접 문의해 주세요.');
-      toast.classList.add('show');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = prevText;
-    }
-  });
 
   // Multilingual KOR / ENG / CHN Switcher
   let currentLang = 'ko';
@@ -3600,30 +3491,21 @@
     ['.sm-link-inq', 'Product Inquiry'],
     ['.sm-link-partner', 'Partnership Inquiry'],
     ['.sm-link-map', 'Location'],
-    ['.cm-title', 'Product & Partnership Inquiry'],
-    ['label[for="inqType"]', 'Inquiry Type'],
-    ['#inqType option[value="제품 도입 문의"]', 'Product Adoption Inquiry (Hospitals · Clinics)'],
-    ['#inqType option[value="협력 · 대리점 문의"]', 'Partnership / Distributor Inquiry (Manufacturers · Partners)'],
-    ['label[for="org"]', 'Hospital / Company Name'],
-    ['label[for="phone"]', 'Contact Number'],
-    ['label[for="prod"]', 'Product / Partnership Area'],
-    ['#prod option[value="SurgiWarm (써지웜)"]', 'SurgiWarm (Body Temperature Maintenance Drape)'],
-    ['#prod option[value="LOCK PLATE (흡인용 튜브·카테터)"]', 'LOCK PLATE (Suction Tube · Catheter)'],
-    ['#prod option[value="GeniCem (제니셈)"]', 'GeniCem (Antibacterial Bone Cement)'],
-    ['#prod option[value="SurgyBone (써지본)"]', 'SurgyBone (Synthetic Bone Graft Material)'],
-    ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', 'Other Products / Distributor & Manufacturer Partnership'],
-    ['label[for="msg"]', 'Message'],
-    ['#inquiryForm button[type="submit"]', 'Submit Inquiry'],
-    ['#formToast', 'Your inquiry has been submitted. Our team will contact you shortly.'],
+    ['.cm-title', 'Contact Us'],
+    ['.ci-map-link', 'View larger map ↗'],
+    ['.ci-company', 'MDSK Co., Ltd. (MEDISEEK)'],
+    ['.ci-lbl-web', 'Website'],
+    ['.ci-lbl-email', 'Email'],
+    ['.ci-lbl-hq', 'HQ (Incheon)'],
+    ['.ci-tel', 'Tel: <a href="tel:032-362-7261">+82-32-362-7261</a>', true],
+    ['.ci-fax', 'Fax: +82-32-363-4151'],
+    ['.ci-addr', 'Address: 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
     ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
     ['.sf-row-ceo', 'CEO : Byung-kook Kang<span class="sf-sep">|</span>Business Reg. No. : 119-86-17643', true],
     ['.sf-row-addr', 'Address : 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
     ['.sf-row-tel', 'T. +82-32-362-7261<span class="sf-sep">|</span>F. +82-32-363-4151', true],
     ['.prod-card[data-prod="surgiwarm"] .prod-desc', 'A combination medical device consisting of a drape used to maintain a patient\'s body temperature and a compression band that prevents blood pooling or elastically compresses/supports part of the body.'],
     ['.prod-card[data-prod="bandlock"] .prod-desc', 'A combination medical device consisting of a compression band that prevents blood pooling or elastically compresses/supports part of the body, and a suction tube/catheter for aspirating liquid or semi-solid substances without the purpose of re-infusion.'],
-    ['.consent-check span', '[Required] I agree to the collection and use of personal information.'],
-    ['.consent-detail', 'Items collected: Hospital/company name, contact number, inquiry details<br>Purpose: Responding to product adoption and partnership inquiries<br>Retention period: 2 years from submission (<button type="button" onclick="openPolicyModal(\'privacy\')">View Privacy Policy</button>)', true],
-    ['.sf-privacy', 'Privacy Policy'],
     ['.sf-terms', 'Terms of Use']
   ];
 
@@ -3705,40 +3587,25 @@
     ['.sm-link-inq', '产品引入咨询'],
     ['.sm-link-partner', '制造商 · 代理商合作'],
     ['.sm-link-map', '交通指南'],
-    ['.cm-title', '产品引入与合作咨询'],
-    ['label[for="inqType"]', '咨询类型'],
-    ['#inqType option[value="제품 도입 문의"]', '产品引入咨询（医院 · 医疗人员）'],
-    ['#inqType option[value="협력 · 대리점 문의"]', '合作 · 代理商咨询（制造商 · 经销合作伙伴）'],
-    ['label[for="org"]', '医院名称 / 公司名称'],
-    ['label[for="phone"]', '负责人联系方式'],
-    ['label[for="prod"]', '意向产品 / 合作领域'],
-    ['#prod option[value="SurgiWarm (써지웜)"]', '体温维持铺巾 (SurgiWarm)'],
-    ['#prod option[value="LOCK PLATE (흡인용 튜브·카테터)"]', '吸引管·导管 (LOCK PLATE)'],
-    ['#prod option[value="GeniCem (제니셈)"]', '抗菌骨水泥 (GeniCem)'],
-    ['#prod option[value="SurgyBone (써지본)"]', '合成骨移植材料 (SurgyBone)'],
-    ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', '其他经销产品 / 代理商·制造商合作'],
-    ['label[for="msg"]', '咨询内容'],
-    ['.consent-check span', '[必填] 本人同意收集及使用个人信息。'],
-    ['.consent-detail', '收集项目：医院名称/公司名称、负责人联系方式、咨询内容<br>收集目的：回复产品引入及合作咨询<br>保留期限：自受理之日起2年（<button type="button" onclick="openPolicyModal(\'privacy\')">查看隐私政策</button>）', true],
-    ['#inquiryForm button[type="submit"]', '提交咨询'],
-    ['#formToast', '咨询已提交。负责人确认后将尽快与您联系。'],
+    ['.cm-title', '联系我们'],
+    ['.ci-map-link', '查看大图 ↗'],
+    ['.ci-company', 'MDSK Co., Ltd. (MEDISEEK)'],
+    ['.ci-lbl-web', '网站'],
+    ['.ci-lbl-email', '电子邮箱'],
+    ['.ci-lbl-hq', '总部（仁川）'],
+    ['.ci-tel', 'Tel: <a href="tel:032-362-7261">+82-32-362-7261</a>', true],
+    ['.ci-fax', 'Fax: +82-32-363-4151'],
+    ['.ci-addr', '地址: 韩国仁川广域市富平区富平大路301，10层1001-2号'],
     ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
     ['.sf-row-ceo', '代表理事 : Byung-kook Kang<span class="sf-sep">|</span>营业执照号 : 119-86-17643', true],
     ['.sf-row-addr', '地址 : 韩国仁川广域市富平区富平大路301，10层1001-2号'],
     ['.sf-row-tel', 'T. +82-32-362-7261<span class="sf-sep">|</span>F. +82-32-363-4151', true],
-    ['.sf-privacy', '隐私政策'],
     ['.sf-terms', '使用条款']
   ];
 
-  const EN_PLACEHOLDERS = [
-    ['#org', 'e.g., Seoul Orthopedic Hospital / ABC Medical'],
-    ['#msg', 'Please share your inquiry regarding samples, pricing, or partnership.']
-  ];
+  const EN_PLACEHOLDERS = [];
 
-  const ZH_PLACEHOLDERS = [
-    ['#org', '例：OO骨科医院 / OO医疗'],
-    ['#msg', '请填写样品申请、报价或合作·代理商咨询等内容。']
-  ];
+  const ZH_PLACEHOLDERS = [];
 
   function setLang(lang) {
     currentLang = lang;
