@@ -1,0 +1,31 @@
+name: sync-1228cp2
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1228cp2.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/wiAY8aJMZko4/mdsk_contact_1228cp2_b64.txt" -o /tmp/tf_contact.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_contact.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/contact_b64.txt
+          base64 -d /tmp/contact_b64.txt > /tmp/contact.html
+          test "$(stat -c%s /tmp/contact.html)" = "82839"
+          echo "608a6ade660072b8ef22ec989331ae2e581cd2f2fd6adc622990f34fa3a976de  /tmp/contact.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/contact.html contact.html
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add contact.html
+          git commit -m "Contact 페이지 디자인 개편 — 오픈형 서브페이지 레이아웃 및 언어 전환 메뉴 누수 수정 (1228cp2)"
+          git push
