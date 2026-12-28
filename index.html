@@ -3092,7 +3092,7 @@
       </div>
 
       <div class="network-map-svg-wrap">
-        <svg class="network-map-svg" viewBox="0 0 262 278" role="img" aria-label="인천·서울·원주·청주·대전·창원·광주·대구·부산·제주 네트워크 지도">
+        <svg class="network-map-svg" viewBox="0 0 262 278" role="img" aria-label="인천·서울·경기·원주·강릉·대전·창원·광주·대구·부산·제주 네트워크 지도">
         <defs>
           <linearGradient id="krMapGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#e3ecfb"/>
@@ -3146,12 +3146,12 @@
           <text class="nw-map-bs" x="219" y="177.9" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
         </g>
 
-        <!-- Partner Distributors: Seoul, Wonju, Cheongju, Daejeon, Daegu, Changwon, Gwangju, Jeju (uniform bright blue, r=3.2, 0.15s stagger) -->
+        <!-- Partner Distributors: Seoul, Wonju, Gangneung, Daejeon, Daegu, Changwon, Gwangju, Jeju (uniform bright blue, r=3.2, 0.15s stagger) -->
         <g class="nw-node nw-partner" style="--idx: 0;" data-city="se">
           <circle cx="99.7" cy="57.4" r="7.5" fill="url(#partnerGlow)"/>
           <circle cx="99.7" cy="57.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-          <rect class="nw-map-se-pill" x="96" y="29" width="34" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-          <text class="nw-map-se" x="113" y="40.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">서울</text>
+          <rect class="nw-map-se-pill" x="75" y="29" width="56" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-se" x="103" y="40.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">서울·경기</text>
         </g>
 
         <g class="nw-node nw-partner" style="--idx: 1;" data-city="wj">
@@ -3161,11 +3161,11 @@
           <text class="nw-map-wj" x="161" y="68.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">원주</text>
         </g>
 
-        <g class="nw-node nw-partner" style="--idx: 2;" data-city="cj">
-          <circle cx="119.0" cy="101.2" r="7.5" fill="url(#partnerGlow)"/>
-          <circle cx="119.0" cy="101.2" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-          <rect class="nw-map-cj-pill" x="128" y="92.7" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-          <text class="nw-map-cj" x="144" y="104.2" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">청주</text>
+        <g class="nw-node nw-partner" style="--idx: 2;" data-city="gn">
+          <circle cx="173.8" cy="45.9" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="173.8" cy="45.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-gn-pill" x="184" y="37.4" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-gn" x="200" y="48.9" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">강릉</text>
         </g>
 
         <g class="nw-node nw-partner" style="--idx: 3;" data-city="dj">
@@ -3485,9 +3485,9 @@
     ['.nk-v3', '2 Hubs'],
     ['.nk-l3', 'Incheon · Busan'],
     ['.nw-map-ic', 'Incheon'],
-    ['.nw-map-se', 'Seoul'],
+    ['.nw-map-se', 'Seoul·Gyeonggi'],
     ['.nw-map-wj', 'Wonju'],
-    ['.nw-map-cj', 'Cheongju'],
+    ['.nw-map-gn', 'Gangneung'],
     ['.nw-map-dj', 'Daejeon'],
     ['.nw-map-cw', 'Changwon'],
     ['.nw-map-gj', 'Gwangju'],
@@ -3577,9 +3577,9 @@
     ['.nk-v3', '2大运营基地'],
     ['.nk-l3', '仁川 · 釜山'],
     ['.nw-map-ic', '仁川'],
-    ['.nw-map-se', '首尔'],
+    ['.nw-map-se', '首尔·京畿'],
     ['.nw-map-wj', '原州'],
-    ['.nw-map-cj', '清州'],
+    ['.nw-map-gn', '江陵'],
     ['.nw-map-dj', '大田'],
     ['.nw-map-cw', '昌原'],
     ['.nw-map-gj', '光州'],
@@ -3681,25 +3681,26 @@
     const mapPills = [
       ['.nw-map-ic-pill', '.nw-map-ic', 52, 44, 54],
       ['.nw-map-bs-pill', '.nw-map-bs', 219, 44, 52],
-      ['.nw-map-se-pill', '.nw-map-se', 113, 34, 42],
+      ['.nw-map-se-pill', '.nw-map-se', 103, 56, 86, 103],
       ['.nw-map-dg-pill', '.nw-map-dg', 191, 34, 44],
       ['.nw-map-wj-pill', '.nw-map-wj', 161, 32, 44],
-      ['.nw-map-cj-pill', '.nw-map-cj', 144, 32, 54],
+      ['.nw-map-gn-pill', '.nw-map-gn', 200, 32, 64, 214],
       ['.nw-map-dj-pill', '.nw-map-dj', 84, 32, 50],
       ['.nw-map-cw-pill', '.nw-map-cw', 136.1, 32, 54],
       ['.nw-map-gj-pill', '.nw-map-gj', 67, 32, 52],
       ['.nw-map-jj-pill', '.nw-map-jj', 112, 32, 36]
     ];
-    mapPills.forEach(([pillSel, txtSel, cx, wCjk, wEn]) => {
+    mapPills.forEach(([pillSel, txtSel, cx, wCjk, wEn, cxEn]) => {
       const p = document.querySelector(pillSel);
       const t = document.querySelector(txtSel);
+      const curCx = (lang === 'en' && cxEn !== undefined) ? cxEn : cx;
       if (p) {
         const w = lang === 'en' ? wEn : wCjk;
-        p.setAttribute('x', String(cx - w / 2));
+        p.setAttribute('x', String(curCx - w / 2));
         p.setAttribute('width', String(w));
       }
       if (t) {
-        t.setAttribute('x', String(cx));
+        t.setAttribute('x', String(curCx));
         t.setAttribute('text-anchor', 'middle');
       }
     });
