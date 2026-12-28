@@ -1,0 +1,39 @@
+name: sync-1228cp
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1228cp.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/wmA485oloYX7/mdsk_index_1228cp_b64.txt" -o /tmp/tf_index.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_index.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/index_b64.txt
+          base64 -d /tmp/index_b64.txt > /tmp/index.html
+          test "$(stat -c%s /tmp/index.html)" = "117895"
+          echo "7da2446bab4a488d20ee5adb412da8e41087294ef5028c41e6cb4d11b4eaf7a5  /tmp/index.html" | sha256sum -c -
+          curl -fsSL "https://tmpfiles.org/waAU8PoBoXaa/mdsk_contact_1228cp_b64.txt" -o /tmp/tf_contact.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_contact.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/contact_b64.txt
+          base64 -d /tmp/contact_b64.txt > /tmp/contact.html
+          test "$(stat -c%s /tmp/contact.html)" = "81837"
+          echo "f9185d7ffa1648ea6c316903905a6a2544a03dfecce9b0e9747774ae78ebe8a6  /tmp/contact.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/index.html index.html
+          cp /tmp/contact.html contact.html
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add index.html contact.html
+          git commit -m "Contact Us 별도 페이지 신설·문의 링크 연결, 네트워크 지도 전주→창원 교체 (1228cp)"
+          git push
