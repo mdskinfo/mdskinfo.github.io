@@ -2907,48 +2907,6 @@
     58% { opacity: 0; transform: scale(3.5); }
     100% { opacity: 0; transform: scale(3.5); }
   }
-  .nw-map-legend {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-  .nw-legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-  }
-  .nw-legend-dot {
-    display: inline-block;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .nw-legend-hq {
-    width: 10px;
-    height: 10px;
-    background: #0f294a;
-  }
-  .nw-legend-partner {
-    width: 8px;
-    height: 8px;
-    background: #2563eb;
-  }
-  @media (prefers-color-scheme: dark) {
-    .nw-legend-hq {
-      background: #0f294a;
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
-    }
-    .nw-legend-partner {
-      background: #2563eb;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     .network-map-svg.nw-anim-ready .nw-node,
     .network-map-svg .nw-node {
@@ -3245,10 +3203,6 @@
           <text class="nw-map-jj" x="112" y="266" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
         </g>
         </svg>
-        <div class="nw-map-legend" aria-label="지도 범례">
-          <span class="nw-legend-item"><span class="nw-legend-dot nw-legend-hq" aria-hidden="true"></span><span class="nw-legend-hq-txt">본사·지사</span></span>
-          <span class="nw-legend-item"><span class="nw-legend-dot nw-legend-partner" aria-hidden="true"></span><span class="nw-legend-pt-txt">협력 대리점</span></span>
-        </div>
       </div>
 
       <div class="network-right-panel">
@@ -3530,8 +3484,6 @@
     ['.nk-l2', 'Partner Distributors'],
     ['.nk-v3', '2 Hubs'],
     ['.nk-l3', 'Incheon · Busan'],
-    ['.nw-legend-hq-txt', 'HQ & Branch'],
-    ['.nw-legend-pt-txt', 'Partner Distributors'],
     ['.nw-map-ic', 'Incheon'],
     ['.nw-map-se', 'Seoul'],
     ['.nw-map-wj', 'Wonju'],
@@ -3619,8 +3571,6 @@
     ['.nk-l2', '合作代理商'],
     ['.nk-v3', '2个据点'],
     ['.nk-l3', '仁川 · 釜山'],
-    ['.nw-legend-hq-txt', '总部·分公司'],
-    ['.nw-legend-pt-txt', '合作代理商'],
     ['.nw-map-ic', '仁川'],
     ['.nw-map-se', '首尔'],
     ['.nw-map-wj', '原州'],
