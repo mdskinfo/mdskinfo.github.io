@@ -2860,6 +2860,107 @@
     font-size: 12.5px;
     color: #475569;
   }
+
+  /* Network map animation & legend */
+  .network-map-svg-wrap {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .nw-map-svg-block, .network-map-svg {
+    overflow: visible;
+  }
+  .nw-node {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .nw-hub-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .network-map-svg.nw-anim-ready .nw-node {
+    opacity: 0;
+  }
+  .network-map-svg.is-animated .nw-hq {
+    animation: nwHqIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+  }
+  .network-map-svg.is-animated .nw-partner {
+    animation: nwPartnerPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) calc(0.30s + var(--idx, 0) * 0.15s) forwards;
+  }
+  .network-map-svg.is-pulsing .nw-hub-ripple {
+    animation: nwHubRipple 3s ease-out infinite;
+  }
+  @keyframes nwHqIn {
+    0% { opacity: 0; transform: scale(0.45); }
+    65% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nwPartnerPop {
+    0% { opacity: 0; transform: scale(0.28); }
+    60% { opacity: 1; transform: scale(1.22); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nwHubRipple {
+    0% { opacity: 0.65; transform: scale(1); }
+    58% { opacity: 0; transform: scale(3.5); }
+    100% { opacity: 0; transform: scale(3.5); }
+  }
+  .nw-map-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .nw-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .nw-legend-dot {
+    display: inline-block;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .nw-legend-hq {
+    width: 10px;
+    height: 10px;
+    background: #0f294a;
+  }
+  .nw-legend-partner {
+    width: 8px;
+    height: 8px;
+    background: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    .nw-legend-hq {
+      background: #0f294a;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+    }
+    .nw-legend-partner {
+      background: #2563eb;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .network-map-svg.nw-anim-ready .nw-node,
+    .network-map-svg .nw-node {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    .nw-hub-ripple {
+      display: none !important;
+      animation: none !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -3039,6 +3140,11 @@
             <stop offset="0%" stop-color="#e3ecfb"/>
             <stop offset="100%" stop-color="#cddcf6"/>
           </linearGradient>
+          <radialGradient id="partnerGlow">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.34"/>
+            <stop offset="65%" stop-color="#2563eb" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+          </radialGradient>
           <radialGradient id="hubGlow">
             <stop offset="0%" stop-color="#0f294a" stop-opacity="0.38"/>
             <stop offset="65%" stop-color="#0f294a" stop-opacity="0.12"/>
@@ -3065,59 +3171,84 @@
           <path d="M91.5 57.9 L93.0 55.5 L95.8 56.7 L98.6 52.8 L99.7 54.1 L101.3 50.7 L104.4 51.3 L104.7 57.6 L107.9 57.6 L106.5 61.7 L102.7 64.1 L100.8 62.2 L96.8 63.8 L95.4 60.9 L93.6 61.8 L93.6 58.6 L91.5 57.9 Z"/>
         </g>
         <!-- 10 city points across Korea (no connecting lines) -->
-        <!-- Large hubs: Incheon, Busan -->
-        <circle cx="89.5" cy="62.9" r="14" fill="url(#hubGlow)"/>
-        <circle cx="89.5" cy="62.9" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
-        <rect class="nw-map-ic-pill" x="30" y="51.9" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
-        <text class="nw-map-ic" x="52" y="66.7" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
+        <!-- HQ & Branch: Incheon, Busan (dark navy, large, subtle 3s ripple after intro) -->
+        <g class="nw-node nw-hq" data-city="ic">
+          <circle cx="89.5" cy="62.9" r="14" fill="url(#hubGlow)"/>
+          <circle class="nw-hub-ripple" cx="89.5" cy="62.9" r="5.5" fill="none" stroke="#0f294a" stroke-width="1.5"/>
+          <circle cx="89.5" cy="62.9" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
+          <rect class="nw-map-ic-pill" x="30" y="51.9" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
+          <text class="nw-map-ic" x="52" y="66.7" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
+        </g>
 
-        <circle cx="182.8" cy="174.1" r="14" fill="url(#hubGlow)"/>
-        <circle cx="182.8" cy="174.1" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
-        <rect class="nw-map-bs-pill" x="197" y="163.1" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
-        <text class="nw-map-bs" x="219" y="177.9" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
+        <g class="nw-node nw-hq" data-city="bs">
+          <circle cx="182.8" cy="174.1" r="14" fill="url(#hubGlow)"/>
+          <circle class="nw-hub-ripple" cx="182.8" cy="174.1" r="5.5" fill="none" stroke="#0f294a" stroke-width="1.5"/>
+          <circle cx="182.8" cy="174.1" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
+          <rect class="nw-map-bs-pill" x="197" y="163.1" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
+          <text class="nw-map-bs" x="219" y="177.9" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
+        </g>
 
-        <!-- Medium hubs: Seoul, Daegu -->
-        <circle cx="99.7" cy="57.4" r="10" fill="url(#hubGlow)"/>
-        <circle cx="99.7" cy="57.4" r="4" fill="#0f294a" stroke="#ffffff" stroke-width="1.3"/>
-        <rect class="nw-map-se-pill" x="96" y="29" width="34" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-se" x="113" y="40.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">서울</text>
+        <!-- Partner Distributors: Seoul, Wonju, Cheongju, Daejeon, Daegu, Changwon, Gwangju, Jeju (uniform bright blue, r=3.2, 0.15s stagger) -->
+        <g class="nw-node nw-partner" style="--idx: 0;" data-city="se">
+          <circle cx="99.7" cy="57.4" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="99.7" cy="57.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-se-pill" x="96" y="29" width="34" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-se" x="113" y="40.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">서울</text>
+        </g>
 
-        <circle cx="162.8" cy="139.6" r="10" fill="url(#hubGlow)"/>
-        <circle cx="162.8" cy="139.6" r="4" fill="#0f294a" stroke="#ffffff" stroke-width="1.3"/>
-        <rect class="nw-map-dg-pill" x="174" y="131.1" width="34" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-dg" x="191" y="142.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">대구</text>
+        <g class="nw-node nw-partner" style="--idx: 1;" data-city="wj">
+          <circle cx="135.9" cy="65.5" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="135.9" cy="65.5" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-wj-pill" x="145" y="57" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-wj" x="161" y="68.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">원주</text>
+        </g>
 
-        <!-- Standard hubs: Wonju, Cheongju, Daejeon, Changwon, Gwangju, Jeju -->
-        <circle cx="135.9" cy="65.5" r="6.5" fill="url(#hubGlow)"/>
-        <circle cx="135.9" cy="65.5" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
-        <rect class="nw-map-wj-pill" x="145" y="57" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-wj" x="161" y="68.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">원주</text>
+        <g class="nw-node nw-partner" style="--idx: 2;" data-city="cj">
+          <circle cx="119.0" cy="101.2" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="119.0" cy="101.2" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-cj-pill" x="128" y="92.7" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-cj" x="144" y="104.2" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">청주</text>
+        </g>
 
-        <circle cx="119.0" cy="101.2" r="6.5" fill="url(#hubGlow)"/>
-        <circle cx="119.0" cy="101.2" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
-        <rect class="nw-map-cj-pill" x="128" y="92.7" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-cj" x="144" y="104.2" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">청주</text>
+        <g class="nw-node nw-partner" style="--idx: 3;" data-city="dj">
+          <circle cx="111.4" cy="106.1" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="111.4" cy="106.1" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-dj-pill" x="68" y="104" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-dj" x="84" y="115.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">대전</text>
+        </g>
 
-        <circle cx="111.4" cy="106.1" r="6.5" fill="url(#hubGlow)"/>
-        <circle cx="111.4" cy="106.1" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
-        <rect class="nw-map-dj-pill" x="68" y="104" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-dj" x="84" y="115.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">대전</text>
+        <g class="nw-node nw-partner" style="--idx: 4;" data-city="dg">
+          <circle cx="162.8" cy="139.6" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="162.8" cy="139.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-dg-pill" x="174" y="131.1" width="34" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-dg" x="191" y="142.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">대구</text>
+        </g>
 
-        <circle cx="166.1" cy="170.6" r="6.5" fill="url(#hubGlow)"/>
-        <circle cx="166.1" cy="170.6" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
-        <rect class="nw-map-cw-pill" x="120.1" y="162.1" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-cw" x="136.1" y="173.6" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">창원</text>
+        <g class="nw-node nw-partner" style="--idx: 5;" data-city="cw">
+          <circle cx="166.1" cy="170.6" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="166.1" cy="170.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-cw-pill" x="120.1" y="162.1" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-cw" x="136.1" y="173.6" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">창원</text>
+        </g>
 
-        <circle cx="94.1" cy="176.6" r="6.5" fill="url(#hubGlow)"/>
-        <circle cx="94.1" cy="176.6" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
-        <rect class="nw-map-gj-pill" x="51" y="168.1" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-gj" x="67" y="179.6" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">광주</text>
+        <g class="nw-node nw-partner" style="--idx: 6;" data-city="gj">
+          <circle cx="94.1" cy="176.6" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="94.1" cy="176.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-gj-pill" x="51" y="168.1" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-gj" x="67" y="179.6" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">광주</text>
+        </g>
 
-        <circle cx="82" cy="263" r="6.5" fill="url(#hubGlow)"/>
-        <circle cx="82" cy="263" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
-        <rect class="nw-map-jj-pill" x="96" y="254.5" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
-        <text class="nw-map-jj" x="112" y="266" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
+        <g class="nw-node nw-partner" style="--idx: 7;" data-city="jj">
+          <circle cx="82" cy="263" r="7.5" fill="url(#partnerGlow)"/>
+          <circle cx="82" cy="263" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+          <rect class="nw-map-jj-pill" x="96" y="254.5" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+          <text class="nw-map-jj" x="112" y="266" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
+        </g>
         </svg>
+        <div class="nw-map-legend" aria-label="지도 범례">
+          <span class="nw-legend-item"><span class="nw-legend-dot nw-legend-hq" aria-hidden="true"></span><span class="nw-legend-hq-txt">본사·지사</span></span>
+          <span class="nw-legend-item"><span class="nw-legend-dot nw-legend-partner" aria-hidden="true"></span><span class="nw-legend-pt-txt">협력 대리점</span></span>
+        </div>
       </div>
 
       <div class="network-right-panel">
@@ -3399,6 +3530,8 @@
     ['.nk-l2', 'Partner Distributors'],
     ['.nk-v3', '2 Hubs'],
     ['.nk-l3', 'Incheon · Busan'],
+    ['.nw-legend-hq-txt', 'HQ & Branch'],
+    ['.nw-legend-pt-txt', 'Partner Distributors'],
     ['.nw-map-ic', 'Incheon'],
     ['.nw-map-se', 'Seoul'],
     ['.nw-map-wj', 'Wonju'],
@@ -3486,6 +3619,8 @@
     ['.nk-l2', '合作代理商'],
     ['.nk-v3', '2个据点'],
     ['.nk-l3', '仁川 · 釜山'],
+    ['.nw-legend-hq-txt', '总部·分公司'],
+    ['.nw-legend-pt-txt', '合作代理商'],
     ['.nw-map-ic', '仁川'],
     ['.nw-map-se', '首尔'],
     ['.nw-map-wj', '原州'],
@@ -3667,24 +3802,26 @@
     });
   })();
 
-  // Network KPI count-up animation (1 -> target)
+  // Network KPI count-up & map sequential animation
   (function () {
     const netSec = document.getElementById('network');
-    const counters = Array.from(document.querySelectorAll('#network [data-count-to]'));
-    if (!netSec || !counters.length) return;
+    const mapSvg = document.querySelector('.network-map-svg');
+    const kpi2000 = document.querySelector('#network [data-count-to="2000"]');
+    const kpi100 = document.querySelector('#network [data-count-to="100"]');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function runCountUp(el) {
+    function runCountUp(el, startVal, duration) {
+      if (!el) return;
       const target = parseInt(el.getAttribute('data-count-to'), 10);
       const suffix = el.getAttribute('data-count-suffix') || '';
-      const duration = 1100;
       if (el._countRaf) cancelAnimationFrame(el._countRaf);
       const startTime = performance.now();
-      el.textContent = '1' + suffix;
+      el.textContent = startVal.toLocaleString('en-US') + suffix;
       function tick(now) {
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.max(1, Math.round(1 + (target - 1) * eased));
+        const current = Math.round(startVal + (target - startVal) * eased);
         el.textContent = current.toLocaleString('en-US') + suffix;
         if (progress < 1) {
           el._countRaf = requestAnimationFrame(tick);
@@ -3696,19 +3833,63 @@
       el._countRaf = requestAnimationFrame(tick);
     }
 
-    function triggerAll() {
-      counters.forEach(runCountUp);
+    if (reduced) {
+      if (mapSvg) {
+        mapSvg.classList.remove('nw-anim-ready', 'is-pulsing');
+        mapSvg.classList.add('is-animated');
+      }
+      if (kpi2000) kpi2000.textContent = '2,000+';
+      if (kpi100) kpi100.textContent = '100+';
+      return;
     }
 
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) triggerAll();
-        });
-      }, { threshold: 0.25 });
-      io.observe(netSec);
-    } else {
-      triggerAll();
+    // 2,000+ KPI once when network section enters view
+    let kpi2000Played = false;
+    if (netSec && kpi2000) {
+      if ('IntersectionObserver' in window) {
+        const ioSec = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !kpi2000Played) {
+              kpi2000Played = true;
+              runCountUp(kpi2000, 1, 1100);
+              ioSec.disconnect();
+            }
+          });
+        }, { threshold: 0.25 });
+        ioSec.observe(netSec);
+      } else {
+        runCountUp(kpi2000, 1, 1100);
+      }
+    }
+
+    // Map animation + 0 -> 100+ count-up ONCE when map is >= 40% visible
+    if (mapSvg) {
+      mapSvg.classList.add('nw-anim-ready');
+      let mapPlayed = false;
+      function playMapSequence() {
+        if (mapPlayed) return;
+        mapPlayed = true;
+        mapSvg.classList.add('is-animated');
+        if (kpi100) runCountUp(kpi100, 0, 1500);
+        // After HQ (0s) + 8 partners (0.30 + 7*0.15 + 0.42 = 1.77s), start 3s ripple on HQ only
+        window.setTimeout(function () {
+          mapSvg.classList.add('is-pulsing');
+        }, 1820);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const ioMap = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+              playMapSequence();
+              ioMap.disconnect();
+            }
+          });
+        }, { threshold: [0.4] });
+        ioMap.observe(mapSvg);
+      } else {
+        playMapSequence();
+      }
     }
   })();
 </script>
