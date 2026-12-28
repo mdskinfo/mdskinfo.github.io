@@ -206,6 +206,18 @@
     background: var(--navy);
     color: #fff;
   }
+  html[lang="zh-CN"] body {
+    font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Pretendard Variable", Pretendard, sans-serif;
+  }
+  @media (max-width: 767px) {
+    .brand-name {
+      font-size: 14px;
+    }
+    .lang-btn {
+      padding: 5px 5px;
+      font-size: 10.5px;
+    }
+  }
 
   section[id] {
     scroll-margin-top: 72px;
@@ -2783,6 +2795,7 @@
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" class="lang-btn active" data-lang="ko">KOR</button>
+      <button type="button" class="lang-btn" data-lang="zh">CHN</button>
       <button type="button" class="lang-btn" data-lang="en">ENG</button>
     </div>
   </div>
@@ -2935,7 +2948,7 @@
       </div>
 
       <div class="network-map-svg-wrap">
-        <svg class="network-map-svg" viewBox="0 0 262 278" role="img" aria-label="인천·부산·제주 네트워크 지도">
+        <svg class="network-map-svg" viewBox="0 0 262 278" role="img" aria-label="인천·서울·원주·청주·대전·전주·광주·대구·부산·제주 네트워크 지도">
         <defs>
           <linearGradient id="krMapGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#e3ecfb"/>
@@ -2966,37 +2979,56 @@
           <path d="M192.0 166.9 L190.5 167.4 L188.9 173.9 L185.4 175.5 L184.8 178.2 L181.9 177.0 L183.2 180.6 L181.3 178.9 L178.6 181.4 L178.0 179.2 L173.4 179.1 L174.0 181.4 L172.3 182.0 L173.7 177.8 L171.8 175.3 L179.9 171.6 L188.0 164.1 L190.5 164.1 L192.0 166.9 Z"/>
           <path d="M91.5 57.9 L93.0 55.5 L95.8 56.7 L98.6 52.8 L99.7 54.1 L101.3 50.7 L104.4 51.3 L104.7 57.6 L107.9 57.6 L106.5 61.7 L102.7 64.1 L100.8 62.2 L96.8 63.8 L95.4 60.9 L93.6 61.8 L93.6 58.6 L91.5 57.9 Z"/>
         </g>
-        <!-- Subtle glowing network links & nodes across Korea -->
-        <g fill="none" stroke="rgba(15, 41, 74,0.22)" stroke-width="1" stroke-dasharray="2.5 2.5">
-          <path d="M89.5 62.9 Q130 92 182.8 174.1"/>
-          <path d="M89.5 62.9 Q124 72 162 82"/>
-          <path d="M89.5 62.9 Q88 120 96 172"/>
-          <path d="M96 172 Q140 176 182.8 174.1"/>
-          <path d="M96 172 Q86 218 82 263"/>
-          <path d="M182.8 174.1 Q136 226 82 263"/>
-        </g>
-        <g>
-          <circle cx="162" cy="82" r="5" fill="url(#hubGlow)"/>
-          <circle cx="162" cy="82" r="2.2" fill="#3c6392"/>
-          <circle cx="148" cy="128" r="5" fill="url(#hubGlow)"/>
-          <circle cx="148" cy="128" r="2.2" fill="#3c6392"/>
-          <circle cx="96" cy="172" r="5" fill="url(#hubGlow)"/>
-          <circle cx="96" cy="172" r="2.2" fill="#3c6392"/>
-          <circle cx="154" cy="186" r="5" fill="url(#hubGlow)"/>
-          <circle cx="154" cy="186" r="2.2" fill="#3c6392"/>
-        </g>
-        <!-- Incheon & Busan primary hubs -->
+        <!-- 10 city points across Korea (no connecting lines) -->
+        <!-- Large hubs: Incheon, Busan -->
         <circle cx="89.5" cy="62.9" r="14" fill="url(#hubGlow)"/>
         <circle cx="89.5" cy="62.9" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
-        <rect class="nw-map-ic-pill" x="28" y="51" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
-        <text class="nw-map-ic" x="50" y="65.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
+        <rect class="nw-map-ic-pill" x="30" y="51.9" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
+        <text class="nw-map-ic" x="52" y="66.7" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">인천</text>
 
         <circle cx="182.8" cy="174.1" r="14" fill="url(#hubGlow)"/>
         <circle cx="182.8" cy="174.1" r="5.5" fill="#0f294a" stroke="#ffffff" stroke-width="1.6"/>
-        <rect class="nw-map-bs-pill" x="197" y="162" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
-        <text class="nw-map-bs" x="219" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
+        <rect class="nw-map-bs-pill" x="197" y="163.1" width="44" height="22" rx="11" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="1"/>
+        <text class="nw-map-bs" x="219" y="177.9" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">부산</text>
 
-        <circle cx="82" cy="263" r="6" fill="url(#hubGlow)"/>
+        <!-- Medium hubs: Seoul, Daegu -->
+        <circle cx="99.7" cy="57.4" r="10" fill="url(#hubGlow)"/>
+        <circle cx="99.7" cy="57.4" r="4" fill="#0f294a" stroke="#ffffff" stroke-width="1.3"/>
+        <rect class="nw-map-se-pill" x="96" y="29" width="34" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-se" x="113" y="40.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">서울</text>
+
+        <circle cx="162.8" cy="139.6" r="10" fill="url(#hubGlow)"/>
+        <circle cx="162.8" cy="139.6" r="4" fill="#0f294a" stroke="#ffffff" stroke-width="1.3"/>
+        <rect class="nw-map-dg-pill" x="174" y="131.1" width="34" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-dg" x="191" y="142.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">대구</text>
+
+        <!-- Standard hubs: Wonju, Cheongju, Daejeon, Jeonju, Gwangju, Jeju -->
+        <circle cx="135.9" cy="65.5" r="6.5" fill="url(#hubGlow)"/>
+        <circle cx="135.9" cy="65.5" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
+        <rect class="nw-map-wj-pill" x="145" y="57" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-wj" x="161" y="68.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">원주</text>
+
+        <circle cx="119.0" cy="101.2" r="6.5" fill="url(#hubGlow)"/>
+        <circle cx="119.0" cy="101.2" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
+        <rect class="nw-map-cj-pill" x="128" y="92.7" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-cj" x="144" y="104.2" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">청주</text>
+
+        <circle cx="111.4" cy="106.1" r="6.5" fill="url(#hubGlow)"/>
+        <circle cx="111.4" cy="106.1" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
+        <rect class="nw-map-dj-pill" x="68" y="104" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-dj" x="84" y="115.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">대전</text>
+
+        <circle cx="105.7" cy="142.8" r="6.5" fill="url(#hubGlow)"/>
+        <circle cx="105.7" cy="142.8" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
+        <rect class="nw-map-jju-pill" x="63" y="134.3" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-jju" x="79" y="145.8" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">전주</text>
+
+        <circle cx="94.1" cy="176.6" r="6.5" fill="url(#hubGlow)"/>
+        <circle cx="94.1" cy="176.6" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
+        <rect class="nw-map-gj-pill" x="51" y="168.1" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
+        <text class="nw-map-gj" x="67" y="179.6" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">광주</text>
+
+        <circle cx="82" cy="263" r="6.5" fill="url(#hubGlow)"/>
         <circle cx="82" cy="263" r="2.8" fill="#0f294a" stroke="#ffffff" stroke-width="1"/>
         <rect class="nw-map-jj-pill" x="96" y="254.5" width="32" height="17" rx="8.5" fill="#ffffff" stroke="rgba(15, 41, 74,0.18)" stroke-width="0.9"/>
         <text class="nw-map-jj" x="112" y="266" text-anchor="middle" font-size="9" font-weight="700" fill="#0b1e3b" font-family="Pretendard Variable, Pretendard, sans-serif">제주</text>
@@ -3444,7 +3476,7 @@
 
     const prevText = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = currentLang === 'en' ? 'Sending...' : '전송 중...';
+    submitBtn.textContent = currentLang === 'en' ? 'Sending...' : (currentLang === 'zh' ? '发送中...' : '전송 중...');
     toast.classList.remove('show');
 
     try {
@@ -3471,13 +3503,17 @@
       }
       toast.textContent = currentLang === 'en'
         ? 'Your inquiry has been submitted. Our team will contact you shortly.'
-        : '문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.';
+        : (currentLang === 'zh'
+          ? '咨询已提交。负责人确认后将尽快与您联系。'
+          : '문의가 접수되었습니다. 담당자 확인 후 빠르게 연락드리겠습니다.');
       toast.classList.add('show');
       form.reset();
     } catch (_) {
       toast.textContent = currentLang === 'en'
         ? 'Submission failed. Please call +82-32-362-7261 or email info.mdsk@mdskkr.com directly.'
-        : '전송 중 오류가 발생했습니다. 032-362-7261 또는 info.mdsk@mdskkr.com으로 직접 문의해 주세요.';
+        : (currentLang === 'zh'
+          ? '提交时发生错误。请直接致电 +82-32-362-7261 或发送邮件至 info.mdsk@mdskkr.com。'
+          : '전송 중 오류가 발생했습니다. 032-362-7261 또는 info.mdsk@mdskkr.com으로 직접 문의해 주세요.');
       toast.classList.add('show');
     } finally {
       submitBtn.disabled = false;
@@ -3485,7 +3521,7 @@
     }
   });
 
-  // Bilingual KOR / ENG Switcher
+  // Multilingual KOR / ENG / CHN Switcher
   let currentLang = 'ko';
 
   const EN_TEXT = [
@@ -3527,6 +3563,13 @@
     ['.nk-v3', '2 Hubs'],
     ['.nk-l3', 'Incheon · Busan'],
     ['.nw-map-ic', 'Incheon'],
+    ['.nw-map-se', 'Seoul'],
+    ['.nw-map-wj', 'Wonju'],
+    ['.nw-map-cj', 'Cheongju'],
+    ['.nw-map-dj', 'Daejeon'],
+    ['.nw-map-jju', 'Jeonju'],
+    ['.nw-map-gj', 'Gwangju'],
+    ['.nw-map-dg', 'Daegu'],
     ['.nw-map-bs', 'Busan'],
     ['.nw-map-jj', 'Jeju'],
     ['.nh-t1', 'Incheon HQ'],
@@ -3576,8 +3619,115 @@
     ['.sf-row-ceo', 'CEO : Byung-kook Kang<span class="sf-sep">|</span>Business Reg. No. : 119-86-17643', true],
     ['.sf-row-addr', 'Address : 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
     ['.sf-row-tel', 'T. +82-32-362-7261<span class="sf-sep">|</span>F. +82-32-363-4151', true],
+    ['.prod-card[data-prod="surgiwarm"] .prod-desc', 'A combination medical device consisting of a drape used to maintain a patient\'s body temperature and a compression band that prevents blood pooling or elastically compresses/supports part of the body.'],
+    ['.prod-card[data-prod="bandlock"] .prod-desc', 'A combination medical device consisting of a compression band that prevents blood pooling or elastically compresses/supports part of the body, and a suction tube/catheter for aspirating liquid or semi-solid substances without the purpose of re-infusion.'],
+    ['.consent-check span', '[Required] I agree to the collection and use of personal information.'],
+    ['.consent-detail', 'Items collected: Hospital/company name, contact number, inquiry details<br>Purpose: Responding to product adoption and partnership inquiries<br>Retention period: 2 years from submission (<button type="button" onclick="openPolicyModal(\'privacy\')">View Privacy Policy</button>)', true],
     ['.sf-privacy', 'Privacy Policy'],
     ['.sf-terms', 'Terms of Use']
+  ];
+
+  const ZH_TEXT = [
+    ['.brand-name', 'MDSK MEDISEEK'],
+    ['nav a[href="#company"]', '公司简介'],
+    ['nav a[href="#products"]', '经销产品'],
+    ['nav a[href="#network"]', '历史·网络'],
+    ['nav a[href="#contact"]', '引入·合作咨询'],
+    ['.hero h1', '不断探索并提供<br>更优秀的<span class="hero-accent">医疗技术与手术解决方案</span>', true],
+    ['.hero p', '自2009年成立以来，我们一直向韩国各地医院及诊所供应手术耗材、骨科植入物与生物医疗器械。'],
+    ['.hero .btn-primary', '查看经销产品'],
+    ['.hero .btn-ghost', '产品与合作咨询'],
+    ['#company .sec-title', 'Medical + Seek = MEDISEEK'],
+    ['#company .sec-desc', '供应医院所需的医疗器械。'],
+    ['#company .vision-card:nth-child(1) h3', 'Seek Quality'],
+    ['#company .vision-card:nth-child(1) p', ''],
+    ['#company .vision-card:nth-child(2) h3', 'Seek Efficiency'],
+    ['#company .vision-card:nth-child(2) p', ''],
+    ['#company .vision-card:nth-child(3) h3', 'Seek Value'],
+    ['#company .vision-card:nth-child(3) p', ''],
+    ['#products .sec-title', 'MDSK 经销产品'],
+    ['#products .sec-desc', 'MDSK 供应的主要产品。'],
+    ['.prod-cat-btn[data-prod="surgiwarm"] .prod-cat-label', '体温维持铺巾'],
+    ['.prod-cat-btn[data-prod="bandlock"] .prod-cat-label', '吸引管·导管'],
+    ['.prod-cat-btn[data-prod="genicem"] .prod-cat-label', '抗菌骨水泥'],
+    ['.prod-cat-btn[data-prod="surgybone"] .prod-cat-label', '合成骨移植材料'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-sub', '体温维持铺巾'],
+    ['.prod-card[data-prod="surgiwarm"] .prod-desc', '由用于保持患者体温恒定的铺巾，以及用于防止血液淤积或以弹性压迫、固定身体部位的压迫带组成的组合医疗器械'],
+    ['.prod-card[data-prod="surgiwarm"] .btn-detail-pill', '咨询此产品'],
+    ['.prod-card[data-prod="bandlock"] .prod-sub', '吸引管·导管'],
+    ['.prod-card[data-prod="bandlock"] .prod-desc', '由用于防止血液淤积或以弹性压迫、固定身体部位的压迫带，以及不以回输为目的用于抽吸液态或半固态物质的吸引管·导管组成的组合医疗器械'],
+    ['.prod-card[data-prod="bandlock"] .btn-detail-pill', '咨询此产品'],
+    ['.prod-card[data-prod="genicem"] .prod-sub', '抗菌骨水泥'],
+    ['.prod-card[data-prod="genicem"] .btn-detail-pill', '咨询此产品'],
+    ['.prod-card[data-prod="surgybone"] .prod-sub', '合成骨移植材料'],
+    ['.prod-card[data-prod="surgybone"] .btn-detail-pill', '咨询此产品'],
+    ['.nw-banner-title', '韩国全国物流·销售网络'],
+    ['.nw-banner-sub', '覆盖全国的经销与物流网络'],
+    ['.nk-l1', '经销品目'],
+    ['.nk-l2', '合作代理商'],
+    ['.nk-v3', '2个据点'],
+    ['.nk-l3', '仁川 · 釜山'],
+    ['.nw-map-ic', '仁川'],
+    ['.nw-map-se', '首尔'],
+    ['.nw-map-wj', '原州'],
+    ['.nw-map-cj', '清州'],
+    ['.nw-map-dj', '大田'],
+    ['.nw-map-jju', '全州'],
+    ['.nw-map-gj', '光州'],
+    ['.nw-map-dg', '大邱'],
+    ['.nw-map-bs', '釜山'],
+    ['.nw-map-jj', '济州'],
+    ['.nh-t1', '仁川总部'],
+    ['.nh-d1', '销售 · 物流与库存 · 财务 · R&D · RA · QA'],
+    ['.nh-t2', '釜山分公司'],
+    ['.nh-d2', '全国配送网络'],
+    ['.np-title-1', '仁川总部'],
+    ['.np-sub-1', 'INCHEON HEADQUARTERS'],
+    ['.np-title-2', '釜山物流据点'],
+    ['.np-sub-2', 'BUSAN LOGISTICS CENTER'],
+    ['.chb-desc', '不断探索并提供更优秀的医疗技术与手术解决方案。'],
+    ['.sitemap-col[data-col="company"] .sitemap-col-title', '公司简介'],
+    ['.sm-link-vision', 'Medical + Seek 愿景'],
+    ['.sm-link-tel', '代表电话 · +82-32-362-7261'],
+    ['.sm-link-fax', '传真 · +82-32-363-4151'],
+    ['.sitemap-col[data-col="products"] .sitemap-col-title', '经销产品'],
+    ['.sm-sub-consumables', '手术耗材'],
+    ['.sm-sub-bio', 'OS · 生物材料'],
+    ['.sm-prod-surgiwarm', '体温维持铺巾 (SurgiWarm)'],
+    ['.sm-prod-bandlock', '吸引管·导管 (LOCK PLATE)'],
+    ['.sm-prod-genicem', '抗菌骨水泥 (GeniCem)'],
+    ['.sm-prod-surgybone', '合成骨移植材料 (SurgyBone)'],
+    ['.sitemap-col[data-col="network"] .sitemap-col-title', '网络'],
+    ['.sm-link-hq', '仁川总部 · 物流中心'],
+    ['.sm-link-busan', '釜山分公司'],
+    ['.sm-link-partners', '全国 100+ 合作代理商'],
+    ['.sitemap-col[data-col="contact"] .sitemap-col-title', '合作咨询'],
+    ['.sm-link-inq', '产品引入咨询'],
+    ['.sm-link-partner', '制造商 · 代理商合作'],
+    ['.sm-link-map', '交通指南'],
+    ['.cm-title', '产品引入与合作咨询'],
+    ['label[for="inqType"]', '咨询类型'],
+    ['#inqType option[value="제품 도입 문의"]', '产品引入咨询（医院 · 医疗人员）'],
+    ['#inqType option[value="협력 · 대리점 문의"]', '合作 · 代理商咨询（制造商 · 经销合作伙伴）'],
+    ['label[for="org"]', '医院名称 / 公司名称'],
+    ['label[for="phone"]', '负责人联系方式'],
+    ['label[for="prod"]', '意向产品 / 合作领域'],
+    ['#prod option[value="SurgiWarm (써지웜)"]', '体温维持铺巾 (SurgiWarm)'],
+    ['#prod option[value="LOCK PLATE (흡인용 튜브·카테터)"]', '吸引管·导管 (LOCK PLATE)'],
+    ['#prod option[value="GeniCem (제니셈)"]', '抗菌骨水泥 (GeniCem)'],
+    ['#prod option[value="SurgyBone (써지본)"]', '合成骨移植材料 (SurgyBone)'],
+    ['#prod option[value="기타 취급 품목 / 대리점·제조사 협력"]', '其他经销产品 / 代理商·制造商合作'],
+    ['label[for="msg"]', '咨询内容'],
+    ['.consent-check span', '[必填] 本人同意收集及使用个人信息。'],
+    ['.consent-detail', '收集项目：医院名称/公司名称、负责人联系方式、咨询内容<br>收集目的：回复产品引入及合作咨询<br>保留期限：自受理之日起2年（<button type="button" onclick="openPolicyModal(\'privacy\')">查看隐私政策</button>）', true],
+    ['#inquiryForm button[type="submit"]', '提交咨询'],
+    ['#formToast', '咨询已提交。负责人确认后将尽快与您联系。'],
+    ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
+    ['.sf-row-ceo', '代表理事 : Byung-kook Kang<span class="sf-sep">|</span>营业执照号 : 119-86-17643', true],
+    ['.sf-row-addr', '地址 : 韩国仁川广域市富平区富平大路301，10层1001-2号'],
+    ['.sf-row-tel', 'T. +82-32-362-7261<span class="sf-sep">|</span>F. +82-32-363-4151', true],
+    ['.sf-privacy', '隐私政策'],
+    ['.sf-terms', '使用条款']
   ];
 
   const EN_PLACEHOLDERS = [
@@ -3585,61 +3735,81 @@
     ['#msg', 'Please share your inquiry regarding samples, pricing, or partnership.']
   ];
 
+  const ZH_PLACEHOLDERS = [
+    ['#org', '例：OO骨科医院 / OO医疗'],
+    ['#msg', '请填写样品申请、报价或合作·代理商咨询等内容。']
+  ];
+
   function setLang(lang) {
     currentLang = lang;
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.querySelectorAll('.lang-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.lang === lang);
     });
-    EN_TEXT.forEach(([sel, enVal, isHtml]) => {
+    const dict = lang === 'en' ? EN_TEXT : (lang === 'zh' ? ZH_TEXT : null);
+    EN_TEXT.forEach(([sel, , isHtml]) => {
       const el = document.querySelector(sel);
       if (!el) return;
       if (el.dataset.koVal === undefined) {
         el.dataset.koVal = isHtml ? el.innerHTML : el.textContent;
       }
-      if (isHtml) {
-        el.innerHTML = lang === 'en' ? enVal : el.dataset.koVal;
-      } else {
-        el.textContent = lang === 'en' ? enVal : el.dataset.koVal;
+      if (!dict) {
+        if (isHtml) el.innerHTML = el.dataset.koVal;
+        else el.textContent = el.dataset.koVal;
       }
     });
-    EN_PLACEHOLDERS.forEach(([sel, enPh]) => {
+    if (dict) {
+      dict.forEach(([sel, val, isHtml]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        if (el.dataset.koVal === undefined) {
+          el.dataset.koVal = isHtml ? el.innerHTML : el.textContent;
+        }
+        if (isHtml) el.innerHTML = val;
+        else el.textContent = val;
+      });
+    }
+    const phDict = lang === 'en' ? EN_PLACEHOLDERS : (lang === 'zh' ? ZH_PLACEHOLDERS : null);
+    EN_PLACEHOLDERS.forEach(([sel]) => {
       const el = document.querySelector(sel);
       if (!el) return;
       if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
-      el.placeholder = lang === 'en' ? enPh : el.dataset.koPh;
+      if (!phDict) el.placeholder = el.dataset.koPh;
     });
-    // 지도 라벨: 영어 라벨은 글자가 길어 흰 알약(pill)을 조금 넓히고, 글자는 두 언어 모두 가운데 정렬 유지
-    const mapIc = document.querySelector('.nw-map-ic');
-    const mapBs = document.querySelector('.nw-map-bs');
-    const mapJj = document.querySelector('.nw-map-jj');
-    const mapIcPill = document.querySelector('.nw-map-ic-pill');
-    const mapBsPill = document.querySelector('.nw-map-bs-pill');
-    if (mapIc && mapBs) {
-      mapIc.setAttribute('x', '50');
-      mapIc.setAttribute('text-anchor', 'middle');
-      mapBs.setAttribute('x', '219');
-      mapBs.setAttribute('y', '176.8');
-      mapBs.setAttribute('text-anchor', 'middle');
+    if (phDict) {
+      phDict.forEach(([sel, ph]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        if (el.dataset.koPh === undefined) el.dataset.koPh = el.placeholder;
+        el.placeholder = ph;
+      });
     }
-    if (mapJj) {
-      mapJj.setAttribute('x', '112');
-      mapJj.setAttribute('y', '266');
-      mapJj.setAttribute('text-anchor', 'middle');
-    }
-    if (mapIcPill && mapBsPill) {
-      if (lang === 'en') {
-        mapIcPill.setAttribute('x', '24');
-        mapIcPill.setAttribute('width', '52');
-        mapBsPill.setAttribute('x', '193');
-        mapBsPill.setAttribute('width', '52');
-      } else {
-        mapIcPill.setAttribute('x', '28');
-        mapIcPill.setAttribute('width', '44');
-        mapBsPill.setAttribute('x', '197');
-        mapBsPill.setAttribute('width', '44');
+    // 지도 라벨 알약(pill) 폭 자동 조정 (영문은 넓게, 한국어·중국어는 콤팩트)
+    const mapPills = [
+      ['.nw-map-ic-pill', '.nw-map-ic', 52, 44, 54],
+      ['.nw-map-bs-pill', '.nw-map-bs', 219, 44, 52],
+      ['.nw-map-se-pill', '.nw-map-se', 113, 34, 42],
+      ['.nw-map-dg-pill', '.nw-map-dg', 191, 34, 44],
+      ['.nw-map-wj-pill', '.nw-map-wj', 161, 32, 44],
+      ['.nw-map-cj-pill', '.nw-map-cj', 144, 32, 54],
+      ['.nw-map-dj-pill', '.nw-map-dj', 84, 32, 50],
+      ['.nw-map-jju-pill', '.nw-map-jju', 79, 32, 46],
+      ['.nw-map-gj-pill', '.nw-map-gj', 67, 32, 52],
+      ['.nw-map-jj-pill', '.nw-map-jj', 112, 32, 36]
+    ];
+    mapPills.forEach(([pillSel, txtSel, cx, wCjk, wEn]) => {
+      const p = document.querySelector(pillSel);
+      const t = document.querySelector(txtSel);
+      if (p) {
+        const w = lang === 'en' ? wEn : wCjk;
+        p.setAttribute('x', String(cx - w / 2));
+        p.setAttribute('width', String(w));
       }
-    }
+      if (t) {
+        t.setAttribute('x', String(cx));
+        t.setAttribute('text-anchor', 'middle');
+      }
+    });
   }
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
