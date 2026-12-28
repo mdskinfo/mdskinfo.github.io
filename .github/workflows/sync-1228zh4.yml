@@ -1,0 +1,39 @@
+name: sync-1228zh4
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1228zh4.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/wNA78RyBrUn0/mdsk_index_1228zh4_b64.txt" -o /tmp/tf_index.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_index.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/index_b64.txt
+          base64 -d /tmp/index_b64.txt > /tmp/index.html
+          test "$(stat -c%s /tmp/index.html)" = "130461"
+          echo "e6f5299758b888c1e968e30b88c1da2464338b88a1c87a2f264a8d3ba45c4f8f  /tmp/index.html" | sha256sum -c -
+          curl -fsSL "https://tmpfiles.org/w6Af8uyqrCy8/mdsk_contact_1228zh4_b64.txt" -o /tmp/tf_contact.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_contact.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/contact_b64.txt
+          base64 -d /tmp/contact_b64.txt > /tmp/contact.html
+          test "$(stat -c%s /tmp/contact.html)" = "89984"
+          echo "7e250d3e6cbd389322cc4e060674ee11dc3716d4afe3a68ff4e6f3f91ab6ad66  /tmp/contact.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/index.html index.html
+          cp /tmp/contact.html contact.html
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add index.html contact.html
+          git commit -m "중국어 용어·제품명 표기·이용약관 다국어 수정 (1228zh4)"
+          git push
