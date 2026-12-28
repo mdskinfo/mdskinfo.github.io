@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Contact Us | MDSK 메디시크</title>
+<title>상담 및 문의 | MDSK 메디시크</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
   :root {
@@ -2862,52 +2862,132 @@
   }
 
   html { scroll-snap-type: none; }
+  body { background: var(--bg); }
+
+  /* Full-width architectural banner */
   .cp-hero {
-    background: linear-gradient(135deg, #0b1e3b 0%, #0f294a 55%, #173a66 100%);
-    color: #ffffff;
-    padding: 72px 0 64px;
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    color: #ffffff;
+    overflow: hidden;
+    background: #0b1e3b url('img/network-bg.jpg') center center / cover no-repeat;
   }
-  .cp-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: rgba(255, 255, 255, 0.72);
-    margin-bottom: 12px;
+  .cp-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 22, 38, 0.58) 0%, rgba(11, 22, 38, 0.68) 100%);
   }
-  .cp-title {
-    font-size: clamp(30px, 4.4vw, 44px);
+  .cp-hero-title {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(28px, 3.8vw, 40px);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    margin-bottom: 16px;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
   }
-  .cp-desc {
-    font-size: clamp(15px, 2vw, 17px);
-    color: rgba(255, 255, 255, 0.88);
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.65;
+
+  /* Breadcrumb bar */
+  .cp-breadcrumb-bar {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
+  .cp-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 0;
+    font-size: 13px;
+    color: var(--text-subtle);
+  }
+  .cp-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-subtle);
+    transition: color 0.15s ease;
+  }
+  .cp-breadcrumb a:hover { color: var(--teal); }
+  .cp-bc-sep { color: var(--border); font-size: 12px; }
+  .cp-bc-current { color: var(--text); font-weight: 600; }
+
+  /* Open white canvas section */
   .cp-main {
-    padding: 48px 0 72px;
-    background: var(--surface-2);
+    background: var(--bg);
+    padding: 64px 0 88px;
   }
-  .cp-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    padding: 36px;
-    max-width: 960px;
-    margin: 0 auto;
+  .cp-section-heading {
+    text-align: center;
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 52px;
+  }
+  .cp-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 48px 56px;
+    align-items: start;
+  }
+  .cp-lead {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    word-break: keep-all;
+  }
+  .cp-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .cp-info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .cp-info-row strong {
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .cp-info-row a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(15, 41, 74, 0.3);
+  }
+  .cp-info-row a:hover {
+    color: var(--teal);
+    text-decoration-color: var(--teal);
+  }
+  .cp-info-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+  .cp-hq-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
   }
   .cp-map-wrap {
     width: 100%;
-    height: 380px;
-    border-radius: 14px;
-    overflow: hidden;
+    height: 390px;
     border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
     background: var(--surface-2);
   }
   .cp-map-wrap iframe {
@@ -2916,95 +2996,32 @@
     border: 0;
     display: block;
   }
-  .cp-map-link {
-    display: inline-block;
+  .cp-map-foot {
+    display: flex;
+    justify-content: flex-end;
     margin-top: 10px;
+  }
+  .cp-map-link {
     font-size: 13px;
     font-weight: 600;
     color: var(--teal);
   }
   .cp-map-link:hover { text-decoration: underline; }
-  .cp-company {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--text);
-    margin: 28px 0 24px;
-    letter-spacing: -0.02em;
-  }
-  .cp-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 40px;
-  }
-  .cp-block + .cp-block {
-    margin-top: 24px;
-  }
-  .cp-label {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .cp-bar {
-    width: 22px;
-    height: 2px;
-    background: var(--teal);
-    margin: 8px 0 10px;
-  }
-  .cp-value {
-    font-size: 15px;
-    color: var(--text-muted);
-    line-height: 1.75;
-    word-break: break-word;
-  }
-  .cp-value a {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: rgba(15, 41, 74, 0.35);
-  }
-  .cp-value a:hover {
-    color: var(--teal);
-    text-decoration-color: var(--teal);
-  }
-  .cp-back-row {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .cp-back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.15s ease;
-  }
-  .cp-back-btn:hover {
-    border-color: var(--teal);
-    color: var(--teal);
-  }
+
   @media (prefers-color-scheme: dark) {
+    .cp-info-row strong, .cp-hq-title { color: #f1f5f9; }
     .cp-map-link { color: #9fb6d1; }
-    .cp-value a { text-decoration-color: rgba(203, 213, 225, 0.35); }
-    .cp-value a:hover { color: #9fb6d1; text-decoration-color: #9fb6d1; }
+    .cp-info-row a { text-decoration-color: rgba(203, 213, 225, 0.35); }
+    .cp-info-row a:hover { color: #9fb6d1; text-decoration-color: #9fb6d1; }
   }
   @media (max-width: 767px) {
-    .cp-hero { padding: 52px 0 44px; }
-    .cp-main { padding: 28px 0 48px; }
-    .cp-card { padding: 22px 18px; border-radius: 16px; }
-    .cp-map-wrap { height: 280px; }
-    .cp-company { font-size: 20px; margin: 22px 0 18px; }
-    .cp-grid { grid-template-columns: 1fr; gap: 22px; }
+    .cp-hero { height: 156px; }
+    .cp-main { padding: 40px 0 56px; }
+    .cp-section-heading { margin-bottom: 32px; }
+    .cp-split { grid-template-columns: 1fr; gap: 32px; }
+    .cp-lead { font-size: 16px; margin-bottom: 24px; }
+    .cp-info-list { font-size: 15px; }
+    .cp-map-wrap { height: 290px; }
   }
 </style>
 </head>
@@ -3032,57 +3049,71 @@
   </div>
 </header>
 
-<section class="cp-hero">
-  <div class="container">
-    <div class="cp-eyebrow">CONTACT US</div>
-    <h1 class="cp-title">Contact Us</h1>
-    <p class="cp-desc">아래 연락처로 문의해 주시면 신속히 답변드리겠습니다.</p>
-  </div>
+<section class="cp-hero" aria-label="Contact Us">
+  <h1 class="cp-hero-title">CONTACT US</h1>
 </section>
+
+<div class="cp-breadcrumb-bar">
+  <div class="container">
+    <nav class="cp-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html" id="bcHomeLink">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+        <span>Home</span>
+      </a>
+      <span class="cp-bc-sep" aria-hidden="true">›</span>
+      <span class="cp-bc-current">상담 및 문의</span>
+    </nav>
+  </div>
+</div>
 
 <main class="cp-main">
   <div class="container">
-    <div class="cp-card">
-      <div class="cp-map-wrap">
-        <iframe
-          title="MDSK 인천 본사 지도"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%8F%89%EB%8C%80%EB%A1%9C%20301&t=&z=16&ie=UTF8&iwloc=&output=embed">
-        </iframe>
-      </div>
-      <a class="cp-map-link" href="https://maps.google.com/?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%8F%89%EB%8C%80%EB%A1%9C%20301" target="_blank" rel="noopener noreferrer">지도에서 크게 보기 ↗</a>
+    <h2 class="cp-section-heading">상담 및 문의</h2>
 
-      <h2 class="cp-company">주식회사 메디시크</h2>
+    <div class="cp-split">
+      <div>
+        <p class="cp-lead">아래 연락처로 문의해 주시면 신속히 답변드리겠습니다.</p>
 
-      <div class="cp-grid">
-        <div>
-          <div class="cp-block">
-            <div class="cp-label cp-lbl-web">Website</div>
-            <div class="cp-bar"></div>
-            <div class="cp-value"><a href="https://mdskinfo.github.io" target="_blank" rel="noopener noreferrer">https://mdskinfo.github.io</a></div>
+        <div class="cp-info-list">
+          <div class="cp-info-row">
+            <strong class="cp-lbl-web">Website:</strong>
+            <a href="https://mdskinfo.github.io" target="_blank" rel="noopener noreferrer">https://mdskinfo.github.io</a>
           </div>
-          <div class="cp-block">
-            <div class="cp-label cp-lbl-email">Email</div>
-            <div class="cp-bar"></div>
-            <div class="cp-value"><a href="mailto:info.mdsk@mdskkr.com">info.mdsk@mdskkr.com</a></div>
+          <div class="cp-info-row">
+            <strong class="cp-lbl-email">Email:</strong>
+            <a href="mailto:info.mdsk@mdskkr.com">info.mdsk@mdskkr.com</a>
           </div>
-        </div>
-        <div>
-          <div class="cp-block">
-            <div class="cp-label cp-lbl-hq">HQ (인천 본사)</div>
-            <div class="cp-bar"></div>
-            <div class="cp-value">
-              <div class="cp-tel">Tel: <a href="tel:032-362-7261">032-362-7261</a></div>
-              <div class="cp-fax">Fax: 032-363-4151</div>
-              <div class="cp-addr">Address: 인천광역시 부평구 부평대로 301, 1001-2호 10층</div>
-            </div>
+
+          <div class="cp-info-divider" aria-hidden="true"></div>
+
+          <div class="cp-hq-title">주식회사 메디시크 (인천 본사)</div>
+          <div class="cp-info-row">
+            <strong class="cp-lbl-tel">Tel:</strong>
+            <a href="tel:032-362-7261" class="cp-val-tel">032-362-7261</a>
+          </div>
+          <div class="cp-info-row">
+            <strong class="cp-lbl-fax">Fax:</strong>
+            <span class="cp-val-fax">032-363-4151</span>
+          </div>
+          <div class="cp-info-row">
+            <strong class="cp-lbl-addr">Address:</strong>
+            <span class="cp-val-addr">인천광역시 부평구 부평대로 301, 1001-2호 10층</span>
           </div>
         </div>
       </div>
 
-      <div class="cp-back-row">
-        <a href="index.html" class="cp-back-btn" id="backHomeBtn">← 메인으로 돌아가기</a>
+      <div>
+        <div class="cp-map-wrap">
+          <iframe
+            title="MDSK 인천 본사 지도"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%8F%89%EB%8C%80%EB%A1%9C%20301&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+        <div class="cp-map-foot">
+          <a class="cp-map-link" href="https://maps.google.com/?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%8F%89%EB%8C%80%EB%A1%9C%20301" target="_blank" rel="noopener noreferrer">지도에서 크게 보기 ↗</a>
+        </div>
       </div>
     </div>
   </div>
@@ -3193,21 +3224,18 @@
   let currentLang = 'ko';
   const EN_TEXT = [
     ['.brand-name', 'MDSK MEDISEEK'],
-    ['nav a[href^="index.html#company"]', 'Company'],
-    ['nav a[href^="index.html#products"]', 'Products'],
-    ['nav a[href^="index.html#network"]', 'History & Network'],
+    ['nav a[href*="#company"]', 'Company'],
+    ['nav a[href*="#products"]', 'Products'],
+    ['nav a[href*="#network"]', 'History & Network'],
     ['nav a.nav-cta', 'Contact Us'],
-    ['.cp-title', 'Contact Us'],
-    ['.cp-desc', 'Please reach out using the contact information below, and we will respond promptly.'],
+    ['.cp-bc-current', 'Contact Us'],
+    ['.cp-section-heading', 'Contact Us'],
+    ['.cp-lead', 'Please reach out using the contact information below, and we will respond promptly.'],
+    ['.cp-hq-title', 'MDSK Co., Ltd. (Incheon HQ)'],
+    ['.cp-val-tel', '+82-32-362-7261'],
+    ['.cp-val-fax', '+82-32-363-4151'],
+    ['.cp-val-addr', '10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
     ['.cp-map-link', 'View larger map ↗'],
-    ['.cp-company', 'MDSK Co., Ltd. (MEDISEEK)'],
-    ['.cp-lbl-web', 'Website'],
-    ['.cp-lbl-email', 'Email'],
-    ['.cp-lbl-hq', 'HQ (Incheon)'],
-    ['.cp-tel', 'Tel: <a href="tel:032-362-7261">+82-32-362-7261</a>', true],
-    ['.cp-fax', 'Fax: +82-32-363-4151'],
-    ['.cp-addr', 'Address: 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
-    ['#backHomeBtn', '← Back to Home'],
     ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
     ['.sf-row-ceo', 'CEO : Byung-kook Kang<span class="sf-sep">|</span>Business Reg. No. : 119-86-17643', true],
     ['.sf-row-addr', 'Address : 10F #1001-2, 301 Bupyeong-daero, Bupyeong-gu, Incheon, Korea'],
@@ -3216,21 +3244,21 @@
   ];
   const ZH_TEXT = [
     ['.brand-name', 'MDSK MEDISEEK'],
-    ['nav a[href^="index.html#company"]', '公司简介'],
-    ['nav a[href^="index.html#products"]', '经销产品'],
-    ['nav a[href^="index.html#network"]', '历史·网络'],
+    ['nav a[href*="#company"]', '公司简介'],
+    ['nav a[href*="#products"]', '经销产品'],
+    ['nav a[href*="#network"]', '历史·网络'],
     ['nav a.nav-cta', '联系我们'],
-    ['.cp-title', '联系我们'],
-    ['.cp-desc', '请通过以下联系方式咨询，我们将尽快为您回复。'],
+    ['.cp-bc-current', '联系我们'],
+    ['.cp-section-heading', '联系我们'],
+    ['.cp-lead', '请通过以下联系方式咨询，我们将尽快为您回复。'],
+    ['.cp-lbl-web', '网站:'],
+    ['.cp-lbl-email', '电子邮箱:'],
+    ['.cp-hq-title', 'MDSK Co., Ltd. (仁川总部)'],
+    ['.cp-val-tel', '+82-32-362-7261'],
+    ['.cp-val-fax', '+82-32-363-4151'],
+    ['.cp-lbl-addr', '地址:'],
+    ['.cp-val-addr', '韩国仁川广域市富平区富平大路301，10层1001-2号'],
     ['.cp-map-link', '查看大图 ↗'],
-    ['.cp-company', 'MDSK Co., Ltd. (MEDISEEK)'],
-    ['.cp-lbl-web', '网站'],
-    ['.cp-lbl-email', '电子邮箱'],
-    ['.cp-lbl-hq', '总部（仁川）'],
-    ['.cp-tel', 'Tel: <a href="tel:032-362-7261">+82-32-362-7261</a>', true],
-    ['.cp-fax', 'Fax: +82-32-363-4151'],
-    ['.cp-addr', '地址: 韩国仁川广域市富平区富平大路301，10层1001-2号'],
-    ['#backHomeBtn', '← 返回首页'],
     ['.sf-company', 'MDSK Co., Ltd. (MEDISEEK)'],
     ['.sf-row-ceo', '代表理事 : Byung-kook Kang<span class="sf-sep">|</span>营业执照号 : 119-86-17643', true],
     ['.sf-row-addr', '地址 : 韩国仁川广域市富平区富平大路301，10层1001-2号'],
@@ -3240,10 +3268,10 @@
 
   function updateHomeLinks(lang) {
     const suffix = lang === 'ko' ? '' : ('?lang=' + lang);
-    document.querySelectorAll('a.brand, #backHomeBtn').forEach(a => {
+    document.querySelectorAll('a.brand, #bcHomeLink').forEach(a => {
       a.href = 'index.html' + suffix;
     });
-    document.querySelectorAll('nav a[href^="index.html#"]').forEach(a => {
+    document.querySelectorAll('nav a[href*="#"]').forEach(a => {
       const hash = a.getAttribute('href').split('#')[1];
       a.href = 'index.html' + suffix + '#' + hash;
     });
@@ -3256,7 +3284,8 @@
       b.classList.toggle('active', b.dataset.lang === currentLang);
     });
     const dict = currentLang === 'en' ? EN_TEXT : (currentLang === 'zh' ? ZH_TEXT : null);
-    EN_TEXT.forEach(([sel, , isHtml]) => {
+    const allKeys = [...EN_TEXT, ...ZH_TEXT];
+    allKeys.forEach(([sel, , isHtml]) => {
       const el = document.querySelector(sel);
       if (!el) return;
       if (el.dataset.koVal === undefined) el.dataset.koVal = isHtml ? el.innerHTML : el.textContent;
@@ -3266,10 +3295,16 @@
       }
     });
     if (dict) {
+      // First restore KO for keys not in target dict
+      allKeys.forEach(([sel, , isHtml]) => {
+        const el = document.querySelector(sel);
+        if (!el || el.dataset.koVal === undefined) return;
+        if (isHtml) el.innerHTML = el.dataset.koVal;
+        else el.textContent = el.dataset.koVal;
+      });
       dict.forEach(([sel, val, isHtml]) => {
         const el = document.querySelector(sel);
         if (!el) return;
-        if (el.dataset.koVal === undefined) el.dataset.koVal = isHtml ? el.innerHTML : el.textContent;
         if (isHtml) el.innerHTML = val;
         else el.textContent = val;
       });
