@@ -1,0 +1,31 @@
+name: sync-1228ma
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1228ma.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/wYAY8GW5VPUY/mdsk_index_1228ma_b64.txt" -o /tmp/tf_index.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_index.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/index_b64.txt
+          base64 -d /tmp/index_b64.txt > /tmp/index.html
+          test "$(stat -c%s /tmp/index.html)" = "124333"
+          echo "e8f30da78b9c5ef75631d803b310fa3c73c78578a42748a158cb244695cb823c  /tmp/index.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/index.html index.html
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add index.html
+          git commit -m "네트워크 지도 애니메이션·범례 추가 — 40% 진입 시 1회 재생, 100+ 카운트업, 본사·지사/협력 대리점 범례 (1228ma)"
+          git push
