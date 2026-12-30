@@ -1,0 +1,31 @@
+name: sync-1230h
+on:
+  push:
+    paths:
+      - .github/workflows/sync-1230h.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/wUAtpoCqIqVh/mdsk_contact_1230h_b64.txt" -o /tmp/tf_contact.html
+          LINK=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/tf_contact.html | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/contact_b64.txt
+          base64 -d /tmp/contact_b64.txt > /tmp/contact.html
+          test "$(stat -c%s /tmp/contact.html)" = "90317"
+          echo "d87cd3e7320af0fbc0115a56a5fbc0e97de0c21bbda3fa145c2077c342f5567b  /tmp/contact.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          set -e
+          cp /tmp/contact.html contact.html
+          git config user.name "mdskinfo"
+          git config user.email "info.mdsk@mdskkr.com"
+          git add contact.html
+          git commit -m "Contact 응대시간 추가 — 평일 08:30~17:30 (KST) 다국어 반영 (1230h)"
+          git push
